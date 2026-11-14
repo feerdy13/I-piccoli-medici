@@ -1,0 +1,18 @@
+# Ignora tutti i dati grezzi e trasformati
+data/raw/*
+data/processed/mongo/*
+data/processed/neo4j/*
+
+# Traccia su Git i file .gitkeep e il manifest.json
+!data/raw/.gitkeep
+!data/raw/manifest.json
+!data/processed/mongo/.gitkeep
+!data/processed/neo4j/.gitkeep
+
+# Ignora i volumi locali di Docker e l'ambiente virtuale Python
+docker_volumes/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
