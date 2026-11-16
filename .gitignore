@@ -3,6 +3,9 @@ data/raw/*
 data/processed/mongo/*
 data/processed/neo4j/*
 
+# Ignora i download di prova (python scripts/01_download.py --prova N)
+data/prova/
+
 # Traccia su Git i file .gitkeep e il manifest.json
 !data/raw/.gitkeep
 !data/raw/manifest.json

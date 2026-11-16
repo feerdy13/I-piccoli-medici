@@ -5,6 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Cartelle dati e documentazione
 RAW_DIR = BASE_DIR / "data" / "raw"
+TEST_DIR = BASE_DIR / "data" / "prova"  # download di prova (01_download.py --prova)
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 MONGO_OUT_DIR = PROCESSED_DIR / "mongo"
 NEO4J_OUT_DIR = PROCESSED_DIR / "neo4j"
@@ -13,11 +14,28 @@ DOCS_DIR = BASE_DIR / "docs"
 # File specifici
 MANIFEST_PATH = RAW_DIR / "manifest.json"
 RAW_STUDIES_JSONL = RAW_DIR / "clinicaltrials_raw.jsonl"
+RAW_API_METADATA = RAW_DIR / "api_metadata.json"
 RAW_MESH_XML = RAW_DIR / "mesh_descriptors.xml"
 
-# Parametri API ClinicalTrials.gov v2
+# Parametri API ClinicalTrials.gov v2 (documentazione: https://clinicaltrials.gov/data-api/api)
 CT_API_URL = "https://clinicaltrials.gov/api/v2/studies"
-PAGE_SIZE = 1000
+CT_VERSION_URL = "https://clinicaltrials.gov/api/v2/version"
+CT_METADATA_URL = "https://clinicaltrials.gov/api/v2/studies/metadata"
+CT_TERMS_URL = "https://clinicaltrials.gov/about-site/terms-conditions"
+PAGE_SIZE = 1000  # massimo consentito dall'API
+CT_REQUEST_PAUSE = 1.0  # secondi tra una richiesta e l'altra, per non sovraccaricare il servizio
+
+# Filtro di acquisizione (sintassi Essie, parametro filter.advanced dell'API).
+# Download del 16/11/2026: 257.625 studi, 4,08 GB di JSON.
+CT_FILTER_ADVANCED = (
+    "AREA[StudyType]INTERVENTIONAL"
+    " AND AREA[StudyFirstPostDate]RANGE[2018-01-01,MAX]"
+)
+CT_FILTER_DESCRIPTION = [
+    "Tipo di studio: solo interventistici (StudyType = INTERVENTIONAL), cioè le sperimentazioni cliniche vere e proprie",
+    "Prima pubblicazione su ClinicalTrials.gov dal 1° gennaio 2018 in poi (StudyFirstPostDate >= 2018-01-01)",
+    "Nessun filtro su età, paese, patologia o stato: restano sia gli studi aperti ai minori sia quelli solo per adulti",
+]
 
 # Connessioni Database (Docker)
 MONGO_URI = "mongodb://localhost:27017/"
