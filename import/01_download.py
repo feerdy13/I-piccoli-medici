@@ -1,24 +1,44 @@
-"""Scarica gli studi clinici da ClinicalTrials.gov con l'API ufficiale (versione 2).
+"""Scarica i dati grezzi del progetto da due fonti ufficiali della U.S. National Library of Medicine.
 
-Cosa fa, in ordine:
-  1. decide dove salvare e controlla che i dati grezzi non ci siano già;
-  2. chiede all'API a che data sono aggiornati i dati del registro;
-  3. salva la descrizione dei campi fornita dall'API;
-  4. scarica gli studi che rispettano il filtro di config.py, 1.000 alla volta,
+Fonte 1: ClinicalTrials.gov, il registro degli studi clinici, con la sua API ufficiale (versione 2).
+Fonte 2: MeSH (Medical Subject Headings), il vocabolario medico che ordina malattie e farmaci
+         in un albero: per esempio "asma" sta sotto "malattie respiratorie". Serve per
+         costruire la gerarchia delle patologie.
+
+Per ClinicalTrials.gov lo script, in ordine:
+  1. chiede all'API a che data sono aggiornati i dati del registro;
+  2. salva la descrizione dei campi fornita dall'API;
+  3. scarica gli studi che rispettano il filtro di config.py, 1.000 alla volta,
      e li scrive in un file uno per riga, così come arrivano;
-  5. controlla di averli presi tutti e che non ci siano doppioni;
-  6. scrive il manifest con fonte, filtro, date e checksum dei file.
+  4. controlla di averli presi tutti e che non ci siano doppioni;
+  5. scrive nel manifest fonte, filtro, date e checksum dei file.
 
-File prodotti in data/raw/:
-  clinicaltrials_raw.jsonl   gli studi, uno per riga (formato JSON Lines)
-  api_metadata.json          l'elenco dei campi di uno studio, con tipo e descrizione
+Per MeSH lo script, in ordine:
+  1. scarica il file dei descrittori dell'anno scritto in MESH_YEAR (i descrittori sono
+     i termini del vocabolario, ognuno con la sua posizione nell'albero);
+  2. controlla che il file sia arrivato intero;
+  3. scrive nel manifest fonte, versione, date e checksum.
+
+I dati grezzi non vanno mai modificati: se il file di una fonte c'è già, quella fonte viene
+saltata. Per rifare il download di tutte e due le fonti bisogna chiederlo con --sovrascrivi.
+
+File prodotti:
+  data/raw/clinicaltrials_raw.jsonl   gli studi, uno per riga (formato JSON Lines)
+  data/raw/api_metadata.json          l'elenco dei campi di uno studio, con tipo e descrizione
+  data/raw/mesh_descriptors.xml       i descrittori MeSH (formato XML)
+  import/manifest.json                il registro dell'acquisizione, con una parte per ogni fonte
 
 Come si lancia, dalla radice del progetto:
-  python import/01_download.py                 download completo: circa 4 GB in 10 minuti
-  python import/01_download.py --sovrascrivi   rifà il download al posto di quello già presente
-  python import/01_download.py --prova 2000    prova veloce: solo 2.000 studi, in data/prova/
+  python import/01_download.py                 scarica le fonti che mancano
+                                               (ClinicalTrials.gov: circa 4 GB in 10 minuti;
+                                               MeSH: circa 300 MB)
+  python import/01_download.py --sovrascrivi   rifà il download di tutte e due le fonti
+  python import/01_download.py --prova 2000    prova veloce: solo 2.000 studi di ClinicalTrials.gov,
+                                               salvati in data/prova/ (MeSH non viene scaricato)
 
-Documentazione dell'API: https://clinicaltrials.gov/data-api/api
+Documentazione:
+  API di ClinicalTrials.gov: https://clinicaltrials.gov/data-api/api
+  Download di MeSH:          https://www.nlm.nih.gov/databases/download/mesh.html
 """
 import argparse
 import hashlib
@@ -33,8 +53,14 @@ from urllib3.util.retry import Retry
 
 import config
 
-# Nome con cui lo script si presenta al server. Non contiene dati personali.
+# Nome con cui lo script si presenta ai server. Non contiene dati personali.
 USER_AGENT = "progetto-dbms-clinicaltrials/1.0 (progetto universitario; python-requests)"
+
+# MeSH: anno del vocabolario da scaricare. La National Library of Medicine pubblica una
+# versione nuova ogni anno: quando esce, basta cambiare questo numero.
+MESH_YEAR = 2026
+MESH_URL = f"https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc{MESH_YEAR}.xml"
+MESH_TERMS_URL = "https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html"
 
 
 def make_session():
@@ -77,45 +103,43 @@ def now():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def main():
-    # Opzioni della riga di comando. Senza opzioni lo script fa il download completo.
-    parser = argparse.ArgumentParser(description="Scarica gli studi da ClinicalTrials.gov (API v2).")
-    parser.add_argument("--prova", type=int, metavar="N",
-                        help="prova veloce: scarica solo N studi e li salva in data/prova/")
-    parser.add_argument("--sovrascrivi", action="store_true",
-                        help="rifà il download anche se i dati grezzi ci sono già")
-    args = parser.parse_args()
-    is_test = args.prova is not None
+def write_manifest(manifest_path, source, entry):
+    """Scrive nel manifest la parte di una fonte, lasciando com'è la parte delle altre fonti."""
+    # Il manifest è il registro dell'acquisizione: dice da dove vengono i dati, quando e con
+    # quali filtri sono stati scaricati, e riporta il checksum dei file per poter verificare
+    # in futuro che non siano cambiati. Ha una parte per ogni fonte: si legge il manifest
+    # esistente e si sostituisce solo la parte della fonte appena scaricata.
+    manifest = {}
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if "fonti" not in manifest:
+        manifest["fonti"] = {}
+    manifest["fonti"][source] = entry
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # ---------- 1. Dove salvare ----------
-    # Il download vero va in data/raw/. Una prova va in data/prova/, così non tocca i dati veri.
-    out_dir = config.TEST_DIR if is_test else config.RAW_DIR
-    out_dir.mkdir(parents=True, exist_ok=True)
+
+def download_clinicaltrials(session, out_dir, manifest_path, max_studies):
+    """Scarica gli studi da ClinicalTrials.gov. max_studies vale None nel download completo."""
+    is_test = max_studies is not None
     studies_path = out_dir / config.RAW_STUDIES_JSONL.name   # gli studi, uno per riga
     part_path = out_dir / (studies_path.name + ".part")      # file provvisorio usato durante il download
     metadata_path = out_dir / config.RAW_API_METADATA.name   # descrizione dei campi
-    manifest_path = (out_dir / config.MANIFEST_PATH.name) if is_test else config.MANIFEST_PATH      # registro dell'acquisizione
+    print("=== ClinicalTrials.gov ===")
 
-    # I dati grezzi non vanno mai modificati: se ci sono già lo script si ferma, e per rifare
-    # il download bisogna chiederlo con --sovrascrivi. Le prove invece si possono ripetere.
-    if studies_path.exists() and not is_test and not args.sovrascrivi:
-        sys.exit(f"{studies_path} esiste già. Per rifare il download usa --sovrascrivi.")
-
-    # ---------- 2. Versione dei dati ----------
+    # ---------- 1. Versione dei dati ----------
     # ClinicalTrials.gov aggiorna il registro dal lunedì al venerdì. L'indirizzo /version
     # dice a che data e ora sono aggiornati i dati: i termini d'uso chiedono di riportarla.
-    session = make_session()
     version = get_json(session, config.CT_VERSION_URL)
     data_timestamp = version["dataTimestamp"]
     print(f"Dati di ClinicalTrials.gov aggiornati al {data_timestamp} (ora UTC)")
 
-    # ---------- 3. Descrizione dei campi ----------
+    # ---------- 2. Descrizione dei campi ----------
     # L'API pubblica l'elenco di tutti i campi di uno studio, con tipo e significato.
     # Viene salvato accanto ai dati: servirà per scrivere il dizionario dei dati.
     metadata = get_json(session, config.CT_METADATA_URL)
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # ---------- 4. Download degli studi ----------
+    # ---------- 3. Download degli studi ----------
     # Parametri uguali per tutte le richieste:
     #   format           la risposta arriva in JSON
     #   markupFormat     i testi lunghi arrivano in markdown
@@ -159,7 +183,7 @@ def main():
             # In una prova l'ultima pagina viene tagliata per fermarsi esattamente a N studi
             studies = page["studies"]
             if is_test:
-                studies = studies[:args.prova - downloaded]
+                studies = studies[:max_studies - downloaded]
 
             # Ogni studio diventa una riga del file, con lo stesso contenuto mandato dall'API.
             # separators toglie gli spazi tra un campo e l'altro, che occuperebbero spazio inutile;
@@ -173,14 +197,14 @@ def main():
             # Il download finisce quando l'API non manda più il token (era l'ultima pagina)
             # oppure, in una prova, quando si è arrivati a N studi
             page_token = page.get("nextPageToken")
-            if page_token is None or (is_test and downloaded >= args.prova):
+            if page_token is None or (is_test and downloaded >= max_studies):
                 break
 
             # Pausa tra una richiesta e l'altra, per non sovraccaricare il servizio
             time.sleep(config.CT_REQUEST_PAUSE)
     print()
 
-    # ---------- 5. Controlli ----------
+    # ---------- 4. Controlli ----------
     # Il file prende il nome definitivo solo adesso che il download è finito: se lo script
     # si interrompe prima resta soltanto il .part, e non si rischia di usare un file a metà.
     part_path.replace(studies_path)
@@ -193,23 +217,13 @@ def main():
 
     # Il download è a posto se ci sono tutti gli studi attesi, nessun codice NCT compare
     # due volte e i dati non sono cambiati nel frattempo.
-    expected = min(args.prova, total) if is_test else total
+    expected = min(max_studies, total) if is_test else total
     duplicates = downloaded - len(nct_ids)
     all_ok = downloaded == expected and duplicates == 0 and not updated_meanwhile
     outcome = "ok" if all_ok else "da verificare"
 
-    # ---------- 6. Manifest ----------
-    # Il manifest è il registro dell'acquisizione: dice da dove vengono i dati, quando e con
-    # quali filtri sono stati scaricati, e riporta il checksum dei file per poter verificare
-    # in futuro che non siano cambiati.
-    # Se un manifest esiste già viene aggiornata solo la parte di ClinicalTrials.gov,
-    # così le altre fonti (per esempio MeSH) non vanno perse.
-    manifest = {}
-    if manifest_path.exists():
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if "fonti" not in manifest:
-        manifest["fonti"] = {}
-    manifest["fonti"]["clinicaltrials_gov"] = {
+    # ---------- 5. Manifest ----------
+    write_manifest(manifest_path, "clinicaltrials_gov", {
         "nome": "ClinicalTrials.gov",
         "ente": "U.S. National Library of Medicine (NIH)",
         "sito": "https://clinicaltrials.gov",
@@ -240,10 +254,9 @@ def main():
         },
         "file": [file_info(studies_path), file_info(metadata_path)],
         "script": "import/01_download.py",
-    }
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    })
 
-    # Riepilogo finale a video
+    # Riepilogo a video
     size_gb = studies_path.stat().st_size / 1024**3
     print(f"Studi scaricati: {downloaded} su {expected} attesi. Doppioni: {duplicates}")
     print(f"File: {studies_path} ({size_gb:.2f} GB)")
@@ -254,10 +267,124 @@ def main():
               "feriali, di solito entro le 14:00 UTC.")
 
 
+def download_mesh(session, out_dir, manifest_path):
+    """Scarica il file dei descrittori MeSH e lo registra nel manifest."""
+    mesh_path = out_dir / config.RAW_MESH_XML.name       # i descrittori MeSH
+    part_path = out_dir / (mesh_path.name + ".part")     # file provvisorio usato durante il download
+    print(f"=== MeSH {MESH_YEAR} ===")
+    print(f"Scarico {MESH_URL}")
+
+    # ---------- 1. Download ----------
+    # stream=True fa arrivare il file a pezzi, che vengono scritti subito su disco:
+    # così i 300 MB non devono stare tutti in memoria.
+    # allow_redirects=False serve ad accorgersi di un file che non esiste (per esempio un
+    # anno sbagliato in MESH_YEAR): in quel caso il server non risponde con un errore, ma
+    # rimanda a una pagina del sito. Per questo si accetta solo la risposta 200, "ecco il file".
+    started = now()
+    with session.get(MESH_URL, stream=True, allow_redirects=False, timeout=(15, 180)) as response:
+        if response.status_code != 200:
+            sys.exit(f"MeSH {MESH_YEAR} non disponibile (risposta del server: {response.status_code}). "
+                     "Controlla l'anno scritto in MESH_YEAR.")
+        expected_bytes = int(response.headers.get("Content-Length", 0))  # dimensione annunciata dal server
+        published = response.headers.get("Last-Modified")                # quando NLM ha pubblicato il file
+        with open(part_path, "wb") as out:
+            for chunk in response.iter_content(chunk_size=1024 * 1024):
+                out.write(chunk)
+
+    # Come per gli studi, il file prende il nome definitivo solo a download finito
+    part_path.replace(mesh_path)
+    finished = now()
+
+    # ---------- 2. Controlli ----------
+    # Il file è arrivato intero se pesa esattamente quanto annunciato dal server e se
+    # finisce con </DescriptorRecordSet>, il tag che chiude l'elenco dei descrittori.
+    # Intanto si contano i descrittori: nel file ognuno comincia con "<DescriptorRecord ".
+    descriptors = 0
+    last_line = ""
+    with open(mesh_path, encoding="utf-8") as f:
+        for line in f:
+            if line.lstrip().startswith("<DescriptorRecord "):
+                descriptors += 1
+            if line.strip():
+                last_line = line.strip()
+    size = mesh_path.stat().st_size
+    complete = size == expected_bytes and last_line == "</DescriptorRecordSet>"
+    outcome = "ok" if complete and descriptors > 0 else "da verificare"
+
+    # ---------- 3. Manifest ----------
+    write_manifest(manifest_path, "mesh", {
+        "nome": f"Medical Subject Headings (MeSH), versione {MESH_YEAR}",
+        "ente": "U.S. National Library of Medicine (NIH)",
+        "sito": "https://www.nlm.nih.gov/mesh/",
+        "url": MESH_URL,
+        "documentazione": "https://www.nlm.nih.gov/databases/download/mesh.html",
+        "termini_uso": MESH_TERMS_URL,
+        "obblighi_termini_uso": [
+            "Citare la U.S. National Library of Medicine come fonte dei dati, in modo chiaro",
+            "Non far credere che la National Library of Medicine approvi il progetto",
+            "Dichiarare la versione di MeSH usata, se non è la più recente",
+        ],
+        "versione_mesh": MESH_YEAR,
+        "pubblicato_da_nlm": published,
+        "acquisizione": {"inizio": started, "fine": finished},
+        "verifica": {
+            "byte_attesi": expected_bytes,
+            "byte_scaricati": size,
+            "descrittori": descriptors,
+            "file_completo": complete,
+            "esito": outcome,
+        },
+        "file": [file_info(mesh_path)],
+        "script": "import/01_download.py",
+    })
+
+    # Riepilogo a video
+    print(f"Descrittori MeSH: {descriptors}")
+    print(f"File: {mesh_path} ({size / 1024**2:.0f} MB)")
+    print(f"Verifica: {outcome}")
+
+
+def main():
+    # Opzioni della riga di comando. Senza opzioni lo script scarica le fonti che mancano.
+    parser = argparse.ArgumentParser(description="Scarica gli studi da ClinicalTrials.gov e il vocabolario MeSH.")
+    parser.add_argument("--prova", type=int, metavar="N",
+                        help="prova veloce: scarica solo N studi e li salva in data/prova/")
+    parser.add_argument("--sovrascrivi", action="store_true",
+                        help="rifà il download anche se i dati grezzi ci sono già")
+    args = parser.parse_args()
+    is_test = args.prova is not None
+
+    # Dove salvare: il download vero va in data/raw/ e il manifest in import/.
+    # Una prova va tutta in data/prova/, così non tocca i dati veri.
+    out_dir = config.TEST_DIR if is_test else config.RAW_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = (out_dir / config.MANIFEST_PATH.name) if is_test else config.MANIFEST_PATH
+    session = make_session()
+
+    # Fonte 1: ClinicalTrials.gov. Se gli studi ci sono già, la fonte viene saltata.
+    # Le prove invece si possono ripetere quante volte si vuole.
+    studies_path = out_dir / config.RAW_STUDIES_JSONL.name
+    if studies_path.exists() and not is_test and not args.sovrascrivi:
+        print(f"ClinicalTrials.gov: {studies_path} c'è già, lo salto. Per rifarlo usa --sovrascrivi.")
+    else:
+        download_clinicaltrials(session, out_dir, manifest_path, args.prova)
+
+    # Fonte 2: MeSH. Nelle prove non viene scaricato, perché la prova serve solo a
+    # controllare in fretta il download degli studi.
+    mesh_path = out_dir / config.RAW_MESH_XML.name
+    if is_test:
+        print("MeSH: nelle prove non viene scaricato.")
+    elif mesh_path.exists() and not args.sovrascrivi:
+        print(f"MeSH: {mesh_path} c'è già, lo salto. Per rifarlo usa --sovrascrivi.")
+    else:
+        download_mesh(session, out_dir, manifest_path)
+
+
 if __name__ == "__main__":
     try:
         main()
     except requests.RequestException as error:
         # Errore di rete o del server anche dopo i tentativi automatici: lo script si ferma.
-        # Rilanciandolo, il file .part viene riscritto e il download riparte da capo.
+        # Rilanciandolo, le fonti già scaricate vengono saltate e quella interrotta
+        # riparte da capo.
         sys.exit(f"Download non riuscito: {error}\nRilancia lo script per ricominciare.")

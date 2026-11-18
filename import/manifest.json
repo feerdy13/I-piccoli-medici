@@ -1,0 +1,62 @@
+{
+  "fonti": {
+    "clinicaltrials_gov": {
+      "nome": "ClinicalTrials.gov",
+      "ente": "U.S. National Library of Medicine (NIH)",
+      "sito": "https://clinicaltrials.gov",
+      "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+      "documentazione_api": [
+        "https://clinicaltrials.gov/data-api/api",
+        "https://clinicaltrials.gov/api/oas/v2"
+      ],
+      "termini_uso": "https://clinicaltrials.gov/about-site/terms-conditions",
+      "obblighi_termini_uso": [
+        "Citare ClinicalTrials.gov come fonte dei dati",
+        "Indicare la data in cui ClinicalTrials.gov ha elaborato i dati (data_timestamp)",
+        "Descrivere tutte le modifiche apportate ai dati"
+      ],
+      "versione_api": "2.0.5",
+      "data_timestamp_utc": {
+        "inizio": "2026-11-13T10:00:06",
+        "fine": "2026-11-13T10:00:06"
+      },
+      "acquisizione": {
+        "inizio": "2026-11-16T09:23:53+01:00",
+        "fine": "2026-11-16T09:33:57+01:00"
+      },
+      "parametri_richiesta": {
+        "format": "json",
+        "markupFormat": "markdown",
+        "pageSize": 1000,
+        "filter.advanced": "AREA[StudyType]INTERVENTIONAL AND AREA[StudyFirstPostDate]RANGE[2018-01-01,MAX]"
+      },
+      "filtri": [
+        "Tipo di studio: solo interventistici (StudyType = INTERVENTIONAL), cioè le sperimentazioni cliniche vere e proprie",
+        "Prima pubblicazione su ClinicalTrials.gov dal 1° gennaio 2018 in poi (StudyFirstPostDate >= 2018-01-01)",
+        "Nessun filtro su età, paese, patologia o stato: restano sia gli studi aperti ai minori sia quelli solo per adulti"
+      ],
+      "campione_di_prova": false,
+      "pagine": 258,
+      "verifica": {
+        "studi_attesi": 257625,
+        "studi_scaricati": 257625,
+        "nct_duplicati": 0,
+        "dati_aggiornati_durante_il_download": false,
+        "esito": "ok"
+      },
+      "file": [
+        {
+          "file": "data/raw/clinicaltrials_raw.jsonl",
+          "byte": 4382647748,
+          "sha256": "6fcee9ccdf5af1a5cc1b71800bfd426ccff9b8254350d16e2f0865e83f9713a8"
+        },
+        {
+          "file": "data/raw/api_metadata.json",
+          "byte": 223698,
+          "sha256": "734a948dcaf090caebf58ccf02c881ab7d5b4b6322babd52e697ee481e0bf0ec"
+        }
+      ],
+      "script": "import/01_download.py"
+    }
+  }
+}

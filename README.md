@@ -1,34 +1,53 @@
-# Progetto Data Management Systems: ClinicalTrials.gov & NLM MeSH
+# Progetto Data Management Systems: ClinicalTrials.gov e MeSH
 
-**Gruppo:** Ferdinando Paparo (IE12700107), Pasquale Piccolo (IE12700104), Gabriele Pannuto (IE12700110)
+**Gruppo 5:** Ferdinando Paparo (IE12700107), Pasquale Piccolo (IE12700104), Gabriele Pannuto (IE12700110)
 
-## Struttura del Progetto
-- `scripts/`: Script Python per acquisizione, profilazione, pulizia e caricamento nei DBMS.
-- `data/raw/`: Dati grezzi immutabili e `manifest.json` (URL, licenza, data, SHA-256).
-- `data/processed/`: Dati puliti e integrati (`mongo/` in JSONL, `neo4j/` in CSV).
-- `docs/`: Documentazione delle fonti, dizionario dati, report qualità e pipeline.
+Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integrate con il vocabolario medico MeSH. Il database viene usato prima in MongoDB e poi in Neo4j. Le scelte di modellazione, validazione e indicizzazione sono spiegate in [RELAZIONE.md](RELAZIONE.md).
 
-## Istruzioni di Esecuzione - Fase 1 (Acquisizione, Pulizia e MongoDB)
-1. Creare e attivare l'ambiente virtuale Python:
+## Struttura del progetto
+| Cartella o file | Contenuto |
+|---|---|
+| `RELAZIONE.md` | La relazione, sul modello fornito per la consegna |
+| `README.md` | Questo file: come eseguire tutto da zero, in ordine |
+| `import/` | Script di acquisizione e pulizia dei dati, configurazione, manifest delle fonti e rapporto sulla pulizia |
+| `schema/` | Validatori `$jsonSchema` e prove di inserimenti rifiutati |
+| `crud/` | Script delle operazioni CRUD |
+| `indexes/` | Creazione degli indici |
+| `explain/` | Output JSON di `explain()`, prima e dopo gli indici |
+| `queries/` | Query e pipeline di aggregation |
+| `sample/` | Campione casuale di 1.000 documenti per collezione |
+| `docker-compose.yml` | Avvio di MongoDB e Neo4j in locale |
+| `requirements.txt` | Librerie Python necessarie |
+
+I dati veri e propri stanno nella cartella `data/`, che non è su Git perché pesa diversi GB. Gli script la creano da soli:
+- `data/raw/`: dati grezzi, come arrivano dalle fonti. Non vanno mai modificati.
+- `data/processed/mongo/`: dati puliti, pronti per MongoDB.
+- `data/processed/neo4j/`: dati per Neo4j.
+- `data/prova/`: download di prova (vedi sotto).
+
+## Come eseguire tutto da zero, in ordine
+Tutti i comandi vanno lanciati dalla radice del progetto.
+
+1. Creare e attivare l'ambiente virtuale Python, poi installare le librerie:
    - `python -m venv .venv`
-   - `.venv\Scripts\activate` (Windows) oppure `source .venv/bin/activate` (macOS/Linux)
+   - `.venv\Scripts\activate` (Windows) oppure `source .venv/bin/activate` (macOS e Linux)
    - `pip install -r requirements.txt`
-2. Avviare il container MongoDB:
+2. Avviare MongoDB:
    - `docker compose up -d mongodb`
-3. Eseguire la pipeline della Fase 1 in ordine:
-   - `python scripts/01_download.py`
-   - `python scripts/02_profile.py`
-   - `python scripts/03_clean.py`
-   - `python scripts/04_load_mongo.py`
+3. Scaricare i dati grezzi (circa 4 GB di studi e 300 MB di MeSH, una decina di minuti):
+   - `python import/01_download.py`
+4. Pulire i dati (circa 3 minuti):
+   - `python import/02_clean.py`
 
-## Acquisizione dei dati (`scripts/01_download.py`)
-Lo script scarica gli studi dall'[API v2 di ClinicalTrials.gov](https://clinicaltrials.gov/data-api/api) seguendo la documentazione ufficiale:
-- pagine da 1.000 studi, il massimo consentito;
-- `nextPageToken` per passare alla pagina successiva, con gli stessi parametri in tutte le richieste;
-- versione dei dati letta da `/api/v2/version` prima e dopo il download.
+I passi successivi (caricamento in MongoDB, validatori, CRUD, indici, query) verranno aggiunti qui man mano che vengono scritti.
 
-### Filtri
-Sono definiti in `scripts/config.py` e passati all'API nel parametro `filter.advanced`:
+## Fonti dei dati
+Le fonti sono due, entrambe pubbliche e gestite dalla U.S. National Library of Medicine (NLM). La descrizione completa di ogni acquisizione (indirizzi, filtri, date, numero di record e checksum SHA-256 dei file) è in [import/manifest.json](import/manifest.json).
+
+### ClinicalTrials.gov
+Il registro pubblico degli studi clinici. Gli studi vengono scaricati in JSON dall'[API ufficiale, versione 2](https://clinicaltrials.gov/data-api/api), senza chiave di accesso.
+
+Filtri usati, definiti in `import/config.py`:
 
 | Filtro | Espressione | Motivo |
 |---|---|---|
@@ -36,21 +55,65 @@ Sono definiti in `scripts/config.py` e passati all'API nel parametro `filter.adv
 | Prima pubblicazione dal 1° gennaio 2018 | `AREA[StudyFirstPostDate]RANGE[2018-01-01,MAX]` | Porta il volume a 4-5 GB, gestibile su un PC |
 | Nessun filtro su età, paese, patologia o stato | — | Servono sia gli studi aperti ai minori sia quelli solo per adulti, per poterli confrontare |
 
-A novembre 2026 questi filtri selezionano 257.625 studi su 611.234 presenti nel registro. Il download del 16 novembre 2026 (dati di ClinicalTrials.gov del 13 novembre) ha prodotto 4,08 GB di JSON in circa 10 minuti.
+A novembre 2026 questi filtri selezionano 257.625 studi su 611.234 presenti nel registro. Il download del 16 novembre 2026 (dati di ClinicalTrials.gov aggiornati al 13 novembre 2026) ha prodotto 4,08 GB di JSON.
+
+I [termini d'uso](https://clinicaltrials.gov/about-site/terms-conditions) chiedono di citare ClinicalTrials.gov come fonte, di indicare la data in cui ha elaborato i dati (`data_timestamp_utc` nel manifest) e di descrivere le modifiche apportate ai dati (vedi la sezione sulla pulizia).
+
+### MeSH (Medical Subject Headings)
+Il vocabolario medico della NLM, che ordina malattie e farmaci in un albero: per esempio "asma" sta sotto "malattie respiratorie". Serve per costruire la gerarchia delle patologie. Viene scaricato il file dei descrittori della versione 2026 (`desc2026.xml`, circa 300 MB, 31.110 descrittori), dalla [pagina di download ufficiale](https://www.nlm.nih.gov/databases/download/mesh.html).
+
+Fonte: U.S. National Library of Medicine, Medical Subject Headings (MeSH), versione 2026. Il progetto non è approvato né sostenuto dalla NLM. Queste indicazioni sono richieste dai [termini d'uso di MeSH](https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html).
+
+## Acquisizione dei dati (`import/01_download.py`)
+Lo script scarica le due fonti in `data/raw/` e registra ogni acquisizione nel manifest.
+
+Per ClinicalTrials.gov segue la documentazione ufficiale dell'API:
+- pagine da 1.000 studi, il massimo consentito;
+- `nextPageToken` per passare alla pagina successiva, con gli stessi parametri in tutte le richieste;
+- versione dei dati letta da `/api/v2/version` prima e dopo il download;
+- un secondo di pausa tra una richiesta e l'altra.
+
+Per MeSH scarica il file dell'anno scritto in `MESH_YEAR`, in cima allo script, e controlla che sia arrivato intero.
 
 ### Comandi
-Dalla radice del progetto:
-- `python scripts/01_download.py`: acquisizione completa;
-- `python scripts/01_download.py --sovrascrivi`: rifà l'acquisizione al posto di quella già presente;
-- `python scripts/01_download.py --prova 2000`: prova veloce su 2.000 studi, salvati in `data/prova/` senza toccare `data/raw/`.
+- `python import/01_download.py`: scarica le fonti che mancano. Se il file di una fonte c'è già, quella fonte viene saltata;
+- `python import/01_download.py --sovrascrivi`: rifà il download di tutte e due le fonti;
+- `python import/01_download.py --prova 2000`: prova veloce su 2.000 studi, salvati in `data/prova/` senza toccare `data/raw/`. MeSH non viene scaricato.
 
-### File prodotti in `data/raw/`
-- `clinicaltrials_raw.jsonl`: uno studio per riga, con il contenuto restituito dall'API. Non va mai modificato.
-- `api_metadata.json`: il modello dei dati dichiarato dall'API, utile per il dizionario dei dati.
-- `manifest.json`: fonte, filtri, versione dei dati, date di acquisizione, numero di studi e checksum SHA-256. È l'unico file di `data/raw/` versionato su Git.
+### File prodotti
+- `data/raw/clinicaltrials_raw.jsonl`: uno studio per riga, con il contenuto restituito dall'API.
+- `data/raw/api_metadata.json`: il modello dei dati dichiarato dall'API, utile per il dizionario dei dati.
+- `data/raw/mesh_descriptors.xml`: i descrittori MeSH.
+- `import/manifest.json`: fonte, filtri, versione dei dati, date di acquisizione, numero di record e checksum SHA-256, con una parte per ogni fonte.
 
 ### Da sapere
 - ClinicalTrials.gov aggiorna i dati dal lunedì al venerdì, di solito entro le 14:00 UTC. Se i dati cambiano durante il download, lo script lo segnala nel manifest: in quel caso conviene ripeterlo in un altro orario.
-- I [termini d'uso](https://clinicaltrials.gov/about-site/terms-conditions) chiedono di citare ClinicalTrials.gov come fonte, di indicare la data in cui ha elaborato i dati (`data_timestamp_utc` nel manifest) e di descrivere le modifiche apportate.
-- Se `clinicaltrials_raw.jsonl` esiste già, lo script si ferma per non sovrascrivere i dati grezzi, a meno di usare `--sovrascrivi`.
-- Se il download si interrompe basta rilanciare lo script: riparte da capo. Finché non è completo i dati restano in un file provvisorio `.part`, così non rimane mai un file a metà con il nome definitivo.
+- La NLM pubblica una versione nuova di MeSH ogni anno. Per usarla basta cambiare `MESH_YEAR`.
+- Se il download si interrompe basta rilanciare lo script. Le fonti già complete vengono saltate e quella interrotta riparte da capo. Finché un file non è completo resta un file provvisorio `.part`, così non rimane mai un file a metà con il nome definitivo.
+
+## Pulizia dei dati (`import/02_clean.py`)
+Lo script legge `data/raw/clinicaltrials_raw.jsonl` senza modificarlo e scrive una copia pulita in `data/processed/mongo/clinicaltrials_clean.jsonl`, con gli stessi studi nello stesso ordine.
+
+### Dati personali
+Nel registro non ci sono dati dei singoli pazienti, solo conteggi e statistiche di gruppo. I dati personali riguardano chi conduce gli studi. Lo script:
+- toglie nomi, telefoni ed email dei contatti dello studio, dei contatti dei centri clinici e del referente per i risultati;
+- toglie il nome dei responsabili scientifici e del ricercatore responsabile, lasciando ruolo ed ente di appartenenza;
+- toglie la nota sul responsabile degli eventi non pubblicati, che è un testo libero con nomi;
+- sostituisce con un codice ("Persona 1", "Persona 2"...) i nomi delle persone registrate come sponsor, collaboratori o ente dello studio. Una persona si riconosce dalla classe INDIV oppure, se è registrata come ente, da un titolo come "Dr.", "MD" o "PhD";
+- sostituisce con "[email rimossa]" gli indirizzi email scritti dentro i testi.
+
+Restano i nomi di persona scritti dentro i testi liberi e quelli di persone registrate come ente senza nessun titolo, perché non si riconoscono in automatico.
+
+### Correzioni e controlli di qualità
+- **Date**: diventano date vere per MongoDB (formato `{"$date": ...}`). Quelle con solo anno e mese prendono il giorno 1, e il campo `datePrecision` dice fin dove la data è nota. Quelle impossibili (prima del 1950 o dopo il 2100) vengono tolte.
+- **Età**: accanto al testo originale ("6 Months") vengono aggiunti `minimumAgeYears` e `maximumAgeYears`, in anni (0,5).
+- **Partecipanti**: gli studi con più di 100.000 partecipanti ricevono il campo `suspicious`, perché il numero va controllato a mano.
+- **Enti**: sponsor e collaboratori ricevono il campo `nameKey`, un nome uniformato che fa coincidere le varianti dello stesso ente ("Celgene" e "Celgene Corporation").
+- **Centri clinici**: i centri identici ripetuti nello stesso studio vengono tolti. Le coordinate vengono scritte nel formato GeoJSON richiesto dall'indice geografico di MongoDB, e quelle non valide vengono tolte.
+- **Possibili studi doppi**: vengono cercati (stesso ente con lo stesso codice interno o lo stesso titolo) ed elencati, ma non cancellati.
+
+Quanti dati sono stati tolti o corretti, e l'elenco dei casi da controllare a mano, finiscono in `import/report_pulizia.json`. Il rapporto serve a documentare le modifiche ai dati, come chiedono i termini d'uso di ClinicalTrials.gov.
+
+### Da sapere
+- La fase `"NA"` degli studi vuol dire "non applicabile" (studi che non riguardano farmaci), non "dato mancante".
+- Per importare le date come date vere bisogna usare `mongoimport` oppure, in Python, `bson.json_util.loads`.
