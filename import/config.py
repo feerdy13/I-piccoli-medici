@@ -3,16 +3,24 @@ from pathlib import Path
 # Radice del progetto (calcolata automaticamente ovunque si trovi la cartella)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Cartelle dati e documentazione
+# Cartelle della consegna MongoDB
+IMPORT_DIR = BASE_DIR / "import"
+SCHEMA_DIR = BASE_DIR / "schema"
+CRUD_DIR = BASE_DIR / "crud"
+INDEXES_DIR = BASE_DIR / "indexes"
+EXPLAIN_DIR = BASE_DIR / "explain"
+QUERIES_DIR = BASE_DIR / "queries"
+SAMPLE_DIR = BASE_DIR / "sample"
+
+# Cartelle dati locali (ignorate da Git)
 RAW_DIR = BASE_DIR / "data" / "raw"
 TEST_DIR = BASE_DIR / "data" / "prova"  # download di prova (01_download.py --prova)
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 MONGO_OUT_DIR = PROCESSED_DIR / "mongo"
 NEO4J_OUT_DIR = PROCESSED_DIR / "neo4j"
-DOCS_DIR = BASE_DIR / "docs"
 
 # File specifici
-MANIFEST_PATH = RAW_DIR / "manifest.json"
+MANIFEST_PATH = IMPORT_DIR / "manifest.json"
 RAW_STUDIES_JSONL = RAW_DIR / "clinicaltrials_raw.jsonl"
 RAW_API_METADATA = RAW_DIR / "api_metadata.json"
 RAW_MESH_XML = RAW_DIR / "mesh_descriptors.xml"
@@ -46,7 +54,10 @@ NEO4J_USER = "neo4j"
 NEO4J_PASS = "clinicaltrials2026"
 
 # Assicura che le cartelle esistano sempre
-for directory in [RAW_DIR, MONGO_OUT_DIR, NEO4J_OUT_DIR, DOCS_DIR]:
+for directory in [
+    RAW_DIR, MONGO_OUT_DIR, NEO4J_OUT_DIR,
+    SCHEMA_DIR, CRUD_DIR, INDEXES_DIR, EXPLAIN_DIR, QUERIES_DIR, SAMPLE_DIR
+]:
     directory.mkdir(parents=True, exist_ok=True)
 
 if __name__ == "__main__":

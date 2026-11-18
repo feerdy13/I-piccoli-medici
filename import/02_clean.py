@@ -22,7 +22,7 @@ Legge:   data/raw/clinicaltrials_raw.jsonl
 Scrive:  data/processed/mongo/clinicaltrials_clean.jsonl
 
 Come si lancia, dalla radice del progetto:
-  python scripts/03_clean.py
+  python import/02_clean.py
 """
 import json
 import re
@@ -124,7 +124,7 @@ def to_json_line(study):
 def main():
     # Senza i dati grezzi non c'è niente da pulire: prima va lanciato 01_download.py
     if not config.RAW_STUDIES_JSONL.exists():
-        sys.exit(f"Manca {config.RAW_STUDIES_JSONL}: lancia prima scripts/01_download.py")
+        sys.exit(f"Manca {config.RAW_STUDIES_JSONL}: lancia prima import/01_download.py")
 
     # Si scrive su un file provvisorio (.part), che prende il nome definitivo solo alla fine:
     # se lo script si interrompe non resta un file pulito a metà.

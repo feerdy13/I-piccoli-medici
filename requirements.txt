@@ -1,5 +1,12 @@
+certifi==2026.10.23
+charset-normalizer==3.5.2
+colorama==0.4.6
+dnspython==2.9.2
+idna==3.20
+ijson==3.6.0
+neo4j==6.4.1
+pymongo==4.20.0
+pytz==2026.6
 requests==2.34.2
 tqdm==4.70.1
-pymongo==4.20.0
-neo4j==6.4.1
-ijson==3.6.0
+urllib3==2.8.0

@@ -12,12 +12,11 @@ Cosa fa, in ordine:
 File prodotti in data/raw/:
   clinicaltrials_raw.jsonl   gli studi, uno per riga (formato JSON Lines)
   api_metadata.json          l'elenco dei campi di uno studio, con tipo e descrizione
-  manifest.json              il registro dell'acquisizione
 
 Come si lancia, dalla radice del progetto:
-  python scripts/01_download.py                 download completo: circa 4 GB in 10 minuti
-  python scripts/01_download.py --sovrascrivi   rifà il download al posto di quello già presente
-  python scripts/01_download.py --prova 2000    prova veloce: solo 2.000 studi, in data/prova/
+  python import/01_download.py                 download completo: circa 4 GB in 10 minuti
+  python import/01_download.py --sovrascrivi   rifà il download al posto di quello già presente
+  python import/01_download.py --prova 2000    prova veloce: solo 2.000 studi, in data/prova/
 
 Documentazione dell'API: https://clinicaltrials.gov/data-api/api
 """
@@ -95,7 +94,7 @@ def main():
     studies_path = out_dir / config.RAW_STUDIES_JSONL.name   # gli studi, uno per riga
     part_path = out_dir / (studies_path.name + ".part")      # file provvisorio usato durante il download
     metadata_path = out_dir / config.RAW_API_METADATA.name   # descrizione dei campi
-    manifest_path = out_dir / config.MANIFEST_PATH.name      # registro dell'acquisizione
+    manifest_path = (out_dir / config.MANIFEST_PATH.name) if is_test else config.MANIFEST_PATH      # registro dell'acquisizione
 
     # I dati grezzi non vanno mai modificati: se ci sono già lo script si ferma, e per rifare
     # il download bisogna chiederlo con --sovrascrivi. Le prove invece si possono ripetere.
@@ -240,7 +239,7 @@ def main():
             "esito": outcome,
         },
         "file": [file_info(studies_path), file_info(metadata_path)],
-        "script": "scripts/01_download.py",
+        "script": "import/01_download.py",
     }
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
