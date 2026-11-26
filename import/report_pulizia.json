@@ -1,0 +1,5415 @@
+{
+  "eseguito": {
+    "inizio": "2026-11-26T13:00:02+01:00",
+    "fine": "2026-11-26T13:06:26+01:00"
+  },
+  "script": "import/02_clean.py",
+  "file_letto": "data/raw/clinicaltrials_raw.jsonl",
+  "file_scritto": "data/processed/mongo/clinicaltrials_clean.jsonl",
+  "studi": 259037,
+  "dati_personali_tolti": {
+    "contatti dei centri clinici": 439652,
+    "nome o qualifica del ricercatore responsabile": 254845,
+    "nomi dei responsabili scientifici": 193939,
+    "contatti generali dello studio": 138055,
+    "referenti per i risultati": 22854,
+    "email scritte dentro i testi": 5681,
+    "note sul responsabile degli eventi non pubblicati": 3601,
+    "nomi di persone registrate come ente (riconosciute dal titolo)": 2802,
+    "nomi di persone registrate come sponsor (classe INDIV)": 232
+  },
+  "correzioni": {
+    "coordinate scritte nel formato di MongoDB": 1286468,
+    "età convertite in anni": 399456,
+    "date senza giorno completate con il giorno 1": 97380,
+    "centri ripetuti tolti": 688,
+    "enti con più varianti di nome, ora uniformate": 533,
+    "numeri di partecipanti segnati come sospetti": 187,
+    "date impossibili tolte": 7
+  },
+  "esempi_di_nomi_uniformati": {
+    "incyte": [
+      "Incyte Corporation",
+      "Incyte, Inc"
+    ],
+    "daiichisankyo": [
+      "Daiichi Sankyo",
+      "Daiichi Sankyo Co., Ltd."
+    ],
+    "stolavshospital": [
+      "St. Olavs Hospital",
+      "StOlavs Hospital"
+    ],
+    "chongkundangpharmaceutical": [
+      "Chong Kun Dang Pharmaceutical",
+      "Chong Kun Dang Pharmaceutical Corp.",
+      "Chong Kun Dang Pharmaceutical Corporation"
+    ],
+    "celgene": [
+      "Celgene",
+      "Celgene Corporation"
+    ],
+    "universityofglasgow": [
+      "The University of Glasgow",
+      "University of Glasgow"
+    ],
+    "medtronic": [
+      "Medtronic",
+      "Medtronic, PLC"
+    ],
+    "eisai": [
+      "Eisai Co., Ltd.",
+      "Eisai GmbH",
+      "Eisai Inc.",
+      "Eisai Limited"
+    ],
+    "istinyeuniversity": [
+      "Istinye University",
+      "İstinye University"
+    ],
+    "shanghaihenliusbiotech": [
+      "Shanghai Henlius Biotech",
+      "Shanghai Henlius Biotech Co., Ltd."
+    ],
+    "beonemedicines": [
+      "BeOne Medicines",
+      "BeOne Medicines LTD"
+    ],
+    "orebrouniversitysweden": [
+      "Orebro University, Sweden",
+      "Örebro University, Sweden"
+    ],
+    "universityofjaen": [
+      "University of Jaen",
+      "University of Jaén"
+    ],
+    "universityofbath": [
+      "The University of Bath",
+      "University of Bath"
+    ],
+    "shionogi": [
+      "Shionogi",
+      "Shionogi Inc."
+    ],
+    "bauschlomb": [
+      "Bausch & Lomb GmbH",
+      "Bausch & Lomb Incorporated"
+    ],
+    "universidadmiguelhernandezdeelche": [
+      "Universidad Miguel Hernandez de Elche",
+      "Universidad Miguel Hernández de Elche."
+    ],
+    "sunpharmaceuticalindustries": [
+      "Sun Pharmaceutical Industries Limited",
+      "Sun Pharmaceutical Industries Ltd",
+      "Sun Pharmaceutical Industries, Inc."
+    ],
+    "radiclescience": [
+      "Radicle Science",
+      "Radicle Science Inc."
+    ],
+    "kyowakirin": [
+      "Kyowa Kirin Co., Ltd.",
+      "Kyowa Kirin, Inc."
+    ]
+  },
+  "da_controllare_a_mano": {
+    "quanti_casi": {
+      "numero di partecipanti sospetto": 187,
+      "date impossibili tolte": 7,
+      "possibili studi doppi: stesso ente e stesso codice interno": 43,
+      "possibili studi doppi: stesso ente e stesso titolo": 946
+    },
+    "numero di partecipanti sospetto": [
+      {
+        "nct": "NCT04756609",
+        "partecipanti": 138352,
+        "tipo": "ACTUAL",
+        "titolo": "Systematic Offer of Nurse-Driven Screening for COVID-19 in Emergency Departments in the Paris Metropolitan Area, DEPIST-COVID"
+      },
+      {
+        "nct": "NCT05678699",
+        "partecipanti": 10000000,
+        "tipo": "ESTIMATED",
+        "titolo": "The Effects of Medicaid Policy Interventions on Severe Maternal Morbidity"
+      },
+      {
+        "nct": "NCT03662022",
+        "partecipanti": 144000,
+        "tipo": "ACTUAL",
+        "titolo": "Post ExpOsure Prophylaxis for LEprosy in the Comoros and Madagascar"
+      },
+      {
+        "nct": "NCT05225064",
+        "partecipanti": 114512,
+        "tipo": "ACTUAL",
+        "titolo": "Increasing COVID-19 Vaccine Uptake in Developing Countries (Bihar)"
+      },
+      {
+        "nct": "NCT05493787",
+        "partecipanti": 139503,
+        "tipo": "ACTUAL",
+        "titolo": "Nudging Flu Vaccination by Making it Easy for Patients to Schedule a Flu Shot"
+      },
+      {
+        "nct": "NCT03407638",
+        "partecipanti": 377373,
+        "tipo": "ACTUAL",
+        "titolo": "PRimary Care Opioid Use Disorders Treatment (PROUD) Trial"
+      },
+      {
+        "nct": "NCT06887699",
+        "partecipanti": 212000,
+        "tipo": "ESTIMATED",
+        "titolo": "The Impact of Artificial Intelligence Electrocardiography on Occlusion Myocardial Infarction Management Under the Value-Based Payment System"
+      },
+      {
+        "nct": "NCT05535777",
+        "partecipanti": 246295,
+        "tipo": "ACTUAL",
+        "titolo": "Patient Portal Flu Vaccine Reminders_RCT 5 (LADHS)"
+      },
+      {
+        "nct": "NCT05542004",
+        "partecipanti": 964870,
+        "tipo": "ACTUAL",
+        "titolo": "Nationwide Utilization of Danish Government Electronic Letter System for Increasing InFLUenza Vaccine Uptake"
+      },
+      {
+        "nct": "NCT06249542",
+        "partecipanti": 363936,
+        "tipo": "ACTUAL",
+        "titolo": "Implementing Screening for Cannabis and Other Drug Use Disorders in Primary Care: Impact on Diagnosis and Treatment"
+      },
+      {
+        "nct": "NCT05010395",
+        "partecipanti": 811795,
+        "tipo": "ACTUAL",
+        "titolo": "Increasing Health Insurance Enrollment Among Uninsured Americans"
+      },
+      {
+        "nct": "NCT05508698",
+        "partecipanti": 230962,
+        "tipo": "ACTUAL",
+        "titolo": "Flu Shot Pre-visit Questionnaire"
+      },
+      {
+        "nct": "NCT04450914",
+        "partecipanti": 112127,
+        "tipo": "ACTUAL",
+        "titolo": "Implementing Shared Decision Making (SDM) For Individualized CV Prevention (SDM4IP)"
+      },
+      {
+        "nct": "NCT05676541",
+        "partecipanti": 117000,
+        "tipo": "ACTUAL",
+        "titolo": "Enhanced Care for Patients With Complex Multimorbidity in Primary Care"
+      },
+      {
+        "nct": "NCT04533685",
+        "partecipanti": 213773,
+        "tipo": "ACTUAL",
+        "titolo": "Patient Portal Reminder/Recall for Influenza Vaccination in a Health System- UCLA Portal R/R Influenza RCT 3"
+      },
+      {
+        "nct": "NCT05052190",
+        "partecipanti": 239567,
+        "tipo": "ACTUAL",
+        "titolo": "Patient Portal Flu Vaccine Reminders_RCT 4"
+      },
+      {
+        "nct": "NCT03690128",
+        "partecipanti": 150000,
+        "tipo": "ACTUAL",
+        "titolo": "Individual Early Warning Score (I-EWS)"
+      },
+      {
+        "nct": "NCT06506812",
+        "partecipanti": 466320,
+        "tipo": "ACTUAL",
+        "titolo": "Pooled Analysis of Methodologically Harmonized Pragmatic Randomized Trials of High-Dose vs. Standard-Dose Influenza Vaccine Against Severe Clinical Outcomes"
+      },
+      {
+        "nct": "NCT06779617",
+        "partecipanti": 150000,
+        "tipo": "ESTIMATED",
+        "titolo": "UMMS Sepsis Early Prediction Score (SEPSys) and RESCUE Score Combined Clinical Trial"
+      },
+      {
+        "nct": "NCT06330480",
+        "partecipanti": 320000,
+        "tipo": "ESTIMATED",
+        "titolo": "Check@Home: General Population Screening for Early Detection of Atrial Fibrillation and Chronic Kidney Disease"
+      },
+      {
+        "nct": "NCT07783490",
+        "partecipanti": 176000,
+        "tipo": "ESTIMATED",
+        "titolo": "Suicide Safety Planning"
+      },
+      {
+        "nct": "NCT06904469",
+        "partecipanti": 170306,
+        "tipo": "ESTIMATED",
+        "titolo": "Ostrobothnia Digital Clinic Experiment"
+      },
+      {
+        "nct": "NCT04781205",
+        "partecipanti": 200000,
+        "tipo": "ESTIMATED",
+        "titolo": "Genome Driven Primary Care Clinics - an RCT"
+      },
+      {
+        "nct": "NCT05301296",
+        "partecipanti": 115290,
+        "tipo": "ACTUAL",
+        "titolo": "Trivandrum Breast Cancer Screening Trial"
+      },
+      {
+        "nct": "NCT07838038",
+        "partecipanti": 1300000,
+        "tipo": "ESTIMATED",
+        "titolo": "Effect of Messaging on Pragmatic Outcomes Within an Integrated Healthcare System"
+      },
+      {
+        "nct": "NCT05229679",
+        "partecipanti": 180000,
+        "tipo": "ESTIMATED",
+        "titolo": "HPV-based Screening Among Women 23-29 Years of Age"
+      },
+      {
+        "nct": "NCT07669168",
+        "partecipanti": 1000000,
+        "tipo": "ESTIMATED",
+        "titolo": "Health Ahead Comparative Effectiveness Study"
+      },
+      {
+        "nct": "NCT04789902",
+        "partecipanti": 436052,
+        "tipo": "ACTUAL",
+        "titolo": "SurgeCon: An Emergency Department Surge Management Platform"
+      },
+      {
+        "nct": "NCT07790523",
+        "partecipanti": 410000,
+        "tipo": "ESTIMATED",
+        "titolo": "Effectiveness of An Influenza/COVID-19 Vaccine (mCombriax [mRNA-1083]) in Adults ≥ 65 Years"
+      },
+      {
+        "nct": "NCT05558423",
+        "partecipanti": 150000,
+        "tipo": "ESTIMATED",
+        "titolo": "ZOE Health Study: The Intermittent Fasting Study"
+      },
+      {
+        "nct": "NCT05285202",
+        "partecipanti": 146539,
+        "tipo": "ACTUAL",
+        "titolo": "Clinic-based Versus Hotspot-focused Active TB Case Finding"
+      },
+      {
+        "nct": "NCT05586178",
+        "partecipanti": 177720,
+        "tipo": "ACTUAL",
+        "titolo": "Information Provision and Consistency Framing to Increase COVID-19 Booster Uptake"
+      },
+      {
+        "nct": "NCT04910802",
+        "partecipanti": 150000,
+        "tipo": "ESTIMATED",
+        "titolo": "Concomitant HPV Vaccination and HPV Screening HPV Infection and Cervical Cancer in Sweden"
+      },
+      {
+        "nct": "NCT05621226",
+        "partecipanti": 520000,
+        "tipo": "ACTUAL",
+        "titolo": "Message Communicating Latest Data on COVID-19 Transmission in Patient's Area"
+      },
+      {
+        "nct": "NCT03932708",
+        "partecipanti": 700000,
+        "tipo": "ESTIMATED",
+        "titolo": "Improving Antibiotic Use in Urgent Care Facilities"
+      },
+      {
+        "nct": "NCT05872373",
+        "partecipanti": 180000,
+        "tipo": "ESTIMATED",
+        "titolo": "Snakebite Prevention and First Aid Through Community Engagement"
+      },
+      {
+        "nct": "NCT05597280",
+        "partecipanti": 124000,
+        "tipo": "ESTIMATED",
+        "titolo": "Bedaquiline Enhanced Post ExpOsure Prophylaxis for Leprosy"
+      },
+      {
+        "nct": "NCT07121673",
+        "partecipanti": 306524,
+        "tipo": "ACTUAL",
+        "titolo": "The Effects of Bundling Dental and Medical Appointments and Price on Uptake of Preventive Dental Care"
+      },
+      {
+        "nct": "NCT05288023",
+        "partecipanti": 169707,
+        "tipo": "ACTUAL",
+        "titolo": "Azithromycin for Child Survival in Niger: Programmatic Trial (AVENIR)"
+      },
+      {
+        "nct": "NCT04224987",
+        "partecipanti": 864493,
+        "tipo": "ACTUAL",
+        "titolo": "Azithromycin for Child Survival in Niger: Mortality and Resistance Trial"
+      },
+      {
+        "nct": "NCT07382414",
+        "partecipanti": 123000,
+        "tipo": "ESTIMATED",
+        "titolo": "Electronic Letters to Improve Patient Activation in IHD: The NUDGE-IHD Trial"
+      },
+      {
+        "nct": "NCT04053075",
+        "partecipanti": 2905455,
+        "tipo": "ACTUAL",
+        "titolo": "CLUSTER Trial for Outbreak Detection and Response"
+      },
+      {
+        "nct": "NCT04590066",
+        "partecipanti": 734383,
+        "tipo": "ACTUAL",
+        "titolo": "Testing Multiple Behavioral Science Strategies to Increase Flu-Shot Rates at a Large Retail Pharmacy"
+      },
+      {
+        "nct": "NCT07814521",
+        "partecipanti": 180000,
+        "tipo": "ESTIMATED",
+        "titolo": "Clinician Motivational Interviewing Training Evaluation"
+      },
+      {
+        "nct": "NCT04501458",
+        "partecipanti": 200000,
+        "tipo": "ESTIMATED",
+        "titolo": "Western Kenya Integrated COVID-19 Response"
+      },
+      {
+        "nct": "NCT07927387",
+        "partecipanti": 102000,
+        "tipo": "ESTIMATED",
+        "titolo": "Health Information Framing, Source Characteristics, and Health Behavior Promotion"
+      },
+      {
+        "nct": "NCT04110314",
+        "partecipanti": 430636,
+        "tipo": "ACTUAL",
+        "titolo": "Patient Portal Reminder/Recall for Influenza Vaccination in a Health System- RCT 2"
+      },
+      {
+        "nct": "NCT07634718",
+        "partecipanti": 125000,
+        "tipo": "ESTIMATED",
+        "titolo": "Implementation Trial In patieNts With rEnal failuRe and diAbetes for Major Adverse reNal and Cardiovascular Events"
+      },
+      {
+        "nct": "NCT07126041",
+        "partecipanti": 1750000,
+        "tipo": "ESTIMATED",
+        "titolo": "Scalable Public Health Empowerment, Research, and Education Sites (SPHERES)"
+      },
+      {
+        "nct": "NCT06232551",
+        "partecipanti": 152000,
+        "tipo": "ESTIMATED",
+        "titolo": "Alerting Providers at Patient Hospital Discharge to Consider Prescribing Rivaroxaban to Reduce Venous Thromboembolism"
+      },
+      {
+        "nct": "NCT06251323",
+        "partecipanti": 119680,
+        "tipo": "ESTIMATED",
+        "titolo": "Implementing Scalable, PAtient-centered, Team-based, Technology-enabled Care for Adults With Type 2 Diabetes (iPATH)"
+      },
+      {
+        "nct": "NCT06600490",
+        "partecipanti": 308978,
+        "tipo": "ACTUAL",
+        "titolo": "Nationwide Utilization of Danish Government Electronic Letter System for Confirming the Effectiveness of Behavioral Nudges in Increasing InFLUenza Vaccine Uptake Among Adults With Chronic Disease"
+      },
+      {
+        "nct": "NCT07382804",
+        "partecipanti": 227000,
+        "tipo": "ESTIMATED",
+        "titolo": "Mobile Behavioral Activation Program With Wearable Sensors and Secure Activity Verification"
+      },
+      {
+        "nct": "NCT05730582",
+        "partecipanti": 500000,
+        "tipo": "ESTIMATED",
+        "titolo": "Increasing Uptake of EHR-enabled Population Health Outreach Strategies to Improve Diabetes Screening"
+      },
+      {
+        "nct": "NCT05993260",
+        "partecipanti": 1825937,
+        "tipo": "ACTUAL",
+        "titolo": "Using Text Messages to Boost COVID-19 Vaccine Booking Rate"
+      },
+      {
+        "nct": "NCT05612386",
+        "partecipanti": 520000,
+        "tipo": "ACTUAL",
+        "titolo": "Planning Message Recommending Same Time/Location as Last Vaccine"
+      },
+      {
+        "nct": "NCT03439553",
+        "partecipanti": 2000000,
+        "tipo": "ACTUAL",
+        "titolo": "Estimating the Short-term Effectiveness of Online Advertisements for Improving Health"
+      },
+      {
+        "nct": "NCT04604457",
+        "partecipanti": 127070,
+        "tipo": "ACTUAL",
+        "titolo": "Impact of Predictive Modeling on Time to Palliative Care in an Outpatient Primary Care Population"
+      },
+      {
+        "nct": "NCT07485283",
+        "partecipanti": 168460,
+        "tipo": "ACTUAL",
+        "titolo": "Recombinant Herpes Zoster Vaccine for Prevention of Cardiovascular Events and Dementia"
+      },
+      {
+        "nct": "NCT05423743",
+        "partecipanti": 198480,
+        "tipo": "ACTUAL",
+        "titolo": "INSPIRE Trial for Abdominal Infections"
+      },
+      {
+        "nct": "NCT04458350",
+        "partecipanti": 251966,
+        "tipo": "ACTUAL",
+        "titolo": "SNAP Fruit and Vegetable Incentive Program Digital Promotions for Farmers' Markets"
+      },
+      {
+        "nct": "NCT04067297",
+        "partecipanti": 500000,
+        "tipo": "ESTIMATED",
+        "titolo": "Using Big Data to Conduct Innovative Cardiovascular Clinical Trials"
+      },
+      {
+        "nct": "NCT05499299",
+        "partecipanti": 127000,
+        "tipo": "ACTUAL",
+        "titolo": "Volatility and Heterogeneity of Vaccine Sentiments Means Continuous Monitoring is Needed When Measuring Message Effectiveness"
+      },
+      {
+        "nct": "NCT06017687",
+        "partecipanti": 500000,
+        "tipo": "ESTIMATED",
+        "titolo": "Data Collection and Evaluation of OptiBP Under Investigational Use"
+      },
+      {
+        "nct": "NCT05607082",
+        "partecipanti": 2600000,
+        "tipo": "ACTUAL",
+        "titolo": "COVID-19 Bivalent Booster Megastudy"
+      },
+      {
+        "nct": "NCT05613764",
+        "partecipanti": 520000,
+        "tipo": "ACTUAL",
+        "titolo": "Message From Local Pharmacy Team"
+      },
+      {
+        "nct": "NCT07068685",
+        "partecipanti": 500000,
+        "tipo": "ESTIMATED",
+        "titolo": "Pilot Testing Suicide Risk Prediction Algorithms in Primary Care"
+      },
+      {
+        "nct": "NCT04410458",
+        "partecipanti": 506517,
+        "tipo": "ESTIMATED",
+        "titolo": "Recruit Blood Donors Via SMS During Epidemic of COVID-19 （Repeat Trial）"
+      },
+      {
+        "nct": "NCT03944447",
+        "partecipanti": 200000,
+        "tipo": "ESTIMATED",
+        "titolo": "Outcomes Mandate National Integration With Cannabis as Medicine"
+      },
+      {
+        "nct": "NCT06676787",
+        "partecipanti": 115589,
+        "tipo": "ACTUAL",
+        "titolo": "Evaluating the Impact of Demand-Side Incentives (DSI) on Zero Dose Burden and Immunisation Coverage in Nigeria"
+      },
+      {
+        "nct": "NCT04182126",
+        "partecipanti": 122872,
+        "tipo": "ACTUAL",
+        "titolo": "Adaptive Interventions for Optimizing Malaria Control: a Cluster-Randomized SMART Trial"
+      },
+      {
+        "nct": "NCT06364891",
+        "partecipanti": 150383,
+        "tipo": "ACTUAL",
+        "titolo": "Assessing the Impact of a Digital VMMC Platform"
+      },
+      {
+        "nct": "NCT04689178",
+        "partecipanti": 195000,
+        "tipo": "ESTIMATED",
+        "titolo": "Cervical Cancer Screening Uptake: A Randomised Controlled Trial Assessing the Effect of Sending Invitation Letters to Nonadherent Women"
+      },
+      {
+        "nct": "NCT04431180",
+        "partecipanti": 403535,
+        "tipo": "ESTIMATED",
+        "titolo": "Recruit Blood Donors Via SMS During Epidemic of COVID-19 #Second Repeat Trial#"
+      },
+      {
+        "nct": "NCT06444633",
+        "partecipanti": 102650,
+        "tipo": "ACTUAL",
+        "titolo": "The Impact of Pre-emptive Home Delivery of ORS + Zinc on Treatment for Child Diarrhea"
+      },
+      {
+        "nct": "NCT05282147",
+        "partecipanti": 140000,
+        "tipo": "ESTIMATED",
+        "titolo": "Digital Imaging Versus Ophthalmoscopy"
+      },
+      {
+        "nct": "NCT04415515",
+        "partecipanti": 592023,
+        "tipo": "ACTUAL",
+        "titolo": "Standard Care Coordination Expansion Pilot"
+      },
+      {
+        "nct": "NCT05148845",
+        "partecipanti": 500000,
+        "tipo": "ACTUAL",
+        "titolo": "Sisonke 2 - A COVID-19 Vaccine Boost Open Label Study."
+      },
+      {
+        "nct": "NCT05016895",
+        "partecipanti": 767535,
+        "tipo": "ACTUAL",
+        "titolo": "REACH2: Implementation Research on Bi-Annual Mass Distribution of Azithromycin to Children 1-11 Months in Côte d'Ivoire"
+      },
+      {
+        "nct": "NCT06027385",
+        "partecipanti": 300000,
+        "tipo": "ACTUAL",
+        "titolo": "Genetic Newborn Screening for Cystinosis and Spinal Muscular Atrophy"
+      },
+      {
+        "nct": "NCT06571747",
+        "partecipanti": 3668428,
+        "tipo": "ACTUAL",
+        "titolo": "Kaiser Permanente VACCination Improvement With Nudge-based CardiovAscular Targeted Engagement"
+      },
+      {
+        "nct": "NCT04946955",
+        "partecipanti": 12000000,
+        "tipo": "ESTIMATED",
+        "titolo": "Adaptation of a French E-health Tool for Suicide Prevention in Young Populations"
+      },
+      {
+        "nct": "NCT04800965",
+        "partecipanti": 200000,
+        "tipo": "ACTUAL",
+        "titolo": "Text-based Interventions to Promote COVID-19 Vaccinations"
+      },
+      {
+        "nct": "NCT05365048",
+        "partecipanti": 301201,
+        "tipo": "ESTIMATED",
+        "titolo": "Provider Recommendation and HPV Vaccination"
+      },
+      {
+        "nct": "NCT04424511",
+        "partecipanti": 149201,
+        "tipo": "ACTUAL",
+        "titolo": "Effects of Mass Drug Administration of Azithromycin on Mortality and Other Outcomes Among 1-11 Month Old Infants in Mali"
+      },
+      {
+        "nct": "NCT06793592",
+        "partecipanti": 110000,
+        "tipo": "ACTUAL",
+        "titolo": "Recruiting Healthcare Workers on the International Labor Market: A Megastudy"
+      },
+      {
+        "nct": "NCT05438901",
+        "partecipanti": 12317546,
+        "tipo": "ACTUAL",
+        "titolo": "Investigation of Oxidant-antioxidant Status in Patients Treated With Hirudotherapy"
+      },
+      {
+        "nct": "NCT07661823",
+        "partecipanti": 1000000,
+        "tipo": "ESTIMATED",
+        "titolo": "QAIAx - SGI/SI Smart Health Cities: Microcity Enclave Program (Quantum SI/AGI Agency a/k/a AI City Hall Project - UPSTO App Nos. 64/074,526, 64/063,557, 64/105,164, 63/903,181, 63/729,428, 64/125,360; USPTO EO 9424 Assignment ID: 2101042 / ARN: REEL/FRAME: 76481/0026 - OUSD-R&E, Department of War)"
+      },
+      {
+        "nct": "NCT07314697",
+        "partecipanti": 300000,
+        "tipo": "ESTIMATED",
+        "titolo": "Arrival Time Implementation"
+      },
+      {
+        "nct": "NCT06528626",
+        "partecipanti": 240000,
+        "tipo": "ESTIMATED",
+        "titolo": "Tools to Identify People At Risk or Already Infected with HIV and HCV"
+      },
+      {
+        "nct": "NCT03411785",
+        "partecipanti": 5326531,
+        "tipo": "ESTIMATED",
+        "titolo": "Evaluation of the Comprehensive Primary Care Plus (CPC+) Model"
+      },
+      {
+        "nct": "NCT06934239",
+        "partecipanti": 400000,
+        "tipo": "ESTIMATED",
+        "titolo": "A Trial Comparing Screening Mammography With and Without Assistance From Artificial Intelligence for Breast Cancer Detection and Recall Rates in Adult Patients"
+      },
+      {
+        "nct": "NCT03719170",
+        "partecipanti": 220306,
+        "tipo": "ACTUAL",
+        "titolo": "Evaluation of the National Randomized Proton Pump Inhibitor De-prescribing (RaPPID) Program"
+      },
+      {
+        "nct": "NCT04380415",
+        "partecipanti": 450000,
+        "tipo": "ACTUAL",
+        "titolo": "Validation of Software for Assessment of Atrial Fibrillation From PPG Data Acquired by a Wearable Smartwatch"
+      },
+      {
+        "nct": "NCT04911790",
+        "partecipanti": 131650,
+        "tipo": "ACTUAL",
+        "titolo": "Safety of an Inactivated SARS-CoV-2 Vaccine for Prevention of COVID-19 in Adults"
+      },
+      {
+        "nct": "NCT06467487",
+        "partecipanti": 214526,
+        "tipo": "ACTUAL",
+        "titolo": "Electronic Health Record Strategies to Promote Diverse Participation in Research AIM 2"
+      },
+      {
+        "nct": "NCT05386316",
+        "partecipanti": 540000,
+        "tipo": "ESTIMATED",
+        "titolo": "The Maternal Health Multilevel Intervention for Racial Equity (MIRACLE) Project"
+      },
+      {
+        "nct": "NCT06646406",
+        "partecipanti": 114165,
+        "tipo": "ACTUAL",
+        "titolo": "Evaluation of a Multilevel Intervention on Adult COVID-19 and Influenza Vaccination Rate"
+      },
+      {
+        "nct": "NCT06587984",
+        "partecipanti": 228361,
+        "tipo": "ACTUAL",
+        "titolo": "Influenza Reminder Text-Messaging"
+      },
+      {
+        "nct": "NCT07136233",
+        "partecipanti": 1600000,
+        "tipo": "ACTUAL",
+        "titolo": "Impact of Benefit Inserts on Health Plan Selection and Utilization Among Renewing Covered California Members"
+      },
+      {
+        "nct": "NCT05027464",
+        "partecipanti": 338718,
+        "tipo": "ACTUAL",
+        "titolo": "Developing and Testing a COVID-19 Vaccination Acceptance Intervention"
+      },
+      {
+        "nct": "NCT04630054",
+        "partecipanti": 350000,
+        "tipo": "ACTUAL",
+        "titolo": "Face Masks to Reduce COVID-19 in Bangladesh"
+      },
+      {
+        "nct": "NCT05505682",
+        "partecipanti": 724428,
+        "tipo": "ACTUAL",
+        "titolo": "Impact of Project Wolbachia - Singapore on Dengue Incidence"
+      },
+      {
+        "nct": "NCT05520242",
+        "partecipanti": 201200,
+        "tipo": "ACTUAL",
+        "titolo": "Use of Animations Movies to Increase Response in a National Health Survey"
+      },
+      {
+        "nct": "NCT04323137",
+        "partecipanti": 117649,
+        "tipo": "ACTUAL",
+        "titolo": "Encouraging Flu Vaccination Among High-Risk Patients Identified by ML"
+      },
+      {
+        "nct": "NCT06483854",
+        "partecipanti": 230907,
+        "tipo": "ESTIMATED",
+        "titolo": "Healer-initiated HIV Counseling and Testing Versus Standard of Care in Rural South Africa"
+      },
+      {
+        "nct": "NCT06486766",
+        "partecipanti": 1000000,
+        "tipo": "ACTUAL",
+        "titolo": "Effectiveness of SMS Nudging to Increase Coverage of Influenza Vaccination Among the Elderly"
+      },
+      {
+        "nct": "NCT06342375",
+        "partecipanti": 230000,
+        "tipo": "ESTIMATED",
+        "titolo": "Enrollment Barriers, Procedural Denials, and Loss of Medicaid Coverage"
+      },
+      {
+        "nct": "NCT07368504",
+        "partecipanti": 200000,
+        "tipo": "ESTIMATED",
+        "titolo": "AI for Newborn Metabolic Screening"
+      },
+      {
+        "nct": "NCT06358872",
+        "partecipanti": 3300000,
+        "tipo": "ESTIMATED",
+        "titolo": "Azithromycin for Child Survival in Niger II"
+      },
+      {
+        "nct": "NCT07135310",
+        "partecipanti": 1696000,
+        "tipo": "ESTIMATED",
+        "titolo": "STROKE 120 ACTION Trial"
+      },
+      {
+        "nct": "NCT07656584",
+        "partecipanti": 126870,
+        "tipo": "ESTIMATED",
+        "titolo": "Implementation of Communication Disability Collection and Accommodations in Primary Care Settings"
+      },
+      {
+        "nct": "NCT06655974",
+        "partecipanti": 518512,
+        "tipo": "ACTUAL",
+        "titolo": "Predictive Modeling for Social Needs in Emergency Department Settings"
+      },
+      {
+        "nct": "NCT05843851",
+        "partecipanti": 200000,
+        "tipo": "ESTIMATED",
+        "titolo": "Genetic Newborn Screening for Cystinosis and Primary Hyperoxaluria"
+      },
+      {
+        "nct": "NCT04895683",
+        "partecipanti": 120000,
+        "tipo": "ESTIMATED",
+        "titolo": "Using Text Messages to Improve COVID-19 Vaccination Uptake"
+      },
+      {
+        "nct": "NCT05456022",
+        "partecipanti": 1000000,
+        "tipo": "ESTIMATED",
+        "titolo": "Therapeutic Efficacy of Quercetin Versus Its Encapsulated Nanoparticle on Tongue Squamous Cell Carcinoma Cell Line"
+      },
+      {
+        "nct": "NCT06632886",
+        "partecipanti": 1000000,
+        "tipo": "ESTIMATED",
+        "titolo": "AI-Assisted Non-Contrast CT for Multi-Cancer Screening"
+      },
+      {
+        "nct": "NCT03989167",
+        "partecipanti": 472029,
+        "tipo": "ACTUAL",
+        "titolo": "Clinical Decision Support for Familial Hypercholesterolemia"
+      },
+      {
+        "nct": "NCT05045599",
+        "partecipanti": 125000,
+        "tipo": "ESTIMATED",
+        "titolo": "Effectiveness of Integrating Family Planning - Maternal, Newborn and Child Health (MNCH) Services on Uptake of Voluntary Modern Contraceptive Methods"
+      },
+      {
+        "nct": "NCT04003454",
+        "partecipanti": 147533,
+        "tipo": "ACTUAL",
+        "titolo": "The DETECT HCV Screening Trial"
+      },
+      {
+        "nct": "NCT05382130",
+        "partecipanti": 152082,
+        "tipo": "ACTUAL",
+        "titolo": "INTEGrating Ag-RDTs for COVID-19 in MNCH,HIV and TB Services in Cameroon and Kenya"
+      },
+      {
+        "nct": "NCT05436392",
+        "partecipanti": 517611,
+        "tipo": "ACTUAL",
+        "titolo": "De-adopting Routine Preoperative Benzodiazepines for Older Surgical Patients"
+      },
+      {
+        "nct": "NCT03455478",
+        "partecipanti": 1000000,
+        "tipo": "ESTIMATED",
+        "titolo": "Shanghai Eye Study for Adults"
+      },
+      {
+        "nct": "NCT05525494",
+        "partecipanti": 262085,
+        "tipo": "ACTUAL",
+        "titolo": "Patient Portal Flu Vaccine Reminders (5)"
+      },
+      {
+        "nct": "NCT06719193",
+        "partecipanti": 131438,
+        "tipo": "ESTIMATED",
+        "titolo": "DeMONSTRATE-TB Study in Ethiopia"
+      },
+      {
+        "nct": "NCT05560802",
+        "partecipanti": 120000,
+        "tipo": "ESTIMATED",
+        "titolo": "Can the Use of a Next Generation Partograph Improve Neonatal Outcomes? (PICRINO)"
+      },
+      {
+        "nct": "NCT06032390",
+        "partecipanti": 150000,
+        "tipo": "ESTIMATED",
+        "titolo": "Artificial Intelligence in Mammography Screening in Norway"
+      },
+      {
+        "nct": "NCT05715424",
+        "partecipanti": 1000000,
+        "tipo": "ESTIMATED",
+        "titolo": "Community Intervention and Demonstration Area Construction"
+      },
+      {
+        "nct": "NCT03666026",
+        "partecipanti": 164205,
+        "tipo": "ACTUAL",
+        "titolo": "Patient Portal - Flu Reminder Recall"
+      },
+      {
+        "nct": "NCT06090578",
+        "partecipanti": 180000,
+        "tipo": "ESTIMATED",
+        "titolo": "TabCAT Brain Health Assessment in Primary Care"
+      },
+      {
+        "nct": "NCT04494620",
+        "partecipanti": 191873,
+        "tipo": "ACTUAL",
+        "titolo": "Evaluating Oral Visual Inspection in the Control of Oral Cancer"
+      },
+      {
+        "nct": "NCT06141655",
+        "partecipanti": 134476,
+        "tipo": "ACTUAL",
+        "titolo": "HD vs SD Quadrivalent Influenza Vaccine in Adults Aged 65 to 79 Years in Galicia"
+      },
+      {
+        "nct": "NCT06060535",
+        "partecipanti": 394000,
+        "tipo": "ESTIMATED",
+        "titolo": "Implementation of Suicide Risk Models in Health Systems"
+      },
+      {
+        "nct": "NCT07465952",
+        "partecipanti": 172800,
+        "tipo": "ESTIMATED",
+        "titolo": "The Effects of Price Reductions on Uptake of Preventive Dental Care"
+      },
+      {
+        "nct": "NCT04735835",
+        "partecipanti": 250000,
+        "tipo": "ESTIMATED",
+        "titolo": "Personalized Responses to Dietary Composition Trial 3"
+      },
+      {
+        "nct": "NCT04951310",
+        "partecipanti": 3827656,
+        "tipo": "ACTUAL",
+        "titolo": "COVID-19 Vaccinations With a Sweepstakes"
+      },
+      {
+        "nct": "NCT07355569",
+        "partecipanti": 133770,
+        "tipo": "ACTUAL",
+        "titolo": "The Effect on Attendance of an SMS Notification Prior to a Scheduled Screening Appointment in BreastScreen Norway"
+      },
+      {
+        "nct": "NCT07684053",
+        "partecipanti": 100060,
+        "tipo": "ESTIMATED",
+        "titolo": "Digital Screening for Atrial Fibrillation to Prevent Stroke"
+      },
+      {
+        "nct": "NCT07227714",
+        "partecipanti": 150000,
+        "tipo": "ESTIMATED",
+        "titolo": "Effect of Vision Centers on Access to Eye Care and Eye Health Outcomes"
+      },
+      {
+        "nct": "NCT06263621",
+        "partecipanti": 101481,
+        "tipo": "ACTUAL",
+        "titolo": "Changing Portion Size Descriptions in a Cafeteria"
+      },
+      {
+        "nct": "NCT04184544",
+        "partecipanti": 5000000,
+        "tipo": "ESTIMATED",
+        "titolo": "Scaling up Evidence Based MNCH Interventions : A Quasi Experimental Study Umeed e Nau (UeN) Project"
+      },
+      {
+        "nct": "NCT04370886",
+        "partecipanti": 456517,
+        "tipo": "ACTUAL",
+        "titolo": "Recruit Blood Donors Via SMS During Epidemic of COVID-19"
+      },
+      {
+        "nct": "NCT07914283",
+        "partecipanti": 120000,
+        "tipo": "ESTIMATED",
+        "titolo": "Implementation of a Person-Centered and Integrated Care Pathway for Hypertension"
+      },
+      {
+        "nct": "NCT05798013",
+        "partecipanti": 102072,
+        "tipo": "ESTIMATED",
+        "titolo": "Effectiveness of Digital Health Management on Patients With Head and Neck Vascular Stenosis"
+      },
+      {
+        "nct": "NCT05212428",
+        "partecipanti": 110000,
+        "tipo": "ESTIMATED",
+        "titolo": "DNA Sequencing in Clinical Practice, Mayo Clinic Health Tapestry Study"
+      },
+      {
+        "nct": "NCT04651504",
+        "partecipanti": 185903,
+        "tipo": "ACTUAL",
+        "titolo": "Rural Colon Cancer Screening Toolkit Intervention"
+      },
+      {
+        "nct": "NCT07821671",
+        "partecipanti": 223165,
+        "tipo": "ESTIMATED",
+        "titolo": "Improving TelePrEP Initiation and Retention Outcomes in the US: The MISTR+ Study"
+      },
+      {
+        "nct": "NCT05586204",
+        "partecipanti": 154977,
+        "tipo": "ACTUAL",
+        "titolo": "Boost Intentions and Facilitate Action to Promote COVID-19 Booster Take-up"
+      },
+      {
+        "nct": "NCT03818659",
+        "partecipanti": 1238835,
+        "tipo": "ACTUAL",
+        "titolo": "Improving BP Control in Diverse Populations Using BP MAP"
+      },
+      {
+        "nct": "NCT05348603",
+        "partecipanti": 726199,
+        "tipo": "ACTUAL",
+        "titolo": "Electronic Health Record Strategies to Promote Diverse Participation in Research"
+      },
+      {
+        "nct": "NCT07237919",
+        "partecipanti": 226821,
+        "tipo": "ESTIMATED",
+        "titolo": "Improving the Accuracy of Artificial Intelligence Triage in Primary Care"
+      },
+      {
+        "nct": "NCT06030739",
+        "partecipanti": 299881,
+        "tipo": "ACTUAL",
+        "titolo": "Nationwide Utilization of Danish Government Electronic Letter System for Increasing InFLUenza Vaccine Uptake Among Adults With Chronic Disease"
+      },
+      {
+        "nct": "NCT07314307",
+        "partecipanti": 150000,
+        "tipo": "ESTIMATED",
+        "titolo": "Vaccine Effectiveness of One Dose of the Nonavalent Human Papillomavirus (HPV) Vaccine Among Young-adult Women in Sweden Among Women Participating in a Clinical Trial of Concomitant HPV Vaccination and Screening"
+      },
+      {
+        "nct": "NCT06125470",
+        "partecipanti": 236000,
+        "tipo": "ESTIMATED",
+        "titolo": "SihatMand Khandaan Healthy Families for Pakistan"
+      },
+      {
+        "nct": "NCT06359587",
+        "partecipanti": 700000,
+        "tipo": "ESTIMATED",
+        "titolo": "Re-Purposing the Ordering of Routine Laboratory Tests in Hospitals in British Columbia"
+      },
+      {
+        "nct": "NCT06684743",
+        "partecipanti": 690000,
+        "tipo": "ESTIMATED",
+        "titolo": "Vaccine Effectiveness of a Bivalent RSV Prefusion F Protein-Based Vaccine for Preventing RSV Hospitalizations in Adults"
+      },
+      {
+        "nct": "NCT07644910",
+        "partecipanti": 235000,
+        "tipo": "ESTIMATED",
+        "titolo": "Nudging Preventive Screening Via Message Framing and Bundling"
+      },
+      {
+        "nct": "NCT07498322",
+        "partecipanti": 271031,
+        "tipo": "ESTIMATED",
+        "titolo": "Chicago Data-driven Opioid Use Disorder Screening, Engagement, Treatment and Planning System"
+      },
+      {
+        "nct": "NCT05423756",
+        "partecipanti": 118562,
+        "tipo": "ACTUAL",
+        "titolo": "INSPIRE Trial for Skin and Soft Tissue Infections"
+      },
+      {
+        "nct": "NCT05517174",
+        "partecipanti": 332438,
+        "tipo": "ACTUAL",
+        "titolo": "A Pragmatic Randomized Trial to Evaluate the Effectiveness of High-Dose Quadrivalent Influenza Vaccine vs. Standard-Dose Quadrivalent Influenza Vaccine in Older Adults"
+      },
+      {
+        "nct": "NCT05537441",
+        "partecipanti": 228831,
+        "tipo": "ACTUAL",
+        "titolo": "Precision Vaccine Promotion in Underserved Populations"
+      },
+      {
+        "nct": "NCT06528223",
+        "partecipanti": 200000,
+        "tipo": "ESTIMATED",
+        "titolo": "Research of the Application of Artificial Intelligence Model \"PANDA\""
+      },
+      {
+        "nct": "NCT05741112",
+        "partecipanti": 100500,
+        "tipo": "ESTIMATED",
+        "titolo": "The Long COVID-19 Wearable Device Study"
+      },
+      {
+        "nct": "NCT07671664",
+        "partecipanti": 100800,
+        "tipo": "ESTIMATED",
+        "titolo": "Triage Radiology Imaging Assessment for Greater Effectiveness"
+      },
+      {
+        "nct": "NCT05613933",
+        "partecipanti": 250000,
+        "tipo": "ESTIMATED",
+        "titolo": "Effectiveness of Antibiotic Prophylaxis of Infective Endocarditis for Invasive Dental Procedures in Patients With Prosthetic Heart Valves and/or History of Infective Endocarditis"
+      },
+      {
+        "nct": "NCT06030726",
+        "partecipanti": 881373,
+        "tipo": "ACTUAL",
+        "titolo": "Nationwide Utilization of Danish Government Electronic Letter System for Confirming the Effectiveness of Behavioral Nudges in Increasing InFLUenza Vaccine Uptake Among Older Adults"
+      },
+      {
+        "nct": "NCT06017843",
+        "partecipanti": 180000,
+        "tipo": "ESTIMATED",
+        "titolo": "Impact Evaluation of Use of MATCH AI Predictive Modelling for Identification of Hotspots for TB Active Case Finding"
+      },
+      {
+        "nct": "NCT05586165",
+        "partecipanti": 109493,
+        "tipo": "ACTUAL",
+        "titolo": "Effects of Prompt to Bundle COVID-19 Booster and Flu Shot"
+      },
+      {
+        "nct": "NCT06119464",
+        "partecipanti": 251817,
+        "tipo": "ESTIMATED",
+        "titolo": "Re-Purposing the Ordering of 'Routine' Laboratory Tests in Hospitalized Medical Patients (RePORT Study)"
+      },
+      {
+        "nct": "NCT04298801",
+        "partecipanti": 487000,
+        "tipo": "ESTIMATED",
+        "titolo": "Does the Implementation of Nurse-driven HIV Screening for Key Populations in the Emergency Departments Limit Undiagnosed Infections in the Paris Metropolitan Area? DEPIST Trial (ANRS 14055)"
+      },
+      {
+        "nct": "NCT04716712",
+        "partecipanti": 694400,
+        "tipo": "ESTIMATED",
+        "titolo": "Infant Mortality Reduction by the Mass Administration of Azithromycin"
+      },
+      {
+        "nct": "NCT06131723",
+        "partecipanti": 176785,
+        "tipo": "ACTUAL",
+        "titolo": "UCLA Health Patient Health Tickler Email"
+      },
+      {
+        "nct": "NCT04571021",
+        "partecipanti": 250000,
+        "tipo": "ACTUAL",
+        "titolo": "Implementation of the Individual Danish Emergency Process Triage"
+      },
+      {
+        "nct": "NCT05611632",
+        "partecipanti": 142318,
+        "tipo": "ACTUAL",
+        "titolo": "Does Screening With the Galleri Test in the NHS Reduce the Likelihood of a Late-stage Cancer Diagnosis in an Asymptomatic Population? A Randomised Clinical Trial"
+      },
+      {
+        "nct": "NCT04801524",
+        "partecipanti": 250000,
+        "tipo": "ACTUAL",
+        "titolo": "Text-based Reminders to Promote COVID-19 Vaccinations"
+      },
+      {
+        "nct": "NCT04850287",
+        "partecipanti": 2000000,
+        "tipo": "ESTIMATED",
+        "titolo": "Improving Health Awareness Using Social Network Interventions"
+      },
+      {
+        "nct": "NCT05612373",
+        "partecipanti": 300000,
+        "tipo": "ACTUAL",
+        "titolo": "Message Offering Free Round Trip Ride-Share Ride to Pharmacy"
+      },
+      {
+        "nct": "NCT05950191",
+        "partecipanti": 215903,
+        "tipo": "ACTUAL",
+        "titolo": "LLIN Evaluation in Uganda Project (LLINEUP3)"
+      },
+      {
+        "nct": "NCT05787548",
+        "partecipanti": 239841,
+        "tipo": "ACTUAL",
+        "titolo": "Reducing Emergency Department Utilization With an After Visit Summary Nudge Toward Alternative Care Options"
+      },
+      {
+        "nct": "NCT04177043",
+        "partecipanti": 221855,
+        "tipo": "ACTUAL",
+        "titolo": "Model Towards Elimination of Hepatitis C Infection in Egypt: Feasibility and Effectiveness in 73 Villages"
+      },
+      {
+        "nct": "NCT06913049",
+        "partecipanti": 249660,
+        "tipo": "ESTIMATED",
+        "titolo": "The Development, Implementation, and Evaluation of a Social Engagement Support System"
+      },
+      {
+        "nct": "NCT04148989",
+        "partecipanti": 180402,
+        "tipo": "ACTUAL",
+        "titolo": "Effects of Code Sepsis Implementation on Emergency Department (ED) Sepsis Care"
+      },
+      {
+        "nct": "NCT07712263",
+        "partecipanti": 150000,
+        "tipo": "ESTIMATED",
+        "titolo": "Integrating the Guardian Spatial Emanator Within AVENIR II"
+      },
+      {
+        "nct": "NCT04838795",
+        "partecipanti": 477102,
+        "tipo": "ACTUAL",
+        "titolo": "Sisonke (Together): OPEN LABEL TRIAL COVID-19"
+      },
+      {
+        "nct": "NCT06835153",
+        "partecipanti": 132000,
+        "tipo": "ESTIMATED",
+        "titolo": "Automatic Feedback Indicator to Enhance the Hospital Discharge Communication Between Acute Care and Primary Care."
+      },
+      {
+        "nct": "NCT04910750",
+        "partecipanti": 167517,
+        "tipo": "ACTUAL",
+        "titolo": "Tools for the Integrated Management of Childhood Illness (TIMCI): Evaluation of Pulse Oximetry & Clinical Decision Support Algorithms in Primary Care"
+      },
+      {
+        "nct": "NCT05612360",
+        "partecipanti": 520000,
+        "tipo": "ACTUAL",
+        "titolo": "Message Encouraging Vaccination in Preparation for the Holidays"
+      }
+    ],
+    "date impossibili tolte": [
+      {
+        "nct": "NCT05343208",
+        "campo": "startDateStruct",
+        "valore": "1916-09-05"
+      },
+      {
+        "nct": "NCT03591926",
+        "campo": "startDateStruct",
+        "valore": "1900-01"
+      },
+      {
+        "nct": "NCT03591926",
+        "campo": "primaryCompletionDateStruct",
+        "valore": "1900-01"
+      },
+      {
+        "nct": "NCT03591926",
+        "campo": "completionDateStruct",
+        "valore": "1900-01"
+      },
+      {
+        "nct": "NCT05595785",
+        "campo": "startDateStruct",
+        "valore": "1917-01-23"
+      },
+      {
+        "nct": "NCT05595785",
+        "campo": "primaryCompletionDateStruct",
+        "valore": "1918-01-22"
+      },
+      {
+        "nct": "NCT05595785",
+        "campo": "completionDateStruct",
+        "valore": "1918-01-22"
+      }
+    ],
+    "possibili studi doppi: stesso ente e stesso codice interno": [
+      [
+        "NCT07756203",
+        "NCT07291843"
+      ],
+      [
+        "NCT04236466",
+        "NCT07379632"
+      ],
+      [
+        "NCT04810247",
+        "NCT05845866"
+      ],
+      [
+        "NCT03865017",
+        "NCT05016427"
+      ],
+      [
+        "NCT06306417",
+        "NCT07809503"
+      ],
+      [
+        "NCT05084573",
+        "NCT04928664"
+      ],
+      [
+        "NCT04191954",
+        "NCT04511715"
+      ],
+      [
+        "NCT05982951",
+        "NCT05467501"
+      ],
+      [
+        "NCT05289791",
+        "NCT04559438"
+      ],
+      [
+        "NCT06822244",
+        "NCT06768645",
+        "NCT06956066",
+        "NCT06957457"
+      ],
+      [
+        "NCT05860218",
+        "NCT06330792"
+      ],
+      [
+        "NCT04622488",
+        "NCT05289843"
+      ],
+      [
+        "NCT03903367",
+        "NCT04090944"
+      ],
+      [
+        "NCT05689073",
+        "NCT05087173"
+      ],
+      [
+        "NCT05346341",
+        "NCT04739735"
+      ],
+      [
+        "NCT05534191",
+        "NCT05551000"
+      ],
+      [
+        "NCT06951841",
+        "NCT07376499"
+      ],
+      [
+        "NCT07484555",
+        "NCT03827135"
+      ],
+      [
+        "NCT07306793",
+        "NCT06496932"
+      ],
+      [
+        "NCT07632846",
+        "NCT07566351"
+      ],
+      [
+        "NCT03748576",
+        "NCT04424238",
+        "NCT03550963"
+      ],
+      [
+        "NCT05117801",
+        "NCT05875935"
+      ],
+      [
+        "NCT06566833",
+        "NCT07813923"
+      ],
+      [
+        "NCT03491306",
+        "NCT03462862"
+      ],
+      [
+        "NCT07627321",
+        "NCT07330596"
+      ],
+      [
+        "NCT05994352",
+        "NCT04626102"
+      ],
+      [
+        "NCT04403555",
+        "NCT04382846"
+      ],
+      [
+        "NCT06835543",
+        "NCT06927453"
+      ],
+      [
+        "NCT04698356",
+        "NCT04997577"
+      ],
+      [
+        "NCT07535060",
+        "NCT04542486"
+      ],
+      [
+        "NCT04395118",
+        "NCT03706742"
+      ],
+      [
+        "NCT06959628",
+        "NCT06864299"
+      ],
+      [
+        "NCT04190784",
+        "NCT04306640"
+      ],
+      [
+        "NCT04907760",
+        "NCT05325710"
+      ],
+      [
+        "NCT05316896",
+        "NCT05048420"
+      ],
+      [
+        "NCT05030558",
+        "NCT05457777"
+      ],
+      [
+        "NCT04170530",
+        "NCT04423965"
+      ],
+      [
+        "NCT06621836",
+        "NCT06419556"
+      ],
+      [
+        "NCT03593265",
+        "NCT03918603"
+      ],
+      [
+        "NCT05360537",
+        "NCT04873167"
+      ],
+      [
+        "NCT07258992",
+        "NCT07255690"
+      ],
+      [
+        "NCT05939180",
+        "NCT07028073"
+      ],
+      [
+        "NCT04187963",
+        "NCT04287023"
+      ]
+    ],
+    "possibili studi doppi: stesso ente e stesso titolo": [
+      [
+        "NCT04531228",
+        "NCT04796025"
+      ],
+      [
+        "NCT06368765",
+        "NCT06130475"
+      ],
+      [
+        "NCT06703073",
+        "NCT06701656",
+        "NCT06701682",
+        "NCT06701669"
+      ],
+      [
+        "NCT07218796",
+        "NCT07218783"
+      ],
+      [
+        "NCT06490705",
+        "NCT06766487"
+      ],
+      [
+        "NCT05638945",
+        "NCT05606328"
+      ],
+      [
+        "NCT07778706",
+        "NCT05201534"
+      ],
+      [
+        "NCT06491758",
+        "NCT07856446"
+      ],
+      [
+        "NCT04407078",
+        "NCT04409652",
+        "NCT03583021"
+      ],
+      [
+        "NCT05318287",
+        "NCT07011940"
+      ],
+      [
+        "NCT07836647",
+        "NCT07456696"
+      ],
+      [
+        "NCT06139393",
+        "NCT06414837"
+      ],
+      [
+        "NCT07515716",
+        "NCT07386054"
+      ],
+      [
+        "NCT07532408",
+        "NCT07572084"
+      ],
+      [
+        "NCT04978298",
+        "NCT03694119"
+      ],
+      [
+        "NCT05611684",
+        "NCT05553093"
+      ],
+      [
+        "NCT05894538",
+        "NCT05894577",
+        "NCT05736861",
+        "NCT04885530",
+        "NCT05890586",
+        "NCT05894564",
+        "NCT05736874",
+        "NCT06042855"
+      ],
+      [
+        "NCT05086926",
+        "NCT06456099"
+      ],
+      [
+        "NCT06411899",
+        "NCT06411379"
+      ],
+      [
+        "NCT07948616",
+        "NCT07859969"
+      ],
+      [
+        "NCT05755438",
+        "NCT05764161"
+      ],
+      [
+        "NCT03637166",
+        "NCT03592927",
+        "NCT03637179",
+        "NCT03600415",
+        "NCT03637088",
+        "NCT03593005",
+        "NCT03637114",
+        "NCT03637192",
+        "NCT03592979",
+        "NCT03637140",
+        "NCT03637127",
+        "NCT03593096",
+        "NCT03637153",
+        "NCT03593083"
+      ],
+      [
+        "NCT04284553",
+        "NCT05538065"
+      ],
+      [
+        "NCT06258941",
+        "NCT06270589"
+      ],
+      [
+        "NCT05774756",
+        "NCT06760546"
+      ],
+      [
+        "NCT03767153",
+        "NCT04827680",
+        "NCT03821324"
+      ],
+      [
+        "NCT07762703",
+        "NCT07762716"
+      ],
+      [
+        "NCT03551249",
+        "NCT03616860"
+      ],
+      [
+        "NCT07008300",
+        "NCT06171724"
+      ],
+      [
+        "NCT04589416",
+        "NCT04565860"
+      ],
+      [
+        "NCT07204964",
+        "NCT07121192"
+      ],
+      [
+        "NCT06072664",
+        "NCT06072638",
+        "NCT06039878",
+        "NCT06072651"
+      ],
+      [
+        "NCT05941936",
+        "NCT05971576",
+        "NCT05971589"
+      ],
+      [
+        "NCT03656549",
+        "NCT03655821",
+        "NCT03655834"
+      ],
+      [
+        "NCT03924193",
+        "NCT03926052"
+      ],
+      [
+        "NCT07772921",
+        "NCT07869043"
+      ],
+      [
+        "NCT04829344",
+        "NCT04513652"
+      ],
+      [
+        "NCT05475444",
+        "NCT05442736"
+      ],
+      [
+        "NCT04618107",
+        "NCT04569305"
+      ],
+      [
+        "NCT07467863",
+        "NCT07641023"
+      ],
+      [
+        "NCT07424014",
+        "NCT07470086",
+        "NCT07470099"
+      ],
+      [
+        "NCT05641909",
+        "NCT05003570"
+      ],
+      [
+        "NCT07743268",
+        "NCT07703462"
+      ],
+      [
+        "NCT07486089",
+        "NCT07510802"
+      ],
+      [
+        "NCT05895747",
+        "NCT04395183"
+      ],
+      [
+        "NCT03761784",
+        "NCT03761810"
+      ],
+      [
+        "NCT03551743",
+        "NCT03578146"
+      ],
+      [
+        "NCT05507216",
+        "NCT05507203"
+      ],
+      [
+        "NCT05180344",
+        "NCT05180331"
+      ],
+      [
+        "NCT05421793",
+        "NCT06081972"
+      ],
+      [
+        "NCT04750564",
+        "NCT04752319"
+      ],
+      [
+        "NCT04939532",
+        "NCT04939519"
+      ],
+      [
+        "NCT06543511",
+        "NCT07112287"
+      ],
+      [
+        "NCT07359937",
+        "NCT07232888"
+      ],
+      [
+        "NCT06976307",
+        "NCT04745572"
+      ],
+      [
+        "NCT05838092",
+        "NCT05464381"
+      ],
+      [
+        "NCT05600309",
+        "NCT05064059"
+      ],
+      [
+        "NCT05872178",
+        "NCT05276661"
+      ],
+      [
+        "NCT06864208",
+        "NCT06389656"
+      ],
+      [
+        "NCT06526650",
+        "NCT06526273"
+      ],
+      [
+        "NCT03507543",
+        "NCT03508011"
+      ],
+      [
+        "NCT07082725",
+        "NCT07054515",
+        "NCT07082543"
+      ],
+      [
+        "NCT03449290",
+        "NCT03695692",
+        "NCT03915145",
+        "NCT03817203"
+      ],
+      [
+        "NCT04716933",
+        "NCT03829319"
+      ],
+      [
+        "NCT05550350",
+        "NCT05550363"
+      ],
+      [
+        "NCT06949774",
+        "NCT05131165"
+      ],
+      [
+        "NCT04514679",
+        "NCT04520009"
+      ],
+      [
+        "NCT03657394",
+        "NCT03682042"
+      ],
+      [
+        "NCT05996341",
+        "NCT07182461"
+      ],
+      [
+        "NCT06895954",
+        "NCT07318753"
+      ],
+      [
+        "NCT05380583",
+        "NCT04284813"
+      ],
+      [
+        "NCT04867200",
+        "NCT04673695"
+      ],
+      [
+        "NCT05882812",
+        "NCT07515872"
+      ],
+      [
+        "NCT07551336",
+        "NCT07480941"
+      ],
+      [
+        "NCT07144007",
+        "NCT07688590",
+        "NCT06956365"
+      ],
+      [
+        "NCT06781736",
+        "NCT07746375"
+      ],
+      [
+        "NCT03763136",
+        "NCT05566600"
+      ],
+      [
+        "NCT04697875",
+        "NCT04704440",
+        "NCT04706546",
+        "NCT04697862",
+        "NCT04715113"
+      ],
+      [
+        "NCT05614544",
+        "NCT07404306"
+      ],
+      [
+        "NCT05244122",
+        "NCT06933693"
+      ],
+      [
+        "NCT04125251",
+        "NCT04184544"
+      ],
+      [
+        "NCT06283472",
+        "NCT05835921",
+        "NCT06283446",
+        "NCT06302413",
+        "NCT05908097"
+      ],
+      [
+        "NCT06072222",
+        "NCT04553367",
+        "NCT06072248"
+      ],
+      [
+        "NCT07487727",
+        "NCT07950215"
+      ],
+      [
+        "NCT04605653",
+        "NCT04605640"
+      ],
+      [
+        "NCT05465616",
+        "NCT06185192"
+      ],
+      [
+        "NCT04704206",
+        "NCT04831229"
+      ],
+      [
+        "NCT03545633",
+        "NCT03547934",
+        "NCT03545646",
+        "NCT03537716"
+      ],
+      [
+        "NCT04533711",
+        "NCT03780400"
+      ],
+      [
+        "NCT03390192",
+        "NCT03647319"
+      ],
+      [
+        "NCT07503249",
+        "NCT07261670"
+      ],
+      [
+        "NCT05274217",
+        "NCT05731713"
+      ],
+      [
+        "NCT05205239",
+        "NCT05046743",
+        "NCT04764019"
+      ],
+      [
+        "NCT04711044",
+        "NCT04515056",
+        "NCT04554888"
+      ],
+      [
+        "NCT07243743",
+        "NCT06797349",
+        "NCT06215534",
+        "NCT05179031"
+      ],
+      [
+        "NCT07863635",
+        "NCT06585241"
+      ],
+      [
+        "NCT06474715",
+        "NCT06654843"
+      ],
+      [
+        "NCT05642325",
+        "NCT05642312"
+      ],
+      [
+        "NCT03947489",
+        "NCT03573622"
+      ],
+      [
+        "NCT04410978",
+        "NCT04410991"
+      ],
+      [
+        "NCT07850544",
+        "NCT07011420"
+      ],
+      [
+        "NCT06587217",
+        "NCT04325503",
+        "NCT06219915"
+      ],
+      [
+        "NCT05776173",
+        "NCT05773729"
+      ],
+      [
+        "NCT06856694",
+        "NCT05923684"
+      ],
+      [
+        "NCT04408872",
+        "NCT03432208"
+      ],
+      [
+        "NCT06113445",
+        "NCT06113471"
+      ],
+      [
+        "NCT05723575",
+        "NCT06234059",
+        "NCT06233513",
+        "NCT05286658"
+      ],
+      [
+        "NCT04501666",
+        "NCT04501679"
+      ],
+      [
+        "NCT07741201",
+        "NCT07755527"
+      ],
+      [
+        "NCT06481605",
+        "NCT06615583"
+      ],
+      [
+        "NCT04022356",
+        "NCT05535374"
+      ],
+      [
+        "NCT06293469",
+        "NCT07828613"
+      ],
+      [
+        "NCT07226102",
+        "NCT07741968"
+      ],
+      [
+        "NCT04096430",
+        "NCT05017363"
+      ],
+      [
+        "NCT07161011",
+        "NCT07140380"
+      ],
+      [
+        "NCT04538144",
+        "NCT05484739"
+      ],
+      [
+        "NCT05014321",
+        "NCT05203263"
+      ],
+      [
+        "NCT04464564",
+        "NCT04408755"
+      ],
+      [
+        "NCT05584501",
+        "NCT06890988"
+      ],
+      [
+        "NCT04453865",
+        "NCT05990322"
+      ],
+      [
+        "NCT04167267",
+        "NCT04003441",
+        "NCT04185805"
+      ],
+      [
+        "NCT07492316",
+        "NCT04573140"
+      ],
+      [
+        "NCT04095065",
+        "NCT03408743"
+      ],
+      [
+        "NCT07694765",
+        "NCT07847905"
+      ],
+      [
+        "NCT03837184",
+        "NCT03461289"
+      ],
+      [
+        "NCT06730620",
+        "NCT06725641"
+      ],
+      [
+        "NCT04512040",
+        "NCT04074109"
+      ],
+      [
+        "NCT04659525",
+        "NCT04397653"
+      ],
+      [
+        "NCT05311358",
+        "NCT05328466"
+      ],
+      [
+        "NCT07772726",
+        "NCT07772713"
+      ],
+      [
+        "NCT05714943",
+        "NCT04448210"
+      ],
+      [
+        "NCT06568250",
+        "NCT07541599"
+      ],
+      [
+        "NCT03811080",
+        "NCT06121830"
+      ],
+      [
+        "NCT06619327",
+        "NCT06421545"
+      ],
+      [
+        "NCT06769503",
+        "NCT06879106",
+        "NCT06919588",
+        "NCT06816576",
+        "NCT06816628",
+        "NCT06820788",
+        "NCT06780371",
+        "NCT06805058"
+      ],
+      [
+        "NCT07811882",
+        "NCT07811908",
+        "NCT07235020",
+        "NCT07235033"
+      ],
+      [
+        "NCT04321590",
+        "NCT05009615"
+      ],
+      [
+        "NCT07804459",
+        "NCT06266390"
+      ],
+      [
+        "NCT04465682",
+        "NCT04466774"
+      ],
+      [
+        "NCT04242446",
+        "NCT04242498"
+      ],
+      [
+        "NCT07727733",
+        "NCT07727720"
+      ],
+      [
+        "NCT07949071",
+        "NCT05660408"
+      ],
+      [
+        "NCT04239599",
+        "NCT03526510"
+      ],
+      [
+        "NCT07442630",
+        "NCT07442006"
+      ],
+      [
+        "NCT03637309",
+        "NCT05321719"
+      ],
+      [
+        "NCT06601686",
+        "NCT06601699"
+      ],
+      [
+        "NCT04652557",
+        "NCT04516603"
+      ],
+      [
+        "NCT07276711",
+        "NCT06103591"
+      ],
+      [
+        "NCT06540079",
+        "NCT05251363"
+      ],
+      [
+        "NCT05801120",
+        "NCT05831228"
+      ],
+      [
+        "NCT03673579",
+        "NCT03673566"
+      ],
+      [
+        "NCT06309043",
+        "NCT06980454"
+      ],
+      [
+        "NCT05134025",
+        "NCT05133765"
+      ],
+      [
+        "NCT04104789",
+        "NCT03962634",
+        "NCT04105985"
+      ],
+      [
+        "NCT04474483",
+        "NCT04784754"
+      ],
+      [
+        "NCT04356677",
+        "NCT04551768"
+      ],
+      [
+        "NCT03478683",
+        "NCT03478696"
+      ],
+      [
+        "NCT04020341",
+        "NCT04187144"
+      ],
+      [
+        "NCT03397953",
+        "NCT03443128"
+      ],
+      [
+        "NCT05444673",
+        "NCT05455398",
+        "NCT06161779"
+      ],
+      [
+        "NCT05561790",
+        "NCT05561829"
+      ],
+      [
+        "NCT04785690",
+        "NCT05185076"
+      ],
+      [
+        "NCT04596540",
+        "NCT04513366"
+      ],
+      [
+        "NCT07658391",
+        "NCT06251193"
+      ],
+      [
+        "NCT07801846",
+        "NCT07804693",
+        "NCT07804472",
+        "NCT07804537",
+        "NCT07804485",
+        "NCT07801950",
+        "NCT07804589",
+        "NCT07797088",
+        "NCT07801859",
+        "NCT07804524",
+        "NCT07804576",
+        "NCT07797166",
+        "NCT07801963",
+        "NCT07801872"
+      ],
+      [
+        "NCT07395882",
+        "NCT07932366"
+      ],
+      [
+        "NCT03517397",
+        "NCT04881630"
+      ],
+      [
+        "NCT07387250",
+        "NCT06740721",
+        "NCT06550986"
+      ],
+      [
+        "NCT05068479",
+        "NCT04151446"
+      ],
+      [
+        "NCT05965752",
+        "NCT05965739"
+      ],
+      [
+        "NCT05719064",
+        "NCT07064824",
+        "NCT07084155"
+      ],
+      [
+        "NCT06095778",
+        "NCT05976022",
+        "NCT06255561",
+        "NCT05976009"
+      ],
+      [
+        "NCT05354843",
+        "NCT05525559"
+      ],
+      [
+        "NCT03852732",
+        "NCT03881176",
+        "NCT03882554",
+        "NCT03732755",
+        "NCT03881202"
+      ],
+      [
+        "NCT05906940",
+        "NCT06086236"
+      ],
+      [
+        "NCT07125521",
+        "NCT07127276"
+      ],
+      [
+        "NCT04005885",
+        "NCT03779503"
+      ],
+      [
+        "NCT04204824",
+        "NCT04175288"
+      ],
+      [
+        "NCT03755765",
+        "NCT04414722"
+      ],
+      [
+        "NCT03996577",
+        "NCT04439773"
+      ],
+      [
+        "NCT04445792",
+        "NCT05966155",
+        "NCT05966129",
+        "NCT05966142"
+      ],
+      [
+        "NCT05883657",
+        "NCT05625815"
+      ],
+      [
+        "NCT05205265",
+        "NCT05332873"
+      ],
+      [
+        "NCT04055363",
+        "NCT07302477",
+        "NCT05150288"
+      ],
+      [
+        "NCT03839693",
+        "NCT04985916",
+        "NCT03912805",
+        "NCT03655691"
+      ],
+      [
+        "NCT07777367",
+        "NCT07777445"
+      ],
+      [
+        "NCT04415177",
+        "NCT04139564"
+      ],
+      [
+        "NCT07265167",
+        "NCT06920719"
+      ],
+      [
+        "NCT07129707",
+        "NCT07679854"
+      ],
+      [
+        "NCT07649109",
+        "NCT05421767"
+      ],
+      [
+        "NCT04828434",
+        "NCT04695743"
+      ],
+      [
+        "NCT06731595",
+        "NCT04906720"
+      ],
+      [
+        "NCT06029075",
+        "NCT06029062"
+      ],
+      [
+        "NCT04557930",
+        "NCT04881968"
+      ],
+      [
+        "NCT05917119",
+        "NCT04299009"
+      ],
+      [
+        "NCT03781648",
+        "NCT03647176"
+      ],
+      [
+        "NCT03894813",
+        "NCT04771728"
+      ],
+      [
+        "NCT04300023",
+        "NCT06616948"
+      ],
+      [
+        "NCT05887050",
+        "NCT05573607"
+      ],
+      [
+        "NCT04243538",
+        "NCT04074304"
+      ],
+      [
+        "NCT05942820",
+        "NCT07029932"
+      ],
+      [
+        "NCT03739710",
+        "NCT06790303",
+        "NCT06926673",
+        "NCT05553808"
+      ],
+      [
+        "NCT03831282",
+        "NCT03570255"
+      ],
+      [
+        "NCT04003155",
+        "NCT04003142"
+      ],
+      [
+        "NCT06029959",
+        "NCT06722755"
+      ],
+      [
+        "NCT07462494",
+        "NCT07507955",
+        "NCT07529457"
+      ],
+      [
+        "NCT07604766",
+        "NCT06619236"
+      ],
+      [
+        "NCT07472439",
+        "NCT06777901"
+      ],
+      [
+        "NCT07152795",
+        "NCT07649564"
+      ],
+      [
+        "NCT04632875",
+        "NCT03894930"
+      ],
+      [
+        "NCT04214639",
+        "NCT04214652"
+      ],
+      [
+        "NCT03552666",
+        "NCT03552653"
+      ],
+      [
+        "NCT07428759",
+        "NCT07105722"
+      ],
+      [
+        "NCT03652623",
+        "NCT04077151"
+      ],
+      [
+        "NCT05496803",
+        "NCT04255797"
+      ],
+      [
+        "NCT06082882",
+        "NCT06082505"
+      ],
+      [
+        "NCT06354270",
+        "NCT06359028"
+      ],
+      [
+        "NCT04629131",
+        "NCT05842798"
+      ],
+      [
+        "NCT06368037",
+        "NCT06211595"
+      ],
+      [
+        "NCT04405375",
+        "NCT04917250"
+      ],
+      [
+        "NCT06731894",
+        "NCT05672342"
+      ],
+      [
+        "NCT04924751",
+        "NCT04713020",
+        "NCT04924725"
+      ],
+      [
+        "NCT06925022",
+        "NCT06884579"
+      ],
+      [
+        "NCT03684213",
+        "NCT03680404"
+      ],
+      [
+        "NCT03560518",
+        "NCT03675776"
+      ],
+      [
+        "NCT07031713",
+        "NCT07339332"
+      ],
+      [
+        "NCT07138027",
+        "NCT07137923"
+      ],
+      [
+        "NCT07469579",
+        "NCT07461935"
+      ],
+      [
+        "NCT05550532",
+        "NCT05455684"
+      ],
+      [
+        "NCT03616964",
+        "NCT03616912"
+      ],
+      [
+        "NCT07909421",
+        "NCT05098457",
+        "NCT05262777"
+      ],
+      [
+        "NCT04718103",
+        "NCT04719832"
+      ],
+      [
+        "NCT04865289",
+        "NCT03884101"
+      ],
+      [
+        "NCT07461584",
+        "NCT07722598"
+      ],
+      [
+        "NCT04533815",
+        "NCT05820919"
+      ],
+      [
+        "NCT05197218",
+        "NCT05195255"
+      ],
+      [
+        "NCT06404099",
+        "NCT06404086",
+        "NCT06404112"
+      ],
+      [
+        "NCT07953634",
+        "NCT07304440"
+      ],
+      [
+        "NCT04211363",
+        "NCT04211389"
+      ],
+      [
+        "NCT06963021",
+        "NCT06911112",
+        "NCT06786624"
+      ],
+      [
+        "NCT03422471",
+        "NCT03429946"
+      ],
+      [
+        "NCT04122287",
+        "NCT05129176"
+      ],
+      [
+        "NCT05473806",
+        "NCT04584242"
+      ],
+      [
+        "NCT06081933",
+        "NCT05595083"
+      ],
+      [
+        "NCT05844007",
+        "NCT05085392"
+      ],
+      [
+        "NCT06307626",
+        "NCT06307613"
+      ],
+      [
+        "NCT07758725",
+        "NCT06897787"
+      ],
+      [
+        "NCT04046978",
+        "NCT03816137"
+      ],
+      [
+        "NCT05277376",
+        "NCT04355286"
+      ],
+      [
+        "NCT06248255",
+        "NCT07164898"
+      ],
+      [
+        "NCT07218055",
+        "NCT06924892"
+      ],
+      [
+        "NCT06516952",
+        "NCT06516965"
+      ],
+      [
+        "NCT07217912",
+        "NCT06630390"
+      ],
+      [
+        "NCT05893472",
+        "NCT05949762",
+        "NCT06285136"
+      ],
+      [
+        "NCT04246801",
+        "NCT04249076"
+      ],
+      [
+        "NCT06683742",
+        "NCT06668064"
+      ],
+      [
+        "NCT03607422",
+        "NCT03569293"
+      ],
+      [
+        "NCT06577961",
+        "NCT06585878"
+      ],
+      [
+        "NCT05524805",
+        "NCT05524779"
+      ],
+      [
+        "NCT05782894",
+        "NCT06124404"
+      ],
+      [
+        "NCT04934098",
+        "NCT04881604"
+      ],
+      [
+        "NCT06589921",
+        "NCT06588517"
+      ],
+      [
+        "NCT07839832",
+        "NCT04422951"
+      ],
+      [
+        "NCT03506100",
+        "NCT03519620"
+      ],
+      [
+        "NCT07895667",
+        "NCT07886593"
+      ],
+      [
+        "NCT04547907",
+        "NCT07057427"
+      ],
+      [
+        "NCT05903911",
+        "NCT05884307"
+      ],
+      [
+        "NCT04598828",
+        "NCT04493697"
+      ],
+      [
+        "NCT07412665",
+        "NCT07414316"
+      ],
+      [
+        "NCT04529109",
+        "NCT05480514"
+      ],
+      [
+        "NCT05921214",
+        "NCT05921188"
+      ],
+      [
+        "NCT04250662",
+        "NCT04252040"
+      ],
+      [
+        "NCT04678388",
+        "NCT04083872"
+      ],
+      [
+        "NCT05169346",
+        "NCT07159061"
+      ],
+      [
+        "NCT05070013",
+        "NCT04620551"
+      ],
+      [
+        "NCT05836103",
+        "NCT05991934"
+      ],
+      [
+        "NCT03927703",
+        "NCT03927716",
+        "NCT04535531"
+      ],
+      [
+        "NCT06283030",
+        "NCT06283017"
+      ],
+      [
+        "NCT04615507",
+        "NCT04310566"
+      ],
+      [
+        "NCT07784907",
+        "NCT07785401"
+      ],
+      [
+        "NCT07859540",
+        "NCT04837937"
+      ],
+      [
+        "NCT05948540",
+        "NCT06816433",
+        "NCT05948553",
+        "NCT05948579",
+        "NCT05422612"
+      ],
+      [
+        "NCT03990493",
+        "NCT03989895"
+      ],
+      [
+        "NCT06107491",
+        "NCT04966312"
+      ],
+      [
+        "NCT03420755",
+        "NCT03427528"
+      ],
+      [
+        "NCT06257433",
+        "NCT06257446"
+      ],
+      [
+        "NCT07705555",
+        "NCT07705607"
+      ],
+      [
+        "NCT07462052",
+        "NCT04633434"
+      ],
+      [
+        "NCT05954858",
+        "NCT03630289"
+      ],
+      [
+        "NCT06171815",
+        "NCT06013826"
+      ],
+      [
+        "NCT06006143",
+        "NCT07040592",
+        "NCT06004830"
+      ],
+      [
+        "NCT05533918",
+        "NCT05533359"
+      ],
+      [
+        "NCT04377906",
+        "NCT04425109"
+      ],
+      [
+        "NCT06385015",
+        "NCT07225218"
+      ],
+      [
+        "NCT04678232",
+        "NCT06093906"
+      ],
+      [
+        "NCT06803693",
+        "NCT06441097"
+      ],
+      [
+        "NCT04991584",
+        "NCT03726099"
+      ],
+      [
+        "NCT06209320",
+        "NCT06209281"
+      ],
+      [
+        "NCT04748783",
+        "NCT04584684"
+      ],
+      [
+        "NCT05036642",
+        "NCT03867838"
+      ],
+      [
+        "NCT06488950",
+        "NCT07294872"
+      ],
+      [
+        "NCT07589075",
+        "NCT06405178"
+      ],
+      [
+        "NCT07507201",
+        "NCT07586267"
+      ],
+      [
+        "NCT05279703",
+        "NCT05051150"
+      ],
+      [
+        "NCT07359573",
+        "NCT06513377"
+      ],
+      [
+        "NCT07612605",
+        "NCT07338123"
+      ],
+      [
+        "NCT06706674",
+        "NCT06690398"
+      ],
+      [
+        "NCT04149054",
+        "NCT05489172"
+      ],
+      [
+        "NCT07586982",
+        "NCT07914959"
+      ],
+      [
+        "NCT06845254",
+        "NCT06618495"
+      ],
+      [
+        "NCT06148974",
+        "NCT03830736",
+        "NCT05844085"
+      ],
+      [
+        "NCT05530980",
+        "NCT05970042"
+      ],
+      [
+        "NCT04663503",
+        "NCT06692478"
+      ],
+      [
+        "NCT06405386",
+        "NCT06405373"
+      ],
+      [
+        "NCT04173169",
+        "NCT06375811"
+      ],
+      [
+        "NCT04565041",
+        "NCT04564976"
+      ],
+      [
+        "NCT06147323",
+        "NCT05400525"
+      ],
+      [
+        "NCT05802927",
+        "NCT04303754"
+      ],
+      [
+        "NCT07554716",
+        "NCT07554703"
+      ],
+      [
+        "NCT04819334",
+        "NCT05698849"
+      ],
+      [
+        "NCT04003636",
+        "NCT04924062"
+      ],
+      [
+        "NCT07215299",
+        "NCT07339072",
+        "NCT07594795"
+      ],
+      [
+        "NCT05728944",
+        "NCT05656027"
+      ],
+      [
+        "NCT04766021",
+        "NCT05990387"
+      ],
+      [
+        "NCT05149664",
+        "NCT05100745"
+      ],
+      [
+        "NCT03986944",
+        "NCT03992846"
+      ],
+      [
+        "NCT06831916",
+        "NCT07393672"
+      ],
+      [
+        "NCT04135495",
+        "NCT04126473"
+      ],
+      [
+        "NCT07262242",
+        "NCT06889090"
+      ],
+      [
+        "NCT07306572",
+        "NCT06509321"
+      ],
+      [
+        "NCT07480928",
+        "NCT07627711"
+      ],
+      [
+        "NCT05980286",
+        "NCT06721390"
+      ],
+      [
+        "NCT03834506",
+        "NCT04907227"
+      ],
+      [
+        "NCT03971942",
+        "NCT03971903"
+      ],
+      [
+        "NCT03776890",
+        "NCT05469334"
+      ],
+      [
+        "NCT05167786",
+        "NCT03714282"
+      ],
+      [
+        "NCT04895241",
+        "NCT04961567"
+      ],
+      [
+        "NCT05873166",
+        "NCT06509347"
+      ],
+      [
+        "NCT07601269",
+        "NCT07450911"
+      ],
+      [
+        "NCT04209283",
+        "NCT04342416"
+      ],
+      [
+        "NCT04611971",
+        "NCT05522517",
+        "NCT04589026",
+        "NCT04985955"
+      ],
+      [
+        "NCT05428228",
+        "NCT05428761"
+      ],
+      [
+        "NCT06971471",
+        "NCT06275997"
+      ],
+      [
+        "NCT06910592",
+        "NCT06894615"
+      ],
+      [
+        "NCT07170592",
+        "NCT07190833"
+      ],
+      [
+        "NCT06662032",
+        "NCT06138002"
+      ],
+      [
+        "NCT04550065",
+        "NCT06626100"
+      ],
+      [
+        "NCT05159557",
+        "NCT05159596",
+        "NCT05159583"
+      ],
+      [
+        "NCT05459701",
+        "NCT07020377"
+      ],
+      [
+        "NCT06364709",
+        "NCT07673198",
+        "NCT07179458"
+      ],
+      [
+        "NCT07350512",
+        "NCT06685146",
+        "NCT06921824"
+      ],
+      [
+        "NCT07795281",
+        "NCT07525934"
+      ],
+      [
+        "NCT03448939",
+        "NCT03564119"
+      ],
+      [
+        "NCT03768375",
+        "NCT03772132"
+      ],
+      [
+        "NCT06883305",
+        "NCT06878261"
+      ],
+      [
+        "NCT06141577",
+        "NCT06393881"
+      ],
+      [
+        "NCT05400161",
+        "NCT04045132"
+      ],
+      [
+        "NCT06127459",
+        "NCT06123741"
+      ],
+      [
+        "NCT04380688",
+        "NCT04346199"
+      ],
+      [
+        "NCT06477029",
+        "NCT07852923"
+      ],
+      [
+        "NCT03751202",
+        "NCT06025214"
+      ],
+      [
+        "NCT03449147",
+        "NCT04525885"
+      ],
+      [
+        "NCT07874932",
+        "NCT07874971"
+      ],
+      [
+        "NCT05061706",
+        "NCT04985942",
+        "NCT05850689"
+      ],
+      [
+        "NCT06585787",
+        "NCT06126224"
+      ],
+      [
+        "NCT03445598",
+        "NCT04703491"
+      ],
+      [
+        "NCT06691256",
+        "NCT07600684"
+      ],
+      [
+        "NCT06555094",
+        "NCT05867316"
+      ],
+      [
+        "NCT04633473",
+        "NCT06099457"
+      ],
+      [
+        "NCT05633966",
+        "NCT05896293"
+      ],
+      [
+        "NCT03516669",
+        "NCT03832465",
+        "NCT03521726",
+        "NCT04853875",
+        "NCT03524833"
+      ],
+      [
+        "NCT06234527",
+        "NCT06268496",
+        "NCT06253468",
+        "NCT06253455"
+      ],
+      [
+        "NCT03865329",
+        "NCT04521608"
+      ],
+      [
+        "NCT05949645",
+        "NCT05854550"
+      ],
+      [
+        "NCT06889350",
+        "NCT06339788"
+      ],
+      [
+        "NCT03575104",
+        "NCT03545191"
+      ],
+      [
+        "NCT05976373",
+        "NCT05976360"
+      ],
+      [
+        "NCT04563507",
+        "NCT04220476"
+      ],
+      [
+        "NCT07245992",
+        "NCT05622175"
+      ],
+      [
+        "NCT06537609",
+        "NCT05893147"
+      ],
+      [
+        "NCT04196907",
+        "NCT04490863"
+      ],
+      [
+        "NCT07028632",
+        "NCT06167681"
+      ],
+      [
+        "NCT05848284",
+        "NCT05797519"
+      ],
+      [
+        "NCT06196047",
+        "NCT06202755"
+      ],
+      [
+        "NCT05934955",
+        "NCT05354453"
+      ],
+      [
+        "NCT06727604",
+        "NCT07018323"
+      ],
+      [
+        "NCT07596849",
+        "NCT07570316"
+      ],
+      [
+        "NCT04443426",
+        "NCT05161650"
+      ],
+      [
+        "NCT06319833",
+        "NCT06303674"
+      ],
+      [
+        "NCT05037045",
+        "NCT06182891",
+        "NCT06256419",
+        "NCT06277466"
+      ],
+      [
+        "NCT06454604",
+        "NCT07169760"
+      ],
+      [
+        "NCT07277049",
+        "NCT07277062"
+      ],
+      [
+        "NCT03605836",
+        "NCT03605680"
+      ],
+      [
+        "NCT04017364",
+        "NCT03908450"
+      ],
+      [
+        "NCT07572734",
+        "NCT06559865"
+      ],
+      [
+        "NCT06386614",
+        "NCT06252987"
+      ],
+      [
+        "NCT05138887",
+        "NCT05114226"
+      ],
+      [
+        "NCT05962138",
+        "NCT07465991"
+      ],
+      [
+        "NCT06446622",
+        "NCT05864950"
+      ],
+      [
+        "NCT06768151",
+        "NCT06945523",
+        "NCT06903117",
+        "NCT06992583"
+      ],
+      [
+        "NCT07563881",
+        "NCT07594119"
+      ],
+      [
+        "NCT04763330",
+        "NCT05539352"
+      ],
+      [
+        "NCT04500769",
+        "NCT07106450"
+      ],
+      [
+        "NCT03531281",
+        "NCT04177004"
+      ],
+      [
+        "NCT04214912",
+        "NCT03757637"
+      ],
+      [
+        "NCT05397873",
+        "NCT06995313"
+      ],
+      [
+        "NCT05180383",
+        "NCT05202756"
+      ],
+      [
+        "NCT04070417",
+        "NCT03720145"
+      ],
+      [
+        "NCT07174596",
+        "NCT07819305"
+      ],
+      [
+        "NCT05042661",
+        "NCT04799574",
+        "NCT07742371",
+        "NCT05407272",
+        "NCT05030662"
+      ],
+      [
+        "NCT06457659",
+        "NCT06631014"
+      ],
+      [
+        "NCT04241913",
+        "NCT05129397"
+      ],
+      [
+        "NCT04599062",
+        "NCT06660810"
+      ],
+      [
+        "NCT06110923",
+        "NCT07404735"
+      ],
+      [
+        "NCT06687980",
+        "NCT06687967"
+      ],
+      [
+        "NCT04426513",
+        "NCT05920746"
+      ],
+      [
+        "NCT07703202",
+        "NCT07350213"
+      ],
+      [
+        "NCT04102631",
+        "NCT04135716"
+      ],
+      [
+        "NCT04198662",
+        "NCT03917823"
+      ],
+      [
+        "NCT06822283",
+        "NCT07271524",
+        "NCT07092839"
+      ],
+      [
+        "NCT05749354",
+        "NCT05743218"
+      ],
+      [
+        "NCT06736522",
+        "NCT06227403"
+      ],
+      [
+        "NCT03443973",
+        "NCT03444870"
+      ],
+      [
+        "NCT05080205",
+        "NCT04343469"
+      ],
+      [
+        "NCT04211480",
+        "NCT05442346"
+      ],
+      [
+        "NCT07807774",
+        "NCT07732829"
+      ],
+      [
+        "NCT05085990",
+        "NCT05085977"
+      ],
+      [
+        "NCT05982990",
+        "NCT04746040",
+        "NCT03820180"
+      ],
+      [
+        "NCT03503396",
+        "NCT03846050"
+      ],
+      [
+        "NCT04865120",
+        "NCT04865094"
+      ],
+      [
+        "NCT03870308",
+        "NCT04753983"
+      ],
+      [
+        "NCT07073248",
+        "NCT07073235"
+      ],
+      [
+        "NCT04889118",
+        "NCT03820986"
+      ],
+      [
+        "NCT05715697",
+        "NCT06513585"
+      ],
+      [
+        "NCT04217668",
+        "NCT04218760",
+        "NCT04220580"
+      ],
+      [
+        "NCT07108335",
+        "NCT07126405"
+      ],
+      [
+        "NCT07705256",
+        "NCT05253989"
+      ],
+      [
+        "NCT03695822",
+        "NCT05697471",
+        "NCT07114640"
+      ],
+      [
+        "NCT06404073",
+        "NCT06404047",
+        "NCT06404060"
+      ],
+      [
+        "NCT05289661",
+        "NCT05275972"
+      ],
+      [
+        "NCT06035861",
+        "NCT07697183"
+      ],
+      [
+        "NCT03857542",
+        "NCT03804268"
+      ],
+      [
+        "NCT06336122",
+        "NCT06003634"
+      ],
+      [
+        "NCT05824195",
+        "NCT05276128"
+      ],
+      [
+        "NCT05862857",
+        "NCT06036238"
+      ],
+      [
+        "NCT07873983",
+        "NCT07867145"
+      ],
+      [
+        "NCT05269394",
+        "NCT06424236"
+      ],
+      [
+        "NCT06629077",
+        "NCT06629090"
+      ],
+      [
+        "NCT03807635",
+        "NCT03811444"
+      ],
+      [
+        "NCT05542498",
+        "NCT04589377"
+      ],
+      [
+        "NCT04988035",
+        "NCT04583969",
+        "NCT04583956"
+      ],
+      [
+        "NCT04692649",
+        "NCT05324722"
+      ],
+      [
+        "NCT07216768",
+        "NCT06424366"
+      ],
+      [
+        "NCT05297448",
+        "NCT05071716"
+      ],
+      [
+        "NCT04183335",
+        "NCT04202679"
+      ],
+      [
+        "NCT04055376",
+        "NCT05655195"
+      ],
+      [
+        "NCT06359938",
+        "NCT06384963"
+      ],
+      [
+        "NCT06514274",
+        "NCT05014334"
+      ],
+      [
+        "NCT06951841",
+        "NCT07376499"
+      ],
+      [
+        "NCT04318639",
+        "NCT05042102"
+      ],
+      [
+        "NCT04657666",
+        "NCT04984278"
+      ],
+      [
+        "NCT04979169",
+        "NCT07287085"
+      ],
+      [
+        "NCT04821544",
+        "NCT06919718"
+      ],
+      [
+        "NCT05445726",
+        "NCT05445492"
+      ],
+      [
+        "NCT05763121",
+        "NCT05813288"
+      ],
+      [
+        "NCT06647498",
+        "NCT05552157"
+      ],
+      [
+        "NCT04359147",
+        "NCT05318248"
+      ],
+      [
+        "NCT06143878",
+        "NCT06220604"
+      ],
+      [
+        "NCT07938632",
+        "NCT06153342"
+      ],
+      [
+        "NCT07943637",
+        "NCT07943650"
+      ],
+      [
+        "NCT05748132",
+        "NCT04864964"
+      ],
+      [
+        "NCT06911047",
+        "NCT05383118"
+      ],
+      [
+        "NCT07724418",
+        "NCT05767749"
+      ],
+      [
+        "NCT07480213",
+        "NCT07744256"
+      ],
+      [
+        "NCT05449860",
+        "NCT04331184"
+      ],
+      [
+        "NCT06938542",
+        "NCT04855734"
+      ],
+      [
+        "NCT05135286",
+        "NCT05270863"
+      ],
+      [
+        "NCT04879888",
+        "NCT06195618"
+      ],
+      [
+        "NCT06274190",
+        "NCT06914245"
+      ],
+      [
+        "NCT04139213",
+        "NCT03766893"
+      ],
+      [
+        "NCT06964659",
+        "NCT06856486"
+      ],
+      [
+        "NCT06801691",
+        "NCT06769009"
+      ],
+      [
+        "NCT05109117",
+        "NCT05082376"
+      ],
+      [
+        "NCT05004935",
+        "NCT06227091"
+      ],
+      [
+        "NCT06590168",
+        "NCT06435754"
+      ],
+      [
+        "NCT07050589",
+        "NCT07104435"
+      ],
+      [
+        "NCT05497817",
+        "NCT05779839"
+      ],
+      [
+        "NCT06229132",
+        "NCT03912753"
+      ],
+      [
+        "NCT04610047",
+        "NCT04043923"
+      ],
+      [
+        "NCT07886606",
+        "NCT04587791"
+      ],
+      [
+        "NCT04281784",
+        "NCT04283994"
+      ],
+      [
+        "NCT07373652",
+        "NCT07193121"
+      ],
+      [
+        "NCT07507344",
+        "NCT06733532"
+      ],
+      [
+        "NCT06662552",
+        "NCT06525103"
+      ],
+      [
+        "NCT04612647",
+        "NCT05159102"
+      ],
+      [
+        "NCT07039461",
+        "NCT07405138"
+      ],
+      [
+        "NCT06462586",
+        "NCT06462612"
+      ],
+      [
+        "NCT04514562",
+        "NCT03927001"
+      ],
+      [
+        "NCT05599503",
+        "NCT05296239"
+      ],
+      [
+        "NCT06972472",
+        "NCT06972459",
+        "NCT06993792"
+      ],
+      [
+        "NCT07930195",
+        "NCT07412912"
+      ],
+      [
+        "NCT05154773",
+        "NCT07072767"
+      ],
+      [
+        "NCT03831477",
+        "NCT03776461"
+      ],
+      [
+        "NCT04505722",
+        "NCT04614948"
+      ],
+      [
+        "NCT05873556",
+        "NCT05373706"
+      ],
+      [
+        "NCT03785886",
+        "NCT04092959"
+      ],
+      [
+        "NCT07729930",
+        "NCT07740967"
+      ],
+      [
+        "NCT04356430",
+        "NCT05249712"
+      ],
+      [
+        "NCT05972941",
+        "NCT05393869"
+      ],
+      [
+        "NCT05793619",
+        "NCT05600049"
+      ],
+      [
+        "NCT07300930",
+        "NCT05743712"
+      ],
+      [
+        "NCT07870694",
+        "NCT06205797"
+      ],
+      [
+        "NCT06058039",
+        "NCT06058013"
+      ],
+      [
+        "NCT06423872",
+        "NCT05491421"
+      ],
+      [
+        "NCT04633200",
+        "NCT04233931"
+      ],
+      [
+        "NCT06656754",
+        "NCT05180786"
+      ],
+      [
+        "NCT06707090",
+        "NCT06707103"
+      ],
+      [
+        "NCT07861568",
+        "NCT07184658"
+      ],
+      [
+        "NCT06067555",
+        "NCT07908329"
+      ],
+      [
+        "NCT04372485",
+        "NCT04372875"
+      ],
+      [
+        "NCT05722015",
+        "NCT06212752"
+      ],
+      [
+        "NCT05721560",
+        "NCT06818448"
+      ],
+      [
+        "NCT03750318",
+        "NCT03754231"
+      ],
+      [
+        "NCT06612814",
+        "NCT05759546"
+      ],
+      [
+        "NCT03502447",
+        "NCT03857919"
+      ],
+      [
+        "NCT05109104",
+        "NCT05085327"
+      ],
+      [
+        "NCT06777576",
+        "NCT07222033",
+        "NCT06814015",
+        "NCT07536386"
+      ],
+      [
+        "NCT06197906",
+        "NCT07888582"
+      ],
+      [
+        "NCT05899049",
+        "NCT04736706"
+      ],
+      [
+        "NCT03525600",
+        "NCT03525613"
+      ],
+      [
+        "NCT03425487",
+        "NCT07698379"
+      ],
+      [
+        "NCT05476016",
+        "NCT05198895"
+      ],
+      [
+        "NCT04517500",
+        "NCT03814980"
+      ],
+      [
+        "NCT05517421",
+        "NCT05524571"
+      ],
+      [
+        "NCT06287099",
+        "NCT06287086"
+      ],
+      [
+        "NCT03646006",
+        "NCT05953766"
+      ],
+      [
+        "NCT04428385",
+        "NCT04428307"
+      ],
+      [
+        "NCT06568874",
+        "NCT06459531"
+      ],
+      [
+        "NCT05286008",
+        "NCT05016180"
+      ],
+      [
+        "NCT07106047",
+        "NCT07111143"
+      ],
+      [
+        "NCT03819504",
+        "NCT04612140"
+      ],
+      [
+        "NCT05805748",
+        "NCT05661396"
+      ],
+      [
+        "NCT07189858",
+        "NCT06702878"
+      ],
+      [
+        "NCT04110860",
+        "NCT04110834"
+      ],
+      [
+        "NCT04092686",
+        "NCT04072354"
+      ],
+      [
+        "NCT05898334",
+        "NCT06049849"
+      ],
+      [
+        "NCT05620823",
+        "NCT05620836"
+      ],
+      [
+        "NCT06214923",
+        "NCT04851301"
+      ],
+      [
+        "NCT03780374",
+        "NCT04167735",
+        "NCT03699735",
+        "NCT03992963",
+        "NCT04018911",
+        "NCT03578471",
+        "NCT03554577"
+      ],
+      [
+        "NCT06454474",
+        "NCT06165198"
+      ],
+      [
+        "NCT05548270",
+        "NCT04947423"
+      ],
+      [
+        "NCT03456973",
+        "NCT03975621"
+      ],
+      [
+        "NCT03983980",
+        "NCT03956355"
+      ],
+      [
+        "NCT07347054",
+        "NCT07347041",
+        "NCT07347730",
+        "NCT07347028",
+        "NCT07347067"
+      ],
+      [
+        "NCT07512986",
+        "NCT07514247"
+      ],
+      [
+        "NCT07621822",
+        "NCT07450248"
+      ],
+      [
+        "NCT06378086",
+        "NCT04069585"
+      ],
+      [
+        "NCT03464383",
+        "NCT03522987"
+      ],
+      [
+        "NCT03723603",
+        "NCT03723577"
+      ],
+      [
+        "NCT07046910",
+        "NCT03697395"
+      ],
+      [
+        "NCT05269706",
+        "NCT06206291"
+      ],
+      [
+        "NCT05637736",
+        "NCT05517148"
+      ],
+      [
+        "NCT05760599",
+        "NCT05886257"
+      ],
+      [
+        "NCT03598400",
+        "NCT05044442"
+      ],
+      [
+        "NCT05648500",
+        "NCT05672576"
+      ],
+      [
+        "NCT05104164",
+        "NCT03914287"
+      ],
+      [
+        "NCT07506460",
+        "NCT06941311"
+      ],
+      [
+        "NCT07249489",
+        "NCT07542184"
+      ],
+      [
+        "NCT04307355",
+        "NCT03960463"
+      ],
+      [
+        "NCT07146126",
+        "NCT06837233"
+      ],
+      [
+        "NCT07744685",
+        "NCT07906951"
+      ],
+      [
+        "NCT07215117",
+        "NCT06405347"
+      ],
+      [
+        "NCT03868540",
+        "NCT04866160"
+      ],
+      [
+        "NCT07359846",
+        "NCT07276724"
+      ],
+      [
+        "NCT05617157",
+        "NCT05783752"
+      ],
+      [
+        "NCT06328530",
+        "NCT06154824",
+        "NCT06328543",
+        "NCT06185582"
+      ],
+      [
+        "NCT06251154",
+        "NCT05741450"
+      ],
+      [
+        "NCT06401551",
+        "NCT06400745"
+      ],
+      [
+        "NCT07717749",
+        "NCT07476157"
+      ],
+      [
+        "NCT04952584",
+        "NCT04288726"
+      ],
+      [
+        "NCT03549117",
+        "NCT03549130"
+      ],
+      [
+        "NCT04088578",
+        "NCT04088565"
+      ],
+      [
+        "NCT05929352",
+        "NCT05537428"
+      ],
+      [
+        "NCT07017725",
+        "NCT07946549"
+      ],
+      [
+        "NCT05987943",
+        "NCT05987930",
+        "NCT06294522"
+      ],
+      [
+        "NCT05775978",
+        "NCT05598944"
+      ],
+      [
+        "NCT06076135",
+        "NCT07071103"
+      ],
+      [
+        "NCT04463719",
+        "NCT04472026"
+      ],
+      [
+        "NCT07816367",
+        "NCT07645924"
+      ],
+      [
+        "NCT04856514",
+        "NCT04860362"
+      ],
+      [
+        "NCT07815314",
+        "NCT07679035"
+      ],
+      [
+        "NCT06780852",
+        "NCT06095531"
+      ],
+      [
+        "NCT04402489",
+        "NCT06144840"
+      ],
+      [
+        "NCT06399718",
+        "NCT06387394"
+      ],
+      [
+        "NCT05032859",
+        "NCT05014568"
+      ],
+      [
+        "NCT06494163",
+        "NCT04781504"
+      ],
+      [
+        "NCT03441399",
+        "NCT06496646"
+      ],
+      [
+        "NCT07035184",
+        "NCT06801600"
+      ],
+      [
+        "NCT03664752",
+        "NCT03664739"
+      ],
+      [
+        "NCT07713784",
+        "NCT07931248",
+        "NCT07713667"
+      ],
+      [
+        "NCT03664726",
+        "NCT03670602"
+      ],
+      [
+        "NCT06444763",
+        "NCT06436781"
+      ],
+      [
+        "NCT05603052",
+        "NCT05572879"
+      ],
+      [
+        "NCT07169578",
+        "NCT07170150"
+      ],
+      [
+        "NCT06331026",
+        "NCT06797505"
+      ],
+      [
+        "NCT06036589",
+        "NCT04588532",
+        "NCT05249387",
+        "NCT04197440"
+      ],
+      [
+        "NCT05910450",
+        "NCT05914805"
+      ],
+      [
+        "NCT04750525",
+        "NCT04751526",
+        "NCT04750538"
+      ],
+      [
+        "NCT05254613",
+        "NCT04730804"
+      ],
+      [
+        "NCT06458790",
+        "NCT05711979"
+      ],
+      [
+        "NCT07526974",
+        "NCT07140939"
+      ],
+      [
+        "NCT07064759",
+        "NCT06864988"
+      ],
+      [
+        "NCT05931913",
+        "NCT07859683"
+      ],
+      [
+        "NCT05135182",
+        "NCT04264663"
+      ],
+      [
+        "NCT05932082",
+        "NCT07578623"
+      ],
+      [
+        "NCT04044547",
+        "NCT04045678"
+      ],
+      [
+        "NCT05065138",
+        "NCT04984382"
+      ],
+      [
+        "NCT07603258",
+        "NCT07062796"
+      ],
+      [
+        "NCT07655232",
+        "NCT07891546"
+      ],
+      [
+        "NCT04246047",
+        "NCT06868667",
+        "NCT06868654"
+      ],
+      [
+        "NCT06511258",
+        "NCT06042491"
+      ],
+      [
+        "NCT03586648",
+        "NCT04189224"
+      ],
+      [
+        "NCT07431567",
+        "NCT07431580",
+        "NCT07431554"
+      ],
+      [
+        "NCT06695598",
+        "NCT06695572"
+      ],
+      [
+        "NCT07716098",
+        "NCT04599855"
+      ],
+      [
+        "NCT07728149",
+        "NCT07914842"
+      ],
+      [
+        "NCT03958227",
+        "NCT03571698",
+        "NCT05811637"
+      ],
+      [
+        "NCT05694689",
+        "NCT05459298"
+      ],
+      [
+        "NCT04230824",
+        "NCT04230226"
+      ],
+      [
+        "NCT06839651",
+        "NCT07245875"
+      ],
+      [
+        "NCT06081946",
+        "NCT06081998"
+      ],
+      [
+        "NCT03885388",
+        "NCT06485180"
+      ],
+      [
+        "NCT03563768",
+        "NCT03540342"
+      ],
+      [
+        "NCT04795674",
+        "NCT06446284"
+      ],
+      [
+        "NCT05938920",
+        "NCT05975983"
+      ],
+      [
+        "NCT04735510",
+        "NCT04918823"
+      ],
+      [
+        "NCT05664061",
+        "NCT03676413"
+      ],
+      [
+        "NCT03585491",
+        "NCT05705479"
+      ],
+      [
+        "NCT06470074",
+        "NCT06470113"
+      ],
+      [
+        "NCT06269913",
+        "NCT06338787"
+      ],
+      [
+        "NCT06492174",
+        "NCT04647253"
+      ],
+      [
+        "NCT04105686",
+        "NCT03967132"
+      ],
+      [
+        "NCT05897242",
+        "NCT06909500"
+      ],
+      [
+        "NCT04609878",
+        "NCT04609904"
+      ],
+      [
+        "NCT05519124",
+        "NCT04447963"
+      ],
+      [
+        "NCT07141303",
+        "NCT07516522"
+      ],
+      [
+        "NCT04662086",
+        "NCT04662060",
+        "NCT04662073"
+      ],
+      [
+        "NCT07671105",
+        "NCT07355933"
+      ],
+      [
+        "NCT06050070",
+        "NCT05934604"
+      ],
+      [
+        "NCT04187820",
+        "NCT04211129"
+      ],
+      [
+        "NCT04636229",
+        "NCT06000410"
+      ],
+      [
+        "NCT07021651",
+        "NCT06666231"
+      ],
+      [
+        "NCT06484192",
+        "NCT07743606"
+      ],
+      [
+        "NCT05020847",
+        "NCT05015257"
+      ],
+      [
+        "NCT04736238",
+        "NCT06942377"
+      ],
+      [
+        "NCT05002985",
+        "NCT05002972",
+        "NCT03495648"
+      ],
+      [
+        "NCT07231978",
+        "NCT04967443"
+      ],
+      [
+        "NCT07758309",
+        "NCT07758296"
+      ],
+      [
+        "NCT05503914",
+        "NCT05508347",
+        "NCT05292027"
+      ],
+      [
+        "NCT05141604",
+        "NCT04957745",
+        "NCT06027216",
+        "NCT06024668"
+      ],
+      [
+        "NCT03481725",
+        "NCT04713098"
+      ],
+      [
+        "NCT06811740",
+        "NCT07136025"
+      ],
+      [
+        "NCT07370155",
+        "NCT07943221"
+      ],
+      [
+        "NCT07512284",
+        "NCT06399406"
+      ],
+      [
+        "NCT03546816",
+        "NCT03677401"
+      ],
+      [
+        "NCT04199104",
+        "NCT05523323"
+      ],
+      [
+        "NCT03764358",
+        "NCT07649083"
+      ],
+      [
+        "NCT03546738",
+        "NCT05372822"
+      ],
+      [
+        "NCT07449936",
+        "NCT07449923"
+      ],
+      [
+        "NCT03560947",
+        "NCT03562338"
+      ],
+      [
+        "NCT06862349",
+        "NCT06862245"
+      ],
+      [
+        "NCT06803004",
+        "NCT06765525"
+      ],
+      [
+        "NCT07792460",
+        "NCT07792447"
+      ],
+      [
+        "NCT05264324",
+        "NCT05131737",
+        "NCT05107700",
+        "NCT05089487",
+        "NCT05112172"
+      ],
+      [
+        "NCT04484623",
+        "NCT06956170"
+      ],
+      [
+        "NCT06963229",
+        "NCT03794427"
+      ],
+      [
+        "NCT07859605",
+        "NCT07857902"
+      ],
+      [
+        "NCT03843073",
+        "NCT04059159"
+      ],
+      [
+        "NCT07109453",
+        "NCT07065149"
+      ],
+      [
+        "NCT07122973",
+        "NCT07255092",
+        "NCT07395869",
+        "NCT07247695"
+      ],
+      [
+        "NCT03617783",
+        "NCT05527210"
+      ],
+      [
+        "NCT03574675",
+        "NCT03637218"
+      ],
+      [
+        "NCT06106828",
+        "NCT05987423"
+      ],
+      [
+        "NCT03974165",
+        "NCT04176614"
+      ],
+      [
+        "NCT07881367",
+        "NCT07403942"
+      ],
+      [
+        "NCT07076407",
+        "NCT06775379"
+      ],
+      [
+        "NCT07666971",
+        "NCT07666009"
+      ],
+      [
+        "NCT05300438",
+        "NCT06386705"
+      ],
+      [
+        "NCT06297135",
+        "NCT07291453"
+      ],
+      [
+        "NCT04671771",
+        "NCT03645681"
+      ],
+      [
+        "NCT05624593",
+        "NCT05536401"
+      ],
+      [
+        "NCT05248399",
+        "NCT06146361"
+      ],
+      [
+        "NCT06724614",
+        "NCT06972264"
+      ],
+      [
+        "NCT06505031",
+        "NCT06470828"
+      ],
+      [
+        "NCT06849830",
+        "NCT07579442"
+      ],
+      [
+        "NCT04290728",
+        "NCT04849520"
+      ],
+      [
+        "NCT06958211",
+        "NCT06959225"
+      ],
+      [
+        "NCT03703557",
+        "NCT04541537"
+      ],
+      [
+        "NCT05020509",
+        "NCT05031936"
+      ],
+      [
+        "NCT05127746",
+        "NCT04479865"
+      ],
+      [
+        "NCT03407924",
+        "NCT05786729"
+      ],
+      [
+        "NCT05016128",
+        "NCT04965532"
+      ],
+      [
+        "NCT05455411",
+        "NCT05635760"
+      ],
+      [
+        "NCT06646159",
+        "NCT07357363"
+      ],
+      [
+        "NCT03983915",
+        "NCT03406546"
+      ],
+      [
+        "NCT06801860",
+        "NCT07240545"
+      ],
+      [
+        "NCT05683184",
+        "NCT07800520"
+      ],
+      [
+        "NCT05171816",
+        "NCT03732820"
+      ],
+      [
+        "NCT04611152",
+        "NCT04603937"
+      ],
+      [
+        "NCT04531514",
+        "NCT04996472"
+      ],
+      [
+        "NCT03536637",
+        "NCT04106778"
+      ],
+      [
+        "NCT03525275",
+        "NCT04094246"
+      ],
+      [
+        "NCT07216300",
+        "NCT07878650"
+      ],
+      [
+        "NCT07485712",
+        "NCT05811338"
+      ],
+      [
+        "NCT07225894",
+        "NCT06501885"
+      ],
+      [
+        "NCT06570629",
+        "NCT03567317"
+      ],
+      [
+        "NCT04338295",
+        "NCT04341363"
+      ],
+      [
+        "NCT03615183",
+        "NCT05494736"
+      ],
+      [
+        "NCT05504954",
+        "NCT04758390"
+      ],
+      [
+        "NCT03776357",
+        "NCT03777007"
+      ],
+      [
+        "NCT03985943",
+        "NCT03989349"
+      ],
+      [
+        "NCT05342623",
+        "NCT05356403"
+      ],
+      [
+        "NCT06502717",
+        "NCT05563857"
+      ],
+      [
+        "NCT05037448",
+        "NCT03861429"
+      ],
+      [
+        "NCT04593680",
+        "NCT04590417"
+      ],
+      [
+        "NCT05447455",
+        "NCT04637386"
+      ],
+      [
+        "NCT05758415",
+        "NCT05722522"
+      ],
+      [
+        "NCT06909110",
+        "NCT04364178"
+      ],
+      [
+        "NCT04246476",
+        "NCT06115382"
+      ],
+      [
+        "NCT05338918",
+        "NCT05812638"
+      ],
+      [
+        "NCT05936359",
+        "NCT06034002"
+      ],
+      [
+        "NCT04861896",
+        "NCT04064151",
+        "NCT03645005"
+      ],
+      [
+        "NCT05727579",
+        "NCT06983054"
+      ],
+      [
+        "NCT05230979",
+        "NCT05028699"
+      ],
+      [
+        "NCT07473479",
+        "NCT07503262"
+      ],
+      [
+        "NCT04519541",
+        "NCT04129034"
+      ],
+      [
+        "NCT05014204",
+        "NCT04725890"
+      ],
+      [
+        "NCT07378644",
+        "NCT06873334"
+      ],
+      [
+        "NCT06015958",
+        "NCT05480020"
+      ],
+      [
+        "NCT05341011",
+        "NCT05857813"
+      ],
+      [
+        "NCT07900893",
+        "NCT07875790"
+      ],
+      [
+        "NCT03672175",
+        "NCT04442490"
+      ],
+      [
+        "NCT04395118",
+        "NCT03706742"
+      ],
+      [
+        "NCT07879599",
+        "NCT07879586"
+      ],
+      [
+        "NCT04594616",
+        "NCT03769350"
+      ],
+      [
+        "NCT07645352",
+        "NCT07390916",
+        "NCT07468695",
+        "NCT07645378"
+      ],
+      [
+        "NCT05811806",
+        "NCT05811819"
+      ],
+      [
+        "NCT07123519",
+        "NCT06978647"
+      ],
+      [
+        "NCT07023107",
+        "NCT07449403"
+      ],
+      [
+        "NCT07849595",
+        "NCT07623291"
+      ],
+      [
+        "NCT06959628",
+        "NCT06864299"
+      ],
+      [
+        "NCT06211699",
+        "NCT06219668"
+      ],
+      [
+        "NCT05926544",
+        "NCT06547814"
+      ],
+      [
+        "NCT07202364",
+        "NCT06107686"
+      ],
+      [
+        "NCT07675109",
+        "NCT06866132"
+      ],
+      [
+        "NCT03676634",
+        "NCT06112834"
+      ],
+      [
+        "NCT05625490",
+        "NCT05280782"
+      ],
+      [
+        "NCT06287606",
+        "NCT05670470"
+      ],
+      [
+        "NCT06340438",
+        "NCT06470737",
+        "NCT06503523"
+      ],
+      [
+        "NCT07104721",
+        "NCT07236762",
+        "NCT07236801"
+      ],
+      [
+        "NCT03741387",
+        "NCT03741413"
+      ],
+      [
+        "NCT06812416",
+        "NCT06505967"
+      ],
+      [
+        "NCT06587009",
+        "NCT06563739"
+      ],
+      [
+        "NCT04372121",
+        "NCT04335591"
+      ],
+      [
+        "NCT06534164",
+        "NCT07079787"
+      ],
+      [
+        "NCT06493604",
+        "NCT06389214"
+      ],
+      [
+        "NCT04955301",
+        "NCT04935203"
+      ],
+      [
+        "NCT06785103",
+        "NCT06971367"
+      ],
+      [
+        "NCT07752979",
+        "NCT07956923"
+      ],
+      [
+        "NCT06252337",
+        "NCT06252324"
+      ],
+      [
+        "NCT04620122",
+        "NCT03913897",
+        "NCT03906552"
+      ],
+      [
+        "NCT03719612",
+        "NCT03571672"
+      ],
+      [
+        "NCT07679165",
+        "NCT07383519"
+      ],
+      [
+        "NCT05466734",
+        "NCT03864666",
+        "NCT06167265",
+        "NCT05191862"
+      ],
+      [
+        "NCT04967222",
+        "NCT06772831"
+      ],
+      [
+        "NCT07496567",
+        "NCT07440225"
+      ],
+      [
+        "NCT05630209",
+        "NCT05615623"
+      ],
+      [
+        "NCT07782307",
+        "NCT07414589"
+      ],
+      [
+        "NCT05986578",
+        "NCT05631548"
+      ],
+      [
+        "NCT04586010",
+        "NCT04586023"
+      ],
+      [
+        "NCT03743051",
+        "NCT03743064"
+      ],
+      [
+        "NCT05009654",
+        "NCT05009641"
+      ],
+      [
+        "NCT03834753",
+        "NCT03844074"
+      ],
+      [
+        "NCT05032157",
+        "NCT05030311"
+      ],
+      [
+        "NCT07234201",
+        "NCT06797895"
+      ],
+      [
+        "NCT04127721",
+        "NCT04859946"
+      ],
+      [
+        "NCT06626087",
+        "NCT04843176"
+      ],
+      [
+        "NCT05171686",
+        "NCT04192110"
+      ],
+      [
+        "NCT06006390",
+        "NCT06126406",
+        "NCT05538195"
+      ],
+      [
+        "NCT03519386",
+        "NCT03868124"
+      ],
+      [
+        "NCT03933696",
+        "NCT03777722"
+      ],
+      [
+        "NCT03709979",
+        "NCT05515107"
+      ],
+      [
+        "NCT05099159",
+        "NCT05042362"
+      ],
+      [
+        "NCT03687320",
+        "NCT04796649"
+      ],
+      [
+        "NCT03742479",
+        "NCT03461198"
+      ],
+      [
+        "NCT06503510",
+        "NCT07017231"
+      ],
+      [
+        "NCT06498024",
+        "NCT06497972"
+      ],
+      [
+        "NCT06814704",
+        "NCT06259474"
+      ],
+      [
+        "NCT05318625",
+        "NCT05048407"
+      ],
+      [
+        "NCT06191198",
+        "NCT06211374"
+      ],
+      [
+        "NCT05716100",
+        "NCT05614063"
+      ],
+      [
+        "NCT05605834",
+        "NCT05612516"
+      ],
+      [
+        "NCT06571045",
+        "NCT06957080"
+      ],
+      [
+        "NCT05157945",
+        "NCT05118750"
+      ],
+      [
+        "NCT04331288",
+        "NCT03548714"
+      ],
+      [
+        "NCT04659161",
+        "NCT04738123"
+      ],
+      [
+        "NCT04903327",
+        "NCT04728698",
+        "NCT04905836"
+      ],
+      [
+        "NCT05104320",
+        "NCT04795193"
+      ],
+      [
+        "NCT07345442",
+        "NCT05170763"
+      ],
+      [
+        "NCT07900386",
+        "NCT07397078"
+      ],
+      [
+        "NCT04179721",
+        "NCT04481568"
+      ],
+      [
+        "NCT04430634",
+        "NCT04429932"
+      ],
+      [
+        "NCT04974957",
+        "NCT04856774"
+      ],
+      [
+        "NCT07693569",
+        "NCT07693556"
+      ],
+      [
+        "NCT04212741",
+        "NCT04352322"
+      ],
+      [
+        "NCT03829332",
+        "NCT04676412"
+      ],
+      [
+        "NCT07837570",
+        "NCT07780136"
+      ],
+      [
+        "NCT03975166",
+        "NCT05697003"
+      ],
+      [
+        "NCT04079101",
+        "NCT05148481"
+      ],
+      [
+        "NCT05571657",
+        "NCT05148559"
+      ],
+      [
+        "NCT04949399",
+        "NCT04994535"
+      ],
+      [
+        "NCT04820504",
+        "NCT05349175"
+      ],
+      [
+        "NCT07403643",
+        "NCT07052162"
+      ],
+      [
+        "NCT07638072",
+        "NCT07389954"
+      ],
+      [
+        "NCT06364787",
+        "NCT06364800"
+      ],
+      [
+        "NCT03561701",
+        "NCT03562156"
+      ],
+      [
+        "NCT04294667",
+        "NCT06617325"
+      ],
+      [
+        "NCT04196348",
+        "NCT04712409"
+      ],
+      [
+        "NCT05797155",
+        "NCT04893460"
+      ],
+      [
+        "NCT07422285",
+        "NCT07545226"
+      ],
+      [
+        "NCT05641922",
+        "NCT05582018"
+      ],
+      [
+        "NCT04172831",
+        "NCT05273749",
+        "NCT04508621"
+      ],
+      [
+        "NCT03422653",
+        "NCT03636269"
+      ],
+      [
+        "NCT06457672",
+        "NCT06673576"
+      ],
+      [
+        "NCT03446781",
+        "NCT03428750"
+      ],
+      [
+        "NCT04027075",
+        "NCT03533491"
+      ],
+      [
+        "NCT03883126",
+        "NCT03942770"
+      ],
+      [
+        "NCT07568717",
+        "NCT07165834"
+      ],
+      [
+        "NCT05983874",
+        "NCT05863585"
+      ],
+      [
+        "NCT03836287",
+        "NCT03948646"
+      ],
+      [
+        "NCT04697017",
+        "NCT04674644"
+      ],
+      [
+        "NCT03630133",
+        "NCT03658018"
+      ],
+      [
+        "NCT05280847",
+        "NCT05082220"
+      ],
+      [
+        "NCT03406533",
+        "NCT03983889"
+      ],
+      [
+        "NCT07589517",
+        "NCT07462650"
+      ],
+      [
+        "NCT06834347",
+        "NCT06834360"
+      ],
+      [
+        "NCT03579147",
+        "NCT03575507"
+      ],
+      [
+        "NCT07385235",
+        "NCT06902818"
+      ],
+      [
+        "NCT07074574",
+        "NCT04699799"
+      ],
+      [
+        "NCT07638358",
+        "NCT07638319"
+      ],
+      [
+        "NCT03541668",
+        "NCT05700591"
+      ],
+      [
+        "NCT06611410",
+        "NCT06170658"
+      ],
+      [
+        "NCT06741982",
+        "NCT07010120"
+      ],
+      [
+        "NCT04200456",
+        "NCT04224688"
+      ],
+      [
+        "NCT07633769",
+        "NCT06832527"
+      ],
+      [
+        "NCT07846696",
+        "NCT07838779"
+      ],
+      [
+        "NCT04384666",
+        "NCT03733561"
+      ],
+      [
+        "NCT07461259",
+        "NCT05926310"
+      ],
+      [
+        "NCT04584099",
+        "NCT04878172"
+      ],
+      [
+        "NCT06069661",
+        "NCT05893082"
+      ],
+      [
+        "NCT06036524",
+        "NCT07322445"
+      ],
+      [
+        "NCT03896425",
+        "NCT03896438"
+      ],
+      [
+        "NCT04594213",
+        "NCT04622254"
+      ],
+      [
+        "NCT04972279",
+        "NCT03907683"
+      ],
+      [
+        "NCT06846515",
+        "NCT06439602"
+      ],
+      [
+        "NCT03651284",
+        "NCT03445325"
+      ],
+      [
+        "NCT04620213",
+        "NCT05134974"
+      ],
+      [
+        "NCT06883617",
+        "NCT07243405"
+      ],
+      [
+        "NCT04053920",
+        "NCT03627793"
+      ],
+      [
+        "NCT04507243",
+        "NCT03556124"
+      ],
+      [
+        "NCT04949854",
+        "NCT06107361"
+      ],
+      [
+        "NCT03675737",
+        "NCT04859582"
+      ],
+      [
+        "NCT05049902",
+        "NCT04901117"
+      ],
+      [
+        "NCT07391956",
+        "NCT06228209"
+      ],
+      [
+        "NCT05539157",
+        "NCT05727839"
+      ],
+      [
+        "NCT06289556",
+        "NCT06922461"
+      ],
+      [
+        "NCT04773587",
+        "NCT04773600"
+      ],
+      [
+        "NCT05361304",
+        "NCT04531241"
+      ],
+      [
+        "NCT06767163",
+        "NCT05693480"
+      ],
+      [
+        "NCT04676893",
+        "NCT05189288"
+      ],
+      [
+        "NCT03795987",
+        "NCT04040387"
+      ],
+      [
+        "NCT05397353",
+        "NCT07303959"
+      ],
+      [
+        "NCT04446299",
+        "NCT04446312"
+      ],
+      [
+        "NCT04672356",
+        "NCT04672369"
+      ],
+      [
+        "NCT06755541",
+        "NCT06755151"
+      ],
+      [
+        "NCT06948422",
+        "NCT06952530",
+        "NCT06948435"
+      ],
+      [
+        "NCT05647057",
+        "NCT05647200"
+      ],
+      [
+        "NCT06215157",
+        "NCT06143111"
+      ],
+      [
+        "NCT03739203",
+        "NCT03738215"
+      ],
+      [
+        "NCT04767061",
+        "NCT04757584"
+      ],
+      [
+        "NCT07480954",
+        "NCT07617753"
+      ],
+      [
+        "NCT07620405",
+        "NCT07262476"
+      ],
+      [
+        "NCT05041803",
+        "NCT03898479"
+      ],
+      [
+        "NCT06456541",
+        "NCT04910373"
+      ],
+      [
+        "NCT04592835",
+        "NCT04749173"
+      ],
+      [
+        "NCT05958303",
+        "NCT04265053"
+      ],
+      [
+        "NCT05147220",
+        "NCT05156281"
+      ],
+      [
+        "NCT03831347",
+        "NCT03831360"
+      ],
+      [
+        "NCT05881460",
+        "NCT04877015"
+      ],
+      [
+        "NCT03435432",
+        "NCT03464240"
+      ],
+      [
+        "NCT05890274",
+        "NCT05810896"
+      ],
+      [
+        "NCT05227612",
+        "NCT07281352"
+      ],
+      [
+        "NCT05106894",
+        "NCT06195358"
+      ],
+      [
+        "NCT07129967",
+        "NCT07122505"
+      ],
+      [
+        "NCT05267795",
+        "NCT06960226"
+      ],
+      [
+        "NCT03811912",
+        "NCT03941548"
+      ],
+      [
+        "NCT06844487",
+        "NCT06844500"
+      ],
+      [
+        "NCT04957992",
+        "NCT04495738"
+      ],
+      [
+        "NCT07491471",
+        "NCT05488119"
+      ],
+      [
+        "NCT06467292",
+        "NCT06492252",
+        "NCT06491823",
+        "NCT06467305"
+      ],
+      [
+        "NCT03737734",
+        "NCT04534127",
+        "NCT03889899"
+      ],
+      [
+        "NCT04463784",
+        "NCT05499936"
+      ],
+      [
+        "NCT07083336",
+        "NCT05439226"
+      ],
+      [
+        "NCT05866055",
+        "NCT06615570"
+      ],
+      [
+        "NCT07368036",
+        "NCT07368049"
+      ],
+      [
+        "NCT06801379",
+        "NCT06802913"
+      ],
+      [
+        "NCT07459972",
+        "NCT07571460"
+      ],
+      [
+        "NCT04384172",
+        "NCT06999265"
+      ],
+      [
+        "NCT05965726",
+        "NCT05595369"
+      ],
+      [
+        "NCT07425106",
+        "NCT05530460"
+      ],
+      [
+        "NCT05613504",
+        "NCT05460819"
+      ],
+      [
+        "NCT04881058",
+        "NCT04880070"
+      ],
+      [
+        "NCT05964218",
+        "NCT06597474"
+      ],
+      [
+        "NCT07324707",
+        "NCT07326995"
+      ],
+      [
+        "NCT03882112",
+        "NCT04204629"
+      ],
+      [
+        "NCT04379362",
+        "NCT05370482"
+      ],
+      [
+        "NCT05481385",
+        "NCT05381870"
+      ],
+      [
+        "NCT07576894",
+        "NCT05896579"
+      ],
+      [
+        "NCT04230070",
+        "NCT05282940"
+      ],
+      [
+        "NCT07802886",
+        "NCT07894796"
+      ],
+      [
+        "NCT07284927",
+        "NCT07312630"
+      ],
+      [
+        "NCT07745569",
+        "NCT07484906"
+      ],
+      [
+        "NCT04273815",
+        "NCT06507891"
+      ],
+      [
+        "NCT06984081",
+        "NCT07083427"
+      ],
+      [
+        "NCT04083846",
+        "NCT04651881"
+      ],
+      [
+        "NCT04191096",
+        "NCT04934722"
+      ],
+      [
+        "NCT04768569",
+        "NCT04774250"
+      ],
+      [
+        "NCT04454619",
+        "NCT04683146"
+      ],
+      [
+        "NCT03486301",
+        "NCT04840394"
+      ],
+      [
+        "NCT07190859",
+        "NCT06462651"
+      ],
+      [
+        "NCT04537936",
+        "NCT04015609"
+      ],
+      [
+        "NCT04140513",
+        "NCT03611205"
+      ],
+      [
+        "NCT03561090",
+        "NCT03561883"
+      ],
+      [
+        "NCT07764510",
+        "NCT07063654"
+      ],
+      [
+        "NCT07628296",
+        "NCT07697950"
+      ],
+      [
+        "NCT06485856",
+        "NCT04935723"
+      ]
+    ]
+  }
+}

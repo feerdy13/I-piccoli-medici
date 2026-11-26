@@ -17,12 +17,12 @@
       ],
       "versione_api": "2.0.5",
       "data_timestamp_utc": {
-        "inizio": "2026-11-13T10:00:06",
-        "fine": "2026-11-13T10:00:06"
+        "inizio": "2026-11-25T10:00:05",
+        "fine": "2026-11-25T10:00:05"
       },
       "acquisizione": {
-        "inizio": "2026-11-16T09:23:53+01:00",
-        "fine": "2026-11-16T09:33:57+01:00"
+        "inizio": "2026-11-26T12:44:13+01:00",
+        "fine": "2026-11-26T12:57:03+01:00"
       },
       "parametri_richiesta": {
         "format": "json",
@@ -36,10 +36,10 @@
         "Nessun filtro su età, paese, patologia o stato: restano sia gli studi aperti ai minori sia quelli solo per adulti"
       ],
       "campione_di_prova": false,
-      "pagine": 258,
+      "pagine": 260,
       "verifica": {
-        "studi_attesi": 257625,
-        "studi_scaricati": 257625,
+        "studi_attesi": 259037,
+        "studi_scaricati": 259037,
         "nct_duplicati": 0,
         "dati_aggiornati_durante_il_download": false,
         "esito": "ok"
@@ -47,13 +47,47 @@
       "file": [
         {
           "file": "data/raw/clinicaltrials_raw.jsonl",
-          "byte": 4382647748,
-          "sha256": "6fcee9ccdf5af1a5cc1b71800bfd426ccff9b8254350d16e2f0865e83f9713a8"
+          "byte": 4409058866,
+          "sha256": "45049ae809d17c1543eef51aebb4fb934eb9415a082eefedf0ea75dc974a7571"
         },
         {
           "file": "data/raw/api_metadata.json",
           "byte": 223698,
           "sha256": "734a948dcaf090caebf58ccf02c881ab7d5b4b6322babd52e697ee481e0bf0ec"
+        }
+      ],
+      "script": "import/01_download.py"
+    },
+    "mesh": {
+      "nome": "Medical Subject Headings (MeSH), versione 2026",
+      "ente": "U.S. National Library of Medicine (NIH)",
+      "sito": "https://www.nlm.nih.gov/mesh/",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.xml",
+      "documentazione": "https://www.nlm.nih.gov/databases/download/mesh.html",
+      "termini_uso": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html",
+      "obblighi_termini_uso": [
+        "Citare la U.S. National Library of Medicine come fonte dei dati, in modo chiaro",
+        "Non far credere che la National Library of Medicine approvi il progetto",
+        "Dichiarare la versione di MeSH usata, se non è la più recente"
+      ],
+      "versione_mesh": 2026,
+      "pubblicato_da_nlm": "Wed, 12 Aug 2026 18:05:02 GMT",
+      "acquisizione": {
+        "inizio": "2026-11-26T12:57:17+01:00",
+        "fine": "2026-11-26T12:58:01+01:00"
+      },
+      "verifica": {
+        "byte_attesi": 312952703,
+        "byte_scaricati": 312952703,
+        "descrittori": 31110,
+        "file_completo": true,
+        "esito": "ok"
+      },
+      "file": [
+        {
+          "file": "data/raw/mesh_descriptors.xml",
+          "byte": 312952703,
+          "sha256": "449792ed59ba4d60035e44724352f7361ec0dc945b67dcd821a50ff32f81bcdb"
         }
       ],
       "script": "import/01_download.py"
