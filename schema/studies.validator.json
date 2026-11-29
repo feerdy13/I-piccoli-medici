@@ -1,0 +1,429 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "pattern": "^NCT[0-9]{8}$",
+        "description": "Codice ClinicalTrials.gov: NCT seguito da otto cifre."
+      },
+      "conditionSearchTerms": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "string",
+          "description": "Termine normalizzato non vuoto.",
+          "pattern": "\\S"
+        },
+        "description": "Termini di ricerca deduplicati; array vuoto ammesso se mancano condizioni e classificazioni.",
+        "uniqueItems": true
+      },
+      "sponsorIds": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "string",
+          "description": "Identificativo locale persistente, stringa non vuota.",
+          "pattern": "\\S"
+        },
+        "description": "Identificativi distinti di sponsor principale e collaboratori.",
+        "uniqueItems": true,
+        "minItems": 1
+      },
+      "protocolSection": {
+        "bsonType": "object",
+        "properties": {
+          "identificationModule": {
+            "bsonType": "object",
+            "properties": {
+              "briefTitle": {
+                "bsonType": "string",
+                "description": "Titolo necessario alla presentazione dei risultati di OP2.",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "briefTitle"
+            ]
+          },
+          "statusModule": {
+            "bsonType": "object",
+            "properties": {
+              "overallStatus": {
+                "bsonType": "string",
+                "enum": [
+                  "ACTIVE_NOT_RECRUITING",
+                  "COMPLETED",
+                  "ENROLLING_BY_INVITATION",
+                  "NOT_YET_RECRUITING",
+                  "RECRUITING",
+                  "SUSPENDED",
+                  "TERMINATED",
+                  "UNKNOWN",
+                  "WITHDRAWN"
+                ]
+              },
+              "studyFirstPostDateStruct": {
+                "bsonType": "object",
+                "properties": {
+                  "date": {
+                    "bsonType": "date",
+                    "description": "Data BSON, non stringa né oggetto JSON con chiave $date."
+                  },
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "ACTUAL",
+                      "ESTIMATED"
+                    ]
+                  },
+                  "datePrecision": {
+                    "bsonType": "string",
+                    "enum": [
+                      "DAY",
+                      "MONTH",
+                      "YEAR"
+                    ]
+                  }
+                },
+                "required": [
+                  "date"
+                ]
+              },
+              "startDateStruct": {
+                "bsonType": "object",
+                "properties": {
+                  "date": {
+                    "bsonType": "date",
+                    "description": "Data BSON, non stringa né oggetto JSON con chiave $date."
+                  },
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "ACTUAL",
+                      "ESTIMATED"
+                    ]
+                  },
+                  "datePrecision": {
+                    "bsonType": "string",
+                    "enum": [
+                      "DAY",
+                      "MONTH",
+                      "YEAR"
+                    ]
+                  }
+                },
+                "required": [
+                  "date"
+                ]
+              },
+              "primaryCompletionDateStruct": {
+                "bsonType": "object",
+                "properties": {
+                  "date": {
+                    "bsonType": "date",
+                    "description": "Data BSON, non stringa né oggetto JSON con chiave $date."
+                  },
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "ACTUAL",
+                      "ESTIMATED"
+                    ]
+                  },
+                  "datePrecision": {
+                    "bsonType": "string",
+                    "enum": [
+                      "DAY",
+                      "MONTH",
+                      "YEAR"
+                    ]
+                  }
+                },
+                "required": [
+                  "date"
+                ]
+              },
+              "completionDateStruct": {
+                "bsonType": "object",
+                "properties": {
+                  "date": {
+                    "bsonType": "date",
+                    "description": "Data BSON, non stringa né oggetto JSON con chiave $date."
+                  },
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "ACTUAL",
+                      "ESTIMATED"
+                    ]
+                  },
+                  "datePrecision": {
+                    "bsonType": "string",
+                    "enum": [
+                      "DAY",
+                      "MONTH",
+                      "YEAR"
+                    ]
+                  }
+                },
+                "required": [
+                  "date"
+                ]
+              },
+              "lastUpdatePostDateStruct": {
+                "bsonType": "object",
+                "properties": {
+                  "date": {
+                    "bsonType": "date",
+                    "description": "Data BSON, non stringa né oggetto JSON con chiave $date."
+                  },
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "ACTUAL",
+                      "ESTIMATED"
+                    ]
+                  },
+                  "datePrecision": {
+                    "bsonType": "string",
+                    "enum": [
+                      "DAY",
+                      "MONTH",
+                      "YEAR"
+                    ]
+                  }
+                },
+                "required": [
+                  "date"
+                ]
+              }
+            },
+            "required": [
+              "overallStatus",
+              "studyFirstPostDateStruct"
+            ]
+          },
+          "designModule": {
+            "bsonType": "object",
+            "properties": {
+              "studyType": {
+                "bsonType": "string",
+                "enum": [
+                  "INTERVENTIONAL"
+                ]
+              },
+              "phases": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "string",
+                  "enum": [
+                    "EARLY_PHASE1",
+                    "PHASE1",
+                    "PHASE2",
+                    "PHASE3",
+                    "PHASE4",
+                    "NA"
+                  ]
+                },
+                "description": "Fasi facoltative; NA è un valore ammesso della fonte."
+              },
+              "enrollmentInfo": {
+                "bsonType": "object",
+                "properties": {
+                  "count": {
+                    "bsonType": [
+                      "int",
+                      "long"
+                    ],
+                    "minimum": 0,
+                    "description": "Partecipanti interi non negativi, senza massimo arbitrario."
+                  },
+                  "type": {
+                    "bsonType": "string",
+                    "enum": [
+                      "ACTUAL",
+                      "ESTIMATED"
+                    ]
+                  }
+                },
+                "required": [
+                  "count"
+                ]
+              }
+            },
+            "required": [
+              "studyType"
+            ]
+          },
+          "conditionsModule": {
+            "bsonType": "object",
+            "properties": {
+              "conditions": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "string",
+                  "description": "Condizione testuale originale.",
+                  "pattern": "\\S"
+                },
+                "description": "Condizioni facoltative della fonte."
+              }
+            }
+          },
+          "contactsLocationsModule": {
+            "bsonType": "object",
+            "properties": {
+              "locations": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "object",
+                  "properties": {
+                    "centerId": {
+                      "bsonType": "string",
+                      "description": "Identificativo locale persistente, stringa non vuota.",
+                      "pattern": "\\S"
+                    },
+                    "facility": {
+                      "bsonType": "string",
+                      "description": "Nome della sede, facoltativo se assente nella fonte.",
+                      "pattern": "\\S"
+                    },
+                    "city": {
+                      "bsonType": "string",
+                      "description": "Città, facoltativa se assente nella fonte.",
+                      "pattern": "\\S"
+                    },
+                    "country": {
+                      "bsonType": "string",
+                      "description": "Paese, facoltativo se assente nella fonte.",
+                      "pattern": "\\S"
+                    },
+                    "status": {
+                      "bsonType": "string",
+                      "enum": [
+                        "ACTIVE_NOT_RECRUITING",
+                        "COMPLETED",
+                        "ENROLLING_BY_INVITATION",
+                        "NOT_YET_RECRUITING",
+                        "RECRUITING",
+                        "SUSPENDED",
+                        "TERMINATED",
+                        "WITHDRAWN",
+                        "NOT_REPORTED"
+                      ],
+                      "description": "Stato della partecipazione. Se assente nella fonte, la trasformazione assegna NOT_REPORTED."
+                    }
+                  },
+                  "required": [
+                    "centerId",
+                    "status"
+                  ]
+                },
+                "description": "Partecipazioni dei centri; array vuoto ammesso."
+              }
+            },
+            "required": [
+              "locations"
+            ]
+          },
+          "sponsorCollaboratorsModule": {
+            "bsonType": "object",
+            "properties": {
+              "leadSponsor": {
+                "bsonType": "object",
+                "properties": {
+                  "sponsorId": {
+                    "bsonType": "string",
+                    "description": "Identificativo locale persistente, stringa non vuota.",
+                    "pattern": "\\S"
+                  },
+                  "name": {
+                    "bsonType": "string",
+                    "description": "Denominazione copiata dall’anagrafica condivisa.",
+                    "pattern": "\\S"
+                  },
+                  "class": {
+                    "bsonType": "string",
+                    "enum": [
+                      "INDUSTRY",
+                      "NIH",
+                      "OTHER_GOV",
+                      "FED",
+                      "NETWORK",
+                      "OTHER",
+                      "UNKNOWN",
+                      "AMBIG",
+                      "INDIV"
+                    ],
+                    "description": "Classificazione dell’organizzazione presente nella fonte."
+                  }
+                },
+                "required": [
+                  "sponsorId",
+                  "name",
+                  "class"
+                ]
+              },
+              "collaborators": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "object",
+                  "properties": {
+                    "sponsorId": {
+                      "bsonType": "string",
+                      "description": "Identificativo locale persistente, stringa non vuota.",
+                      "pattern": "\\S"
+                    },
+                    "name": {
+                      "bsonType": "string",
+                      "description": "Denominazione copiata dall’anagrafica condivisa.",
+                      "pattern": "\\S"
+                    },
+                    "class": {
+                      "bsonType": "string",
+                      "enum": [
+                        "INDUSTRY",
+                        "NIH",
+                        "OTHER_GOV",
+                        "FED",
+                        "NETWORK",
+                        "OTHER",
+                        "UNKNOWN",
+                        "AMBIG",
+                        "INDIV"
+                      ],
+                      "description": "Classificazione dell’organizzazione presente nella fonte."
+                    }
+                  },
+                  "required": [
+                    "sponsorId",
+                    "name",
+                    "class"
+                  ]
+                },
+                "description": "Collaboratori facoltativi dello studio."
+              }
+            },
+            "required": [
+              "leadSponsor"
+            ]
+          }
+        },
+        "required": [
+          "identificationModule",
+          "statusModule",
+          "designModule",
+          "contactsLocationsModule",
+          "sponsorCollaboratorsModule"
+        ]
+      },
+      "hasResults": {
+        "bsonType": "bool"
+      }
+    },
+    "required": [
+      "_id",
+      "protocolSection",
+      "conditionSearchTerms",
+      "sponsorIds"
+    ]
+  }
+}

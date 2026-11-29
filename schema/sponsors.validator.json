@@ -1,0 +1,43 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "description": "Identificativo locale persistente, stringa non vuota.",
+        "pattern": "\\S"
+      },
+      "name": {
+        "bsonType": "string",
+        "description": "Denominazione dell’organizzazione.",
+        "pattern": "\\S"
+      },
+      "class": {
+        "bsonType": "string",
+        "enum": [
+          "INDUSTRY",
+          "NIH",
+          "OTHER_GOV",
+          "FED",
+          "NETWORK",
+          "OTHER",
+          "UNKNOWN",
+          "AMBIG",
+          "INDIV"
+        ],
+        "description": "Classificazione dell’organizzazione presente nella fonte."
+      },
+      "nameKey": {
+        "bsonType": "string",
+        "description": "Nome normalizzato per la riconciliazione; non è vincolato a essere univoco.",
+        "pattern": "\\S"
+      }
+    },
+    "required": [
+      "_id",
+      "name",
+      "class",
+      "nameKey"
+    ]
+  }
+}
