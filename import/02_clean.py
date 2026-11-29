@@ -56,8 +56,8 @@ from datetime import datetime
 import config
 
 # File prodotti: gli studi puliti, uno per riga, e il rapporto sulla pulizia
-CLEAN_STUDIES_JSONL = config.MONGO_OUT_DIR / "clinicaltrials_clean.jsonl"
-CLEANING_REPORT = config.IMPORT_DIR / "report_pulizia.json"
+CLEAN_STUDIES_JSONL = config.CLEAN_STUDIES_JSONL
+CLEANING_REPORT = config.CLEANING_REPORT
 
 # Riconosce un indirizzo email dentro un testo, per esempio mario.rossi@ospedale.it
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -450,6 +450,8 @@ def main():
             # Prima si tolgono i dati personali, poi si fanno le correzioni di qualità.
             # L'ordine conta: i centri ripetuti si riconoscono solo dopo aver tolto i contatti.
             remove_personal_data(study)
+            if "@" in line:
+                study = mask_emails(study)
             fix_dates(study, nct_id)
             add_ages_in_years(study, nct_id)
             check_enrollment(study, nct_id)

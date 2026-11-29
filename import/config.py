@@ -24,6 +24,8 @@ MANIFEST_PATH = IMPORT_DIR / "manifest.json"
 RAW_STUDIES_JSONL = RAW_DIR / "clinicaltrials_raw.jsonl"
 RAW_API_METADATA = RAW_DIR / "api_metadata.json"
 RAW_MESH_XML = RAW_DIR / "mesh_descriptors.xml"
+CLEAN_STUDIES_JSONL = MONGO_OUT_DIR / "clinicaltrials_clean.jsonl"
+CLEANING_REPORT = IMPORT_DIR / "report_pulizia.json"
 
 # Parametri API ClinicalTrials.gov v2 (documentazione: https://clinicaltrials.gov/data-api/api)
 CT_API_URL = "https://clinicaltrials.gov/api/v2/studies"
@@ -34,7 +36,7 @@ PAGE_SIZE = 1000  # massimo consentito dall'API
 CT_REQUEST_PAUSE = 1.0  # secondi tra una richiesta e l'altra, per non sovraccaricare il servizio
 
 # Filtro di acquisizione (sintassi Essie, parametro filter.advanced dell'API).
-# Download del 16/11/2026: 257.625 studi, 4,08 GB di JSON.
+# Download del 26/11/2026: 259.037 studi, 4,11 GB di JSON.
 CT_FILTER_ADVANCED = (
     "AREA[StudyType]INTERVENTIONAL"
     " AND AREA[StudyFirstPostDate]RANGE[2018-01-01,MAX]"

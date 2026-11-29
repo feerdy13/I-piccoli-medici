@@ -8,6 +8,7 @@ services:
     volumes:
       - ./docker_volumes/mongo_db:/data/db
       - ./data/processed/mongo:/data/processed/mongo
+      - ./schema:/tmp/dbms-schema
     command: ["mongod", "--wiredTigerCacheSizeGB", "2"]
 
   neo4j:
