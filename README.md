@@ -1,6 +1,6 @@
 # Progetto Data Management Systems: ClinicalTrials.gov e MeSH
 
-**Gruppo 5:** Ferdinando Paparo (IE12700107), Pasquale Piccolo (IE12700104), Gabriele Pannuto (IE12700110)
+**Gruppo 5:** Ferdinando Paparo (IE22700107), Pasquale Piccolo (IE22700104), Gabriele Pannuto (IE22700110)
 
 Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integrate con il vocabolario medico MeSH. Il database viene usato prima in MongoDB e poi in Neo4j. Le scelte di modellazione, validazione e indicizzazione sono spiegate in [RELAZIONE.md](RELAZIONE.md).
 
@@ -38,8 +38,11 @@ Tutti i comandi vanno lanciati dalla radice del progetto.
    - `python import/01_download.py`
 4. Pulire i dati (circa 3 minuti):
    - `python import/02_clean.py`
+5. Applicare i validatori `$jsonSchema` sul database di prova ed eseguire i test di validazione (salva gli esiti in `schema/apply_results.txt`, `schema/validation_results.txt` e `schema/validation_results.json`):
+   - `docker exec -e DBMS_SCHEMA_DIR=/tmp/dbms-schema -e DBMS_DB=clinical_trials_validation_test clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/apply_validators.js`
+   - `docker exec -e DBMS_DB=clinical_trials_validation_test -e DBMS_RESULTS_PATH=/tmp/dbms-schema/validation_results.json clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/test_validators.js`
 
-I passi successivi (caricamento in MongoDB, validatori, CRUD, indici, query) verranno aggiunti qui man mano che vengono scritti.
+I passi successivi (caricamento del database completo, CRUD, indici, query) verranno aggiunti qui man mano che vengono scritti.
 
 ## Fonti dei dati
 Le fonti sono due, entrambe pubbliche e gestite dalla U.S. National Library of Medicine (NLM). La descrizione completa di ogni acquisizione (indirizzi, filtri, date, numero di record e checksum SHA-256 dei file) è in [import/manifest.json](import/manifest.json).
@@ -55,12 +58,12 @@ Filtri usati, definiti in `import/config.py`:
 | Prima pubblicazione dal 1° gennaio 2018 | `AREA[StudyFirstPostDate]RANGE[2018-01-01,MAX]` | Porta il volume a 4-5 GB, gestibile su un PC |
 | Nessun filtro su età, paese, patologia o stato | — | Servono sia gli studi aperti ai minori sia quelli solo per adulti, per poterli confrontare |
 
-A novembre 2026 questi filtri selezionano 257.625 studi su 611.234 presenti nel registro. Il download del 16 novembre 2026 (dati di ClinicalTrials.gov aggiornati al 13 novembre 2026) ha prodotto 4,08 GB di JSON.
+A novembre 2026 questi filtri selezionano 259.037 studi nel registro. Il download del 26 novembre 2026 (dati elaborati da ClinicalTrials.gov il 25 novembre 2026) ha prodotto 4,11 GB di JSON.
 
 I [termini d'uso](https://clinicaltrials.gov/about-site/terms-conditions) chiedono di citare ClinicalTrials.gov come fonte, di indicare la data in cui ha elaborato i dati (`data_timestamp_utc` nel manifest) e di descrivere le modifiche apportate ai dati (vedi la sezione sulla pulizia).
 
 ### MeSH (Medical Subject Headings)
-Il vocabolario medico della NLM, che ordina malattie e farmaci in un albero: per esempio "asma" sta sotto "malattie respiratorie". Serve per costruire la gerarchia delle patologie. Viene scaricato il file dei descrittori della versione 2026 (`desc2026.xml`, circa 300 MB, 31.110 descrittori), dalla [pagina di download ufficiale](https://www.nlm.nih.gov/databases/download/mesh.html).
+Il vocabolario medico della NLM, che ordina malattie e farmaci in un albero: per esempio "asma" sta sotto "malattie respiratorie". Serve per costruire la gerarchia delle patologie. Viene scaricato il file dei descrittori della versione 2026 (`desc2026.xml`, circa 300 MB, 31.110 descrittori), dalla [pagina di download ufficiale](https://www.nlm.nih.gov/databases/download/mesh.html) in vista della costruzione della gerarchia su Neo4j; nella fase MongoDB la ricerca sulle patologie utilizza invece i termini MeSH e gli antenati già presenti nei record di ClinicalTrials.gov.
 
 Fonte: U.S. National Library of Medicine, Medical Subject Headings (MeSH), versione 2026. Il progetto non è approvato né sostenuto dalla NLM. Queste indicazioni sono richieste dai [termini d'uso di MeSH](https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html).
 
@@ -108,7 +111,7 @@ Restano i nomi di persona scritti dentro i testi liberi e quelli di persone regi
 - **Date**: diventano date vere per MongoDB (formato `{"$date": ...}`). Quelle con solo anno e mese prendono il giorno 1, e il campo `datePrecision` dice fin dove la data è nota. Quelle impossibili (prima del 1950 o dopo il 2100) vengono tolte.
 - **Età**: accanto al testo originale ("6 Months") vengono aggiunti `minimumAgeYears` e `maximumAgeYears`, in anni (0,5).
 - **Partecipanti**: gli studi con più di 100.000 partecipanti ricevono il campo `suspicious`, perché il numero va controllato a mano.
-- **Enti**: sponsor e collaboratori ricevono il campo `nameKey`, un nome uniformato che fa coincidere le varianti dello stesso ente ("Celgene" e "Celgene Corporation").
+- **Enti**: sponsor e collaboratori ricevono il campo `nameKey`, un nome uniformato che individua possibili varianti candidate dello stesso ente (es. "Celgene" e "Celgene Corporation"). Non è assunto univoco e richiede verifica nei casi ambigui, come filiali di uno stesso gruppo.
 - **Centri clinici**: i centri identici ripetuti nello stesso studio vengono tolti. Le coordinate vengono scritte nel formato GeoJSON richiesto dall'indice geografico di MongoDB, e quelle non valide vengono tolte.
 - **Possibili studi doppi**: vengono cercati (stesso ente con lo stesso codice interno o lo stesso titolo) ed elencati, ma non cancellati.
 
@@ -116,4 +119,4 @@ Quanti dati sono stati tolti o corretti, e l'elenco dei casi da controllare a ma
 
 ### Da sapere
 - La fase `"NA"` degli studi vuol dire "non applicabile" (studi che non riguardano farmaci), non "dato mancante".
-- Per importare le date come date vere bisogna usare `mongoimport` oppure, in Python, `bson.json_util.loads`.
+- Il file `clinicaltrials_clean.jsonl` mantiene la struttura annidata della fonte: viene trasformato nelle tre collezioni `studies`, `centers` e `sponsors` dallo script Python di caricamento, che usa `bson.json_util.loads` per convertire le date Extended JSON in vere date BSON.

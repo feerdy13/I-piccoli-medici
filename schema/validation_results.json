@@ -1,0 +1,380 @@
+{
+  "executedAt": {
+    "$date": "2026-11-29T14:23:33.100Z"
+  },
+  "database": "clinical_trials_validation_test",
+  "totalCases": 10,
+  "passedCases": 10,
+  "failedCases": 0,
+  "results": [
+    {
+      "case": "centro_valido_completo",
+      "collection": "centers",
+      "expected": "ACCEPTED",
+      "note": "Documento completo con coordinate GeoJSON valide",
+      "documentId": "TEST_C_VALID_1",
+      "actual": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "case": "centro_valido_senza_coordinate",
+      "collection": "centers",
+      "expected": "ACCEPTED",
+      "note": "Verifica geoPoint facoltativo",
+      "documentId": "TEST_C_NO_GEO",
+      "actual": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "case": "sponsor_valido_completo",
+      "collection": "sponsors",
+      "expected": "ACCEPTED",
+      "note": "Anagrafica sponsor completa",
+      "documentId": "TEST_S_VALID_1",
+      "actual": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "case": "studio_valido_completo",
+      "collection": "studies",
+      "expected": "ACCEPTED",
+      "note": "Studio completo con date BSON, copie anagrafiche e campi derivati",
+      "documentId": "NCT99990001",
+      "actual": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "case": "studio_valido_senza_data_fine",
+      "collection": "studies",
+      "expected": "ACCEPTED",
+      "note": "Verifica vincolo non imposto: completionDateStruct facoltativa",
+      "documentId": "NCT99990002",
+      "actual": "ACCEPTED",
+      "passed": true
+    },
+    {
+      "case": "studio_codice_nct_errato",
+      "collection": "studies",
+      "expected": "REJECTED (pattern)",
+      "note": "_id impostato a ERRATO_TEST",
+      "documentId": "ERRATO_TEST",
+      "actual": "REJECTED",
+      "error": {
+        "code": 121,
+        "codeName": "DocumentValidationFailure",
+        "message": "Document failed validation",
+        "operators": [
+          "$jsonSchema",
+          "properties",
+          "pattern"
+        ],
+        "errInfo": {
+          "failingDocumentId": "ERRATO_TEST",
+          "details": {
+            "operatorName": "$jsonSchema",
+            "schemaRulesNotSatisfied": [
+              {
+                "operatorName": "properties",
+                "propertiesNotSatisfied": [
+                  {
+                    "propertyName": "_id",
+                    "description": "Codice ClinicalTrials.gov: NCT seguito da otto cifre.",
+                    "details": [
+                      {
+                        "operatorName": "pattern",
+                        "specifiedAs": {
+                          "pattern": "^NCT[0-9]{8}$"
+                        },
+                        "reason": "regular expression did not match",
+                        "consideredValue": "ERRATO_TEST"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "studio_partecipanti_negativi",
+      "collection": "studies",
+      "expected": "REJECTED (minimum)",
+      "note": "enrollmentInfo.count impostato a -5",
+      "documentId": "NCT99990003",
+      "actual": "REJECTED",
+      "error": {
+        "code": 121,
+        "codeName": "DocumentValidationFailure",
+        "message": "Document failed validation",
+        "operators": [
+          "$jsonSchema",
+          "properties",
+          "minimum"
+        ],
+        "errInfo": {
+          "failingDocumentId": "NCT99990003",
+          "details": {
+            "operatorName": "$jsonSchema",
+            "schemaRulesNotSatisfied": [
+              {
+                "operatorName": "properties",
+                "propertiesNotSatisfied": [
+                  {
+                    "propertyName": "protocolSection",
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "designModule",
+                            "details": [
+                              {
+                                "operatorName": "properties",
+                                "propertiesNotSatisfied": [
+                                  {
+                                    "propertyName": "enrollmentInfo",
+                                    "details": [
+                                      {
+                                        "operatorName": "properties",
+                                        "propertiesNotSatisfied": [
+                                          {
+                                            "propertyName": "count",
+                                            "description": "Partecipanti interi non negativi, senza massimo arbitrario.",
+                                            "details": [
+                                              {
+                                                "operatorName": "minimum",
+                                                "specifiedAs": {
+                                                  "minimum": 0
+                                                },
+                                                "reason": "comparison failed",
+                                                "consideredValue": -5
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "studio_stato_centro_errato",
+      "collection": "studies",
+      "expected": "REJECTED (enum)",
+      "note": "locations[0].status impostato a STATO_INVENTATO",
+      "documentId": "NCT99990004",
+      "actual": "REJECTED",
+      "error": {
+        "code": 121,
+        "codeName": "DocumentValidationFailure",
+        "message": "Document failed validation",
+        "operators": [
+          "$jsonSchema",
+          "properties",
+          "items",
+          "enum"
+        ],
+        "errInfo": {
+          "failingDocumentId": "NCT99990004",
+          "details": {
+            "operatorName": "$jsonSchema",
+            "schemaRulesNotSatisfied": [
+              {
+                "operatorName": "properties",
+                "propertiesNotSatisfied": [
+                  {
+                    "propertyName": "protocolSection",
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "contactsLocationsModule",
+                            "details": [
+                              {
+                                "operatorName": "properties",
+                                "propertiesNotSatisfied": [
+                                  {
+                                    "propertyName": "locations",
+                                    "description": "Partecipazioni dei centri; array vuoto ammesso.",
+                                    "details": [
+                                      {
+                                        "operatorName": "items",
+                                        "reason": "At least one item did not match the sub-schema",
+                                        "itemIndex": 0,
+                                        "details": [
+                                          {
+                                            "operatorName": "properties",
+                                            "propertiesNotSatisfied": [
+                                              {
+                                                "propertyName": "status",
+                                                "description": "Stato della partecipazione. Se assente nella fonte, la trasformazione assegna NOT_REPORTED.",
+                                                "details": [
+                                                  {
+                                                    "operatorName": "enum",
+                                                    "specifiedAs": {
+                                                      "enum": [
+                                                        "ACTIVE_NOT_RECRUITING",
+                                                        "COMPLETED",
+                                                        "ENROLLING_BY_INVITATION",
+                                                        "NOT_YET_RECRUITING",
+                                                        "RECRUITING",
+                                                        "SUSPENDED",
+                                                        "TERMINATED",
+                                                        "WITHDRAWN",
+                                                        "NOT_REPORTED"
+                                                      ]
+                                                    },
+                                                    "reason": "value was not found in enum",
+                                                    "consideredValue": "STATO_INVENTATO"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "centro_latitudine_fuori_intervallo",
+      "collection": "centers",
+      "expected": "REJECTED (maximum)",
+      "note": "geoPoint.coordinates[1] impostato a 95",
+      "documentId": "TEST_C_BAD_LAT",
+      "actual": "REJECTED",
+      "error": {
+        "code": 121,
+        "codeName": "DocumentValidationFailure",
+        "message": "Document failed validation",
+        "operators": [
+          "$jsonSchema",
+          "properties",
+          "items",
+          "maximum"
+        ],
+        "errInfo": {
+          "failingDocumentId": "TEST_C_BAD_LAT",
+          "details": {
+            "operatorName": "$jsonSchema",
+            "schemaRulesNotSatisfied": [
+              {
+                "operatorName": "properties",
+                "propertiesNotSatisfied": [
+                  {
+                    "propertyName": "geoPoint",
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "coordinates",
+                            "description": "Esattamente [longitudine, latitudine], nei rispettivi intervalli.",
+                            "details": [
+                              {
+                                "operatorName": "items",
+                                "details": [
+                                  {
+                                    "itemIndex": 1,
+                                    "details": [
+                                      {
+                                        "operatorName": "maximum",
+                                        "specifiedAs": {
+                                          "maximum": 90
+                                        },
+                                        "reason": "comparison failed",
+                                        "consideredValue": 95
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "sponsor_privo_di_nome",
+      "collection": "sponsors",
+      "expected": "REJECTED (required)",
+      "note": "Rimozione del campo obbligatorio name",
+      "documentId": "TEST_S_NO_NAME",
+      "actual": "REJECTED",
+      "error": {
+        "code": 121,
+        "codeName": "DocumentValidationFailure",
+        "message": "Document failed validation",
+        "operators": [
+          "$jsonSchema",
+          "required"
+        ],
+        "errInfo": {
+          "failingDocumentId": "TEST_S_NO_NAME",
+          "details": {
+            "operatorName": "$jsonSchema",
+            "schemaRulesNotSatisfied": [
+              {
+                "operatorName": "required",
+                "specifiedAs": {
+                  "required": [
+                    "_id",
+                    "name",
+                    "class",
+                    "nameKey"
+                  ]
+                },
+                "missingProperties": [
+                  "name"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "passed": true
+    }
+  ]
+}
