@@ -29,7 +29,7 @@
       },
       "nameKey": {
         "bsonType": "string",
-        "description": "Nome normalizzato per la riconciliazione; non è vincolato a essere univoco.",
+        "description": "Nome normalizzato dell’ente: coincide con _id, quindi è univoco.",
         "pattern": "\\S"
       }
     },
