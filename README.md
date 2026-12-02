@@ -11,7 +11,7 @@ Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integr
 | `README.md` | Questo file: come eseguire tutto da zero, in ordine |
 | `import/` | Script di acquisizione, pulizia, caricamento ed esportazione dei campioni, configurazione, manifest delle fonti e rapporti su pulizia e caricamento |
 | `schema/` | Validatori `$jsonSchema` e prove di inserimenti rifiutati |
-| `crud/` | Script delle operazioni CRUD |
+| `crud/` | Script Python delle operazioni CRUD (OP1–OP6), modulo condiviso di coerenza, suite di test e risultati salvati |
 | `indexes/` | Creazione degli indici |
 | `explain/` | Output JSON di `explain()`, prima e dopo gli indici |
 | `queries/` | Query e pipeline di aggregation |
@@ -47,8 +47,10 @@ Tutti i comandi vanno lanciati dalla radice del progetto.
    - per ricaricare da capo un database che contiene già dati: `python import/03_load_mongo.py --sovrascrivi`
 7. Esportare in `sample/` un campione casuale di 1.000 documenti per collezione (`$sample`, formato Extended JSON Lines) e il riepilogo `sample/sample_summary.json`:
    - `python import/04_export_sample.py`
+8. Eseguire la suite di verifica delle operazioni CRUD sul database dedicato `clinical_trials_crud_test` (lascia intatto `clinical_trials_db` e salva gli esiti in `crud/crud_results.json` e `crud/crud_results.txt`):
+   - `python crud/test_crud.py`
 
-I passi successivi (CRUD, indici, query) verranno aggiunti qui man mano che vengono scritti.
+I passi successivi (indici, `explain()`/`stats()` e query analitiche) verranno aggiunti qui man mano che vengono scritti.
 
 ## Fonti dei dati
 Le fonti sono due, entrambe pubbliche e gestite dalla U.S. National Library of Medicine (NLM). La descrizione completa di ogni acquisizione (indirizzi, filtri, date, numero di record e checksum SHA-256 dei file) è in [import/manifest.json](import/manifest.json).
@@ -135,3 +137,25 @@ Lo script di caricamento (`import/03_load_mongo.py`) legge `clinicaltrials_clean
 - **Sponsor**: c'è un solo sponsor per ogni `nameKey`, che è anche il suo `_id`. Il nome è la variante più frequente. La classe è la più frequente, ma `UNKNOWN` vale solo se non c'è un'altra classe. Esempio: "Incyte Corporation" (301 volte, classe INDUSTRY) e "Incyte, Inc" (1 volta, classe UNKNOWN) diventano lo sponsor `incyte`, classe INDUSTRY. Limite: due enti diversi con lo stesso nome, che cambiano solo per la forma giuridica (per esempio un "Inc" americano e un "Ltd" inglese), diventano uno solo.
 - **Codici stabili**: gli `_id` di centri e sponsor si calcolano dai dati della fonte e non cambiano quando un revisore corregge un nome (operazione OP6 della relazione).
 - **Studi senza centri**: ricevono una lista dei centri vuota (`contactsLocationsModule.locations: []`), perché il validatore di `studies` la richiede. Sono 22.213 studi su 259.037.
+
+## Operazioni CRUD (`crud/`)
+Le operazioni applicative del workload (OP1–OP6) sono implementate in Python con PyMongo, riutilizzando normalizzazione, validatori e controlli di `import/02_clean.py` e `import/03_load_mongo.py` attraverso `crud/common.py`.
+
+| File | Operazioni | OP di riferimento |
+|---|---|---|
+| `crud/common.py` | Connessione, validatori, risoluzione anagrafiche, sync idempotenti e controlli di coerenza | Condiviso |
+| `crud/create.py` | Inserimento di nuovi studi con creazione anagrafiche mancanti, rifiuto duplicati (`11000`) e rollback su errore `121` | OP1 |
+| `crud/read.py` | Ricerca paginata per malattia, scheda studio, centri in reclutamento per zona (`$elemMatch`) e riepilogo sponsor | OP2–OP5 |
+| `crud/update.py` | Update su array annidato (`arrayFilters`, `$push`, `$pull`), correzioni anagrafiche con propagazione e rigenerazione campi derivati | OP6 |
+| `crud/upsert.py` | Riallineamento tramite `replace_one(..., upsert=True)` con guardrail di verifica del revisore | OP1 |
+| `crud/delete.py` | Cancellazione selettiva degli studi conservando le anagrafiche e blocco dell'eliminazione di anagrafiche referenziate | OP6 |
+| `crud/test_crud.py` | Suite di 15 prove end-to-end (inclusi interruzione simulata, recupero e riesecuzione idempotente) | OP1–OP6 |
+
+### Database di prova e comandi principali
+Tutti gli script usano per impostazione predefinita il database isolato `clinical_trials_crud_test` (selezionabile con `--db`) e bloccano i comandi distruttivi o dimostrativi sul database completo `clinical_trials_db`:
+- `python crud/test_crud.py`: esegue tutti i 15 test da zero e salva `crud/crud_results.json` e `crud/crud_results.txt`;
+- `python crud/create.py --demo`, `python crud/upsert.py --demo`, `python crud/update.py --demo`, `python crud/delete.py --demo`, `python crud/read.py --demo`: verifiche rapide dei singoli moduli su `clinical_trials_crud_test`;
+- `python crud/read.py --db clinical_trials_db --op op5 --sponsor incyte --limit 5`: esempio di lettura (sola consultazione) sul database completo.
+
+### Coerenza dei dati duplicati
+Gli `_id` di `centers` e `sponsors` restano immutabili dopo OP6; eventuali correzioni aggiornano `nameKey` (sponsor) o `aliasKeys` (centri) così OP1 riconosce sia la vecchia sia la nuova grafia senza creare duplicati. Su MongoDB standalone, OP6 aggiorna prima l'anagrafica (fonte di verità) e poi riallinea le copie in `studies` con funzioni `update_many` idempotenti (`sync_center_copies`, `sync_sponsor_copies`), rieseguibili in sicurezza in caso di interruzione.
