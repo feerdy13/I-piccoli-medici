@@ -1,0 +1,581 @@
+{
+  "executedAt": {
+    "start": "2026-12-02T18:58:58+01:00",
+    "end": "2026-12-02T18:58:59+01:00"
+  },
+  "script": "crud/test_crud.py",
+  "database": "clinical_trials_crud_test",
+  "totalCases": 15,
+  "passedCases": 15,
+  "failedCases": 0,
+  "finalCounts": {
+    "sponsors": 3,
+    "centers": 2,
+    "studies": 3
+  },
+  "finalConsistencyChecks": {
+    "riferimenti a centri mancanti": 0,
+    "riferimenti a sponsor mancanti": 0,
+    "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+    "studi con lo stesso centro ripetuto": 0,
+    "copie di centri disallineate dall'anagrafica": 0,
+    "copie di sponsor principale disallineate dall'anagrafica": 0,
+    "copie di collaboratori disallineate dall'anagrafica": 0,
+    "studi con conditionSearchTerms disallineato": 0
+  },
+  "productionDbCheck": {
+    "database": "clinical_trials_db",
+    "untouched": true,
+    "countsBefore": {
+      "sponsors": 59391,
+      "centers": 457361,
+      "studies": 259037
+    },
+    "countsAfter": {
+      "sponsors": 59391,
+      "centers": 457361,
+      "studies": 259037
+    }
+  },
+  "results": [
+    {
+      "case": "create_studi_e_anagrafiche",
+      "op": "OP1",
+      "expected": "3 studi, 2 sponsor e 2 centri creati con riferimenti validi e sponsorIds deduplicato",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "r1": {
+          "operation": "create_study",
+          "nctId": "NCT99992001",
+          "status": "inserted",
+          "inserted_id": "NCT99992001",
+          "created_sponsors": [
+            "alphapharma",
+            "betaresearchfoundation"
+          ],
+          "created_centers": [
+            "policlinicoalpha|milano|italy",
+            "ospedalebeta|roma|italy"
+          ],
+          "sponsorIds": [
+            "alphapharma",
+            "betaresearchfoundation"
+          ],
+          "conditionSearchTerms_count": 2,
+          "locations_count": 2
+        },
+        "r2": {
+          "operation": "create_study",
+          "nctId": "NCT99992002",
+          "status": "inserted",
+          "inserted_id": "NCT99992002",
+          "created_sponsors": [],
+          "created_centers": [],
+          "sponsorIds": [
+            "betaresearchfoundation",
+            "alphapharma"
+          ],
+          "conditionSearchTerms_count": 2,
+          "locations_count": 2
+        },
+        "r3": {
+          "operation": "create_study",
+          "nctId": "NCT99992003",
+          "status": "inserted",
+          "inserted_id": "NCT99992003",
+          "created_sponsors": [],
+          "created_centers": [],
+          "sponsorIds": [
+            "alphapharma"
+          ],
+          "conditionSearchTerms_count": 2,
+          "locations_count": 1
+        },
+        "consistency_after": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    },
+    {
+      "case": "create_duplicato_rifiutato",
+      "op": "OP1",
+      "expected": "DuplicateKeyError (code 11000) senza sovrascrivere lo studio esistente",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "rejected": true,
+        "code": 11000,
+        "message": "Studio già presente in clinical_trials_crud_test.studies: NCT99992001 (usare upsert.py per riallineare)"
+      }
+    },
+    {
+      "case": "create_rifiuto_validazione_rollback",
+      "op": "OP1",
+      "expected": "WriteError (code 121) e rimozione delle anagrafiche create nella scrittura fallita",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "rejected": true,
+        "code": 121,
+        "sponsors_after": 2,
+        "centers_after": 2
+      }
+    },
+    {
+      "case": "read_op2_ricerca_paginata_e_soglia",
+      "op": "OP2",
+      "expected": "Ricerca per antenato MeSH, inclusione studi senza count senza soglia, ordine data DESC/NCT ASC e paginazione",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "without_threshold_ids": [
+          "NCT99992001",
+          "NCT99992002"
+        ],
+        "with_min_100_ids": [
+          "NCT99992001"
+        ],
+        "page_1_id": "NCT99992001",
+        "page_2_id": "NCT99992002"
+      }
+    },
+    {
+      "case": "read_op3_scheda_completa",
+      "op": "OP3",
+      "expected": "Scheda completa con tutte le sedi inclusi stati non reclutanti e NOT_REPORTED",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "nctId": "NCT99992001",
+        "location_statuses": {
+          "policlinicoalpha|milano|italy": "RECRUITING",
+          "ospedalebeta|roma|italy": "NOT_REPORTED"
+        }
+      }
+    },
+    {
+      "case": "read_op4_centri_zona_elemMatch",
+      "op": "OP4",
+      "expected": "Solo centri di Milano esplicitamente RECRUITING con geoPoint dall'anagrafica (escluso falso positivo cross-sede)",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "centers_count": 1,
+        "centerId": "policlinicoalpha|milano|italy",
+        "geoPoint": {
+          "type": "Point",
+          "coordinates": [
+            9.19,
+            45.4642
+          ]
+        },
+        "matched_study_ids": [
+          "NCT99992001"
+        ]
+      }
+    },
+    {
+      "case": "read_op5_sponsor_ruoli_e_conteggi",
+      "op": "OP5",
+      "expected": "Conteggio distinto (3 studi) anche con doppio ruolo, conteggi per stato e fase (multifase + NOT_SPECIFIED)",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "sponsorId": "alphapharma",
+        "total_distinct_studies": 3,
+        "counts_by_status": {
+          "COMPLETED": 1,
+          "RECRUITING": 2
+        },
+        "counts_by_phase": {
+          "NOT_SPECIFIED": 1,
+          "PHASE2": 2,
+          "PHASE3": 1
+        },
+        "roles_by_nct": {
+          "NCT99992001": [
+            "LEAD_SPONSOR"
+          ],
+          "NCT99992002": [
+            "COLLABORATOR"
+          ],
+          "NCT99992003": [
+            "LEAD_SPONSOR",
+            "COLLABORATOR"
+          ]
+        }
+      }
+    },
+    {
+      "case": "update_array_annidato_locations",
+      "op": "OP6",
+      "expected": "Solo la partecipazione mirata modificata con arrayFilters; $push anti-duplicato e $pull verificati",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "set_arrayFilters": {
+          "operation": "update_participation_status",
+          "nctId": "NCT99992001",
+          "centerId": "policlinicoalpha|milano|italy",
+          "new_status": "SUSPENDED",
+          "action": "updated",
+          "matched_count": 1,
+          "modified_count": 1
+        },
+        "s1_milano_status": "SUSPENDED",
+        "s2_milano_status_unchanged": "COMPLETED",
+        "push_added": {
+          "operation": "add_study_participation",
+          "nctId": "NCT99992001",
+          "centerId": "centroclinicogamma|torino|italy",
+          "status": "RECRUITING",
+          "created_center": true,
+          "action": "added",
+          "matched_count": 1,
+          "modified_count": 1
+        },
+        "push_duplicate_ignored": {
+          "operation": "add_study_participation",
+          "nctId": "NCT99992001",
+          "centerId": "centroclinicogamma|torino|italy",
+          "status": "RECRUITING",
+          "created_center": false,
+          "action": "already_present",
+          "matched_count": 0,
+          "modified_count": 0
+        },
+        "pull_removed": {
+          "operation": "remove_study_participation",
+          "nctId": "NCT99992001",
+          "centerId": "centroclinicogamma|torino|italy",
+          "action": "updated",
+          "matched_count": 1,
+          "modified_count": 1
+        },
+        "consistency_after": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    },
+    {
+      "case": "update_centro_propagazione_e_alias",
+      "op": "OP6",
+      "expected": "Anagrafica centro e copie concordi in 3 studi, _id immutabile, geoPoint solo in centers e riuso OP1 via aliasKeys",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "update_center": {
+          "operation": "update_center",
+          "centerId": "policlinicoalpha|milano|italy",
+          "registry_action": "updated",
+          "registry_matched_count": 1,
+          "registry_modified_count": 1,
+          "propagated": true,
+          "sync": {
+            "centerId": "policlinicoalpha|milano|italy",
+            "matched_count": 3,
+            "modified_count": 3
+          }
+        },
+        "aliasKeys": [
+          "istitutoclinicoalpha|milano|italy"
+        ],
+        "op1_reuses_center_with_new_name": "policlinicoalpha|milano|italy",
+        "consistency_after": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    },
+    {
+      "case": "update_sponsor_propagazione_entrambi_ruoli",
+      "op": "OP6",
+      "expected": "Anagrafica sponsor e copie aggiornate in leadSponsor e collaborators con _id immutabile e riuso OP1 via nameKey",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "update_sponsor": {
+          "operation": "update_sponsor",
+          "sponsorId": "alphapharma",
+          "registry_action": "updated",
+          "registry_matched_count": 1,
+          "registry_modified_count": 1,
+          "sync": {
+            "sponsorId": "alphapharma",
+            "lead_matched_count": 2,
+            "lead_modified_count": 2,
+            "collaborators_matched_count": 2,
+            "collaborators_modified_count": 2
+          }
+        },
+        "updated_nameKey": "alphatherapeutics",
+        "op1_reuses_sponsor_with_new_name": "alphapharma",
+        "consistency_after": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    },
+    {
+      "case": "update_associazioni_sponsor_ids",
+      "op": "OP6",
+      "expected": "sponsorIds rigenerato uguale all'insieme deduplicato degli sponsor effettivi (lead + collaboratori)",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "update_study_sponsors": {
+          "operation": "update_study_sponsors",
+          "nctId": "NCT99992001",
+          "action": "updated",
+          "matched_count": 1,
+          "modified_count": 1,
+          "created_sponsors": [
+            "gammabiotech"
+          ],
+          "sponsorIds": [
+            "alphapharma",
+            "gammabiotech"
+          ],
+          "collaborators_count": 2
+        },
+        "consistency_after": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    },
+    {
+      "case": "update_condizioni_rigenerazione_search_terms",
+      "op": "OP6",
+      "expected": "conditionSearchTerms rigenerato, normalizzato e deduplicato coerentemente con condizioni e MeSH",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "update_study_conditions": {
+          "operation": "update_study_conditions",
+          "nctId": "NCT99992001",
+          "action": "updated",
+          "matched_count": 1,
+          "modified_count": 1,
+          "conditionSearchTerms": [
+            "vitiligo",
+            "atopic dermatitis",
+            "dermatitis, atopic",
+            "hypopigmentation"
+          ]
+        },
+        "consistency_after": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    },
+    {
+      "case": "upsert_assente_e_presente",
+      "op": "OP1",
+      "expected": "Inserimento su assente (upserted_id), aggiornamento su presente (matched=1, modified=1), un solo NCT e guardrail attivi",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "guardrail_verified_blocked": true,
+        "guardrail_deletion_blocked": true,
+        "upsert_absent": {
+          "operation": "upsert_study",
+          "nctId": "NCT99992004",
+          "action": "inserted",
+          "matched_count": 0,
+          "modified_count": 0,
+          "upserted_id": "NCT99992004",
+          "created_sponsors": [],
+          "created_centers": [],
+          "sponsorIds": [
+            "alphapharma"
+          ],
+          "conditionSearchTerms_count": 2
+        },
+        "upsert_present": {
+          "operation": "upsert_study",
+          "nctId": "NCT99992004",
+          "action": "updated",
+          "matched_count": 1,
+          "modified_count": 1,
+          "upserted_id": null,
+          "created_sponsors": [],
+          "created_centers": [],
+          "sponsorIds": [
+            "alphapharma"
+          ],
+          "conditionSearchTerms_count": 2
+        },
+        "studies_with_nct": 1,
+        "consistency_after": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    },
+    {
+      "case": "delete_studio_conserva_anagrafiche_e_blocco_ref",
+      "op": "OP6",
+      "expected": "Studio rimosso conservando anagrafiche, delete ripetuta con deleted_count=0, anagrafiche referenziate protette",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "referenced_sponsor_blocked": true,
+        "referenced_center_blocked": true,
+        "delete_study_first": {
+          "operation": "delete_study",
+          "nctId": "NCT99992004",
+          "action": "deleted",
+          "deleted_count": 1,
+          "preserved_sponsor_ids": [
+            "alphapharma"
+          ],
+          "preserved_center_ids": [
+            "ospedalebeta|roma|italy"
+          ]
+        },
+        "delete_study_repeat": {
+          "operation": "delete_study",
+          "nctId": "NCT99992004",
+          "action": "not_found",
+          "deleted_count": 0,
+          "preserved_sponsor_ids": [],
+          "preserved_center_ids": []
+        },
+        "delete_unreferenced_center": {
+          "operation": "delete_center",
+          "centerId": "centroclinicogamma|torino|italy",
+          "action": "deleted",
+          "deleted_count": 1
+        },
+        "consistency_after": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    },
+    {
+      "case": "errore_controllato_recupero_e_riesecuzione_idempotente",
+      "op": "OP6/OP1",
+      "expected": "Disallineamento rilevato dopo crash simulato, risolto da sync idempotente e riesecuzioni a modified_count=0",
+      "passed": true,
+      "actual": "PASS",
+      "details": {
+        "simulated_interruption_raised": true,
+        "checks_before_recovery": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 3,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        },
+        "recovery_run_1": {
+          "centerId": "policlinicoalpha|milano|italy",
+          "matched_count": 3,
+          "modified_count": 3
+        },
+        "checks_after_recovery": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        },
+        "recovery_run_2_idempotent": {
+          "centerId": "policlinicoalpha|milano|italy",
+          "matched_count": 3,
+          "modified_count": 0
+        },
+        "sponsor_sync_repeat_idempotent": {
+          "sponsorId": "alphapharma",
+          "lead_matched_count": 2,
+          "lead_modified_count": 0,
+          "collaborators_matched_count": 3,
+          "collaborators_modified_count": 0
+        },
+        "upsert_repeat_idempotent": {
+          "operation": "upsert_study",
+          "nctId": "NCT99992003",
+          "action": "unchanged",
+          "matched_count": 1,
+          "modified_count": 0,
+          "upserted_id": null,
+          "created_sponsors": [],
+          "created_centers": [],
+          "sponsorIds": [
+            "alphapharma"
+          ],
+          "conditionSearchTerms_count": 2
+        },
+        "checks_final": {
+          "riferimenti a centri mancanti": 0,
+          "riferimenti a sponsor mancanti": 0,
+          "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+          "studi con lo stesso centro ripetuto": 0,
+          "copie di centri disallineate dall'anagrafica": 0,
+          "copie di sponsor principale disallineate dall'anagrafica": 0,
+          "copie di collaboratori disallineate dall'anagrafica": 0,
+          "studi con conditionSearchTerms disallineato": 0
+        }
+      }
+    }
+  ]
+}

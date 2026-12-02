@@ -1,0 +1,21 @@
+[PASS] create_studi_e_anagrafiche (OP1) -> PASS
+[PASS] create_duplicato_rifiutato (OP1) -> PASS
+[PASS] create_rifiuto_validazione_rollback (OP1) -> PASS
+[PASS] read_op2_ricerca_paginata_e_soglia (OP2) -> PASS
+[PASS] read_op3_scheda_completa (OP3) -> PASS
+[PASS] read_op4_centri_zona_elemMatch (OP4) -> PASS
+[PASS] read_op5_sponsor_ruoli_e_conteggi (OP5) -> PASS
+[PASS] update_array_annidato_locations (OP6) -> PASS
+[PASS] update_centro_propagazione_e_alias (OP6) -> PASS
+[PASS] update_sponsor_propagazione_entrambi_ruoli (OP6) -> PASS
+[PASS] update_associazioni_sponsor_ids (OP6) -> PASS
+[PASS] update_condizioni_rigenerazione_search_terms (OP6) -> PASS
+[PASS] upsert_assente_e_presente (OP1) -> PASS
+[PASS] delete_studio_conserva_anagrafiche_e_blocco_ref (OP6) -> PASS
+[PASS] errore_controllato_recupero_e_riesecuzione_idempotente (OP6/OP1) -> PASS
+
+Riepilogo: 15/15 casi superati sul database clinical_trials_crud_test.
+Documenti finali (clinical_trials_crud_test): sponsors=3, centers=2, studies=3
+Controlli di coerenza finali (tutti 0): OK
+Database completo clinical_trials_db intatto: SI
+Dettagli salvati in crud/crud_results.json
