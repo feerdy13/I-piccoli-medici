@@ -1,0 +1,59 @@
+{
+  "eseguito": {
+    "inizio": "2026-12-02T00:20:46+01:00",
+    "fine": "2026-12-02T00:28:35+01:00"
+  },
+  "script": "import/03_load_mongo.py",
+  "file_letto": "data/processed/mongo/clinicaltrials_clean.jsonl",
+  "database": "clinical_trials_db",
+  "prova": null,
+  "studi_letti": 259037,
+  "documenti_caricati": {
+    "sponsors": 59391,
+    "centers": 457361,
+    "studies": 259037
+  },
+  "documenti_rifiutati": {
+    "sponsors": 0,
+    "centers": 0,
+    "studies": 0
+  },
+  "documenti_nel_database": {
+    "sponsors": 59391,
+    "centers": 457361,
+    "studies": 259037
+  },
+  "trasformazioni": {
+    "sedi senza nome, diventate centri a parte": 63,
+    "sponsor con più grafie del nome (tenuta la più frequente)": 533,
+    "sponsor con più classi (tenuta la più frequente, UNKNOWN solo se unica)": 265,
+    "centri con valori diversi tra le sedi (tenuto il più frequente)": 46595,
+    "centri con nome generico, distinti dal codice postale": 50356,
+    "partecipazioni senza stato (NOT_REPORTED)": 930224,
+    "studi senza centri, con lista vuota aggiunta": 22213,
+    "partecipazioni unite (stesso centro ripetuto nello studio)": 3858,
+    "studi senza termini di ricerca delle malattie": 2
+  },
+  "controlli": {
+    "riferimenti a centri mancanti": 0,
+    "riferimenti a sponsor mancanti": 0,
+    "studi con sponsorIds diverso da sponsor e collaboratori": 0,
+    "studi con lo stesso centro ripetuto": 0
+  },
+  "dimensione_massima_bson": {
+    "sponsors": {
+      "_id": "statekeylaboratoryofexperimentalhematologynationalclinicalresearchcenterforblooddiseasesinstituteofhematologyblooddiseaseshospitalchines",
+      "byte": 491
+    },
+    "centers": {
+      "_id": "facultyofpsychologyuniversityoflalagunadepartmentofclinicalpsychologypsychobiologyandmethodologyofbehavioralsciencescampusdeguajaracalleheracliosanchezsn38200sancristobaldelalagunasantacruzdetenerifespain|sancristobaldelalaguna|spain",
+      "byte": 686
+    },
+    "studies": {
+      "_id": "NCT03688620",
+      "byte": 3305864
+    }
+  },
+  "esempi_di_rifiuti": [],
+  "esito": "ok"
+}

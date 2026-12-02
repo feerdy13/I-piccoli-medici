@@ -42,7 +42,12 @@ Tutti i comandi vanno lanciati dalla radice del progetto.
    - `docker exec -e DBMS_SCHEMA_DIR=/tmp/dbms-schema -e DBMS_DB=clinical_trials_validation_test clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/apply_validators.js`
    - `docker exec -e DBMS_DB=clinical_trials_validation_test -e DBMS_RESULTS_PATH=/tmp/dbms-schema/validation_results.json clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/test_validators.js`
 
-I passi successivi (caricamento del database completo, CRUD, indici, query) verranno aggiunti qui man mano che vengono scritti.
+6. Caricare il database completo in MongoDB. Lo script crea da solo le collezioni `studies`, `centers` e `sponsors` con i validatori attivi (il passo 5 serve solo per i test), carica gli studi, controlla il risultato e scrive `import/report_caricamento.json`:
+   - `python import/03_load_mongo.py`
+   - per una prova veloce sui primi 2.000 studi, nel database a parte `clinical_trials_db_prova`: `python import/03_load_mongo.py --prova 2000`
+   - per ricaricare da capo un database che contiene già dati: `python import/03_load_mongo.py --sovrascrivi`
+
+I passi successivi (CRUD, indici, query) verranno aggiunti qui man mano che vengono scritti.
 
 ## Fonti dei dati
 Le fonti sono due, entrambe pubbliche e gestite dalla U.S. National Library of Medicine (NLM). La descrizione completa di ogni acquisizione (indirizzi, filtri, date, numero di record e checksum SHA-256 dei file) è in [import/manifest.json](import/manifest.json).
@@ -122,7 +127,7 @@ Quanti dati sono stati tolti o corretti, e l'elenco dei casi da controllare a ma
 - Il file `clinicaltrials_clean.jsonl` mantiene la struttura annidata della fonte: viene trasformato nelle tre collezioni `studies`, `centers` e `sponsors` dallo script Python di caricamento, che usa `bson.json_util.loads` per convertire le date Extended JSON in vere date BSON.
 
 ## Trasformazione nelle tre collezioni (script di caricamento)
-Lo script di caricamento legge `clinicaltrials_clean.jsonl` e crea le collezioni `studies`, `centers` e `sponsors`. Le regole per riconoscere lo stesso centro o lo stesso sponsor in studi diversi sono fisse: così il caricamento iniziale e gli inserimenti mensili danno sempre lo stesso risultato.
+Lo script di caricamento (`import/03_load_mongo.py`) legge `clinicaltrials_clean.jsonl` e crea le collezioni `studies`, `centers` e `sponsors`. Le regole per riconoscere lo stesso centro o lo stesso sponsor in studi diversi sono fisse: così il caricamento iniziale e gli inserimenti mensili danno sempre lo stesso risultato.
 - **Normalizzazione**: nomi, città e paesi vengono scritti con la stessa funzione di `nameKey`: minuscolo, senza accenti, spazi e punteggiatura, senza "the" all'inizio e senza la forma giuridica alla fine.
 - **Centri**: l'`_id` di un centro è `nome|città|paese` normalizzati, per esempio `centerfordermatologyclinicalresearch|fremont|unitedstates`. Alcune aziende non pubblicano il nome del centro e usano un nome generico, come "Research Site" o "GSK Investigational Site". Per i nomi che finiscono con "Site" l'`_id` diventa `nome|città|paese|codice postale`: altrimenti centri diversi della stessa città avrebbero lo stesso `_id`. Le 63 sedi senza nome diventano centri a parte, con `_id` `codice NCT|città|paese`. Se le sedi di uno stesso centro hanno valori diversi (grafia del nome, codice postale, coordinate), il centro tiene il valore più frequente.
 - **Una partecipazione per centro**: se in uno studio lo stesso centro compare più di una volta, resta una sola partecipazione: la prima con uno stato dichiarato, altrimenti la prima.
