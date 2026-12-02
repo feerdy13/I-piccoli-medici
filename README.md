@@ -9,7 +9,7 @@ Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integr
 |---|---|
 | `RELAZIONE.md` | La relazione, sul modello fornito per la consegna |
 | `README.md` | Questo file: come eseguire tutto da zero, in ordine |
-| `import/` | Script di acquisizione e pulizia dei dati, configurazione, manifest delle fonti e rapporto sulla pulizia |
+| `import/` | Script di acquisizione, pulizia, caricamento ed esportazione dei campioni, configurazione, manifest delle fonti e rapporti su pulizia e caricamento |
 | `schema/` | Validatori `$jsonSchema` e prove di inserimenti rifiutati |
 | `crud/` | Script delle operazioni CRUD |
 | `indexes/` | Creazione degli indici |
@@ -36,16 +36,17 @@ Tutti i comandi vanno lanciati dalla radice del progetto.
    - `docker compose up -d mongodb`
 3. Scaricare i dati grezzi (circa 4 GB di studi e 300 MB di MeSH, una decina di minuti):
    - `python import/01_download.py`
-4. Pulire i dati (circa 3 minuti):
+4. Pulire i dati (circa 6 minuti):
    - `python import/02_clean.py`
 5. Applicare i validatori `$jsonSchema` sul database di prova ed eseguire i test di validazione (salva gli esiti in `schema/apply_results.txt`, `schema/validation_results.txt` e `schema/validation_results.json`):
-   - `docker exec -e DBMS_SCHEMA_DIR=/tmp/dbms-schema -e DBMS_DB=clinical_trials_validation_test clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/apply_validators.js`
-   - `docker exec -e DBMS_DB=clinical_trials_validation_test -e DBMS_RESULTS_PATH=/tmp/dbms-schema/validation_results.json clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/test_validators.js`
-
-6. Caricare il database completo in MongoDB. Lo script crea da solo le collezioni `studies`, `centers` e `sponsors` con i validatori attivi (il passo 5 serve solo per i test), carica gli studi, controlla il risultato e scrive `import/report_caricamento.json`:
+   - `docker exec -e DBMS_SCHEMA_DIR=/tmp/dbms-schema -e DBMS_DB=clinical_trials_validation_test clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/apply_validators.js > schema/apply_results.txt`
+   - `docker exec -e DBMS_DB=clinical_trials_validation_test -e DBMS_RESULTS_PATH=/tmp/dbms-schema/validation_results.json clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/test_validators.js > schema/validation_results.txt`
+6. Caricare il database completo in MongoDB (circa 8 minuti). Lo script crea da solo le collezioni `studies`, `centers` e `sponsors` con i validatori attivi (il passo 5 serve solo per i test), carica gli studi, controlla il risultato e scrive `import/report_caricamento.json`:
    - `python import/03_load_mongo.py`
    - per una prova veloce sui primi 2.000 studi, nel database a parte `clinical_trials_db_prova`: `python import/03_load_mongo.py --prova 2000`
    - per ricaricare da capo un database che contiene già dati: `python import/03_load_mongo.py --sovrascrivi`
+7. Esportare in `sample/` un campione casuale di 1.000 documenti per collezione (`$sample`, formato Extended JSON Lines) e il riepilogo `sample/sample_summary.json`:
+   - `python import/04_export_sample.py`
 
 I passi successivi (CRUD, indici, query) verranno aggiunti qui man mano che vengono scritti.
 
@@ -68,7 +69,7 @@ A novembre 2026 questi filtri selezionano 259.037 studi nel registro. Il downloa
 I [termini d'uso](https://clinicaltrials.gov/about-site/terms-conditions) chiedono di citare ClinicalTrials.gov come fonte, di indicare la data in cui ha elaborato i dati (`data_timestamp_utc` nel manifest) e di descrivere le modifiche apportate ai dati (vedi la sezione sulla pulizia).
 
 ### MeSH (Medical Subject Headings)
-Il vocabolario medico della NLM, che ordina malattie e farmaci in un albero: per esempio "asma" sta sotto "malattie respiratorie". Serve per costruire la gerarchia delle patologie. Viene scaricato il file dei descrittori della versione 2026 (`desc2026.xml`, circa 300 MB, 31.110 descrittori), dalla [pagina di download ufficiale](https://www.nlm.nih.gov/databases/download/mesh.html) in vista della costruzione della gerarchia su Neo4j; nella fase MongoDB la ricerca sulle patologie utilizza invece i termini MeSH e gli antenati già presenti nei record di ClinicalTrials.gov.
+Il vocabolario medico della NLM, che ordina malattie e farmaci in un albero: per esempio "asma" sta sotto "malattie respiratorie". Viene scaricato il file dei descrittori della versione 2026 (`desc2026.xml`, circa 300 MB, 31.110 descrittori) dalla [pagina di download ufficiale](https://www.nlm.nih.gov/databases/download/mesh.html) in vista della costruzione della gerarchia su Neo4j; nella fase MongoDB la ricerca sulle patologie utilizza invece i termini MeSH e gli antenati già presenti nei record di ClinicalTrials.gov.
 
 Fonte: U.S. National Library of Medicine, Medical Subject Headings (MeSH), versione 2026. Il progetto non è approvato né sostenuto dalla NLM. Queste indicazioni sono richieste dai [termini d'uso di MeSH](https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html).
 

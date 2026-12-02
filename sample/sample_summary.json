@@ -1,0 +1,36 @@
+{
+  "eseguito": {
+    "inizio": "2026-12-02T14:51:33+01:00",
+    "fine": "2026-12-02T14:52:59+01:00"
+  },
+  "script": "import/04_export_sample.py",
+  "database": "clinical_trials_db",
+  "dimensione_richiesta": 1000,
+  "formato": "Extended JSON Lines (RELAXED_JSON_OPTIONS)",
+  "collezioni": {
+    "sponsors": {
+      "file": "sample/sponsors_sample.jsonl",
+      "documenti_totali_collezione": 59391,
+      "documenti_esportati": 1000,
+      "byte": 124416,
+      "mb": 0.12,
+      "sha256": "8cdd03e446bcdb0e6dfab2cb491d3b26db3164401d69ef6881639ff0e95a796c"
+    },
+    "centers": {
+      "file": "sample/centers_sample.jsonl",
+      "documenti_totali_collezione": 457361,
+      "documenti_esportati": 1000,
+      "byte": 241232,
+      "mb": 0.23,
+      "sha256": "58f362cd8ab13a702f034a925a6f5a572dc5616485f3393204c4b5646018c013"
+    },
+    "studies": {
+      "file": "sample/studies_sample.jsonl",
+      "documenti_totali_collezione": 259037,
+      "documenti_esportati": 1000,
+      "byte": 23431800,
+      "mb": 22.35,
+      "sha256": "ec365a1fb880acd2f469ffa9f35b072ff8ea7930f4d227a9d04558c89f5b8634"
+    }
+  }
+}
