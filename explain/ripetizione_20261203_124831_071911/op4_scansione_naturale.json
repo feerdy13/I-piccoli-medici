@@ -1,0 +1,348 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "clinical_trials_db.studies",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "protocolSection.contactsLocationsModule.locations": {
+              "$elemMatch": {
+                "$and": [
+                  {
+                    "city": {
+                      "$eq": "Boston"
+                    }
+                  },
+                  {
+                    "country": {
+                      "$eq": "United States"
+                    }
+                  },
+                  {
+                    "status": {
+                      "$eq": "RECRUITING"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "queryHash": "816207DF",
+          "planCacheKey": "014D5085",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "PROJECTION_DEFAULT",
+            "transformBy": {
+              "_id": 1,
+              "protocolSection.contactsLocationsModule.locations": 1,
+              "protocolSection.designModule.phases": 1,
+              "protocolSection.identificationModule.briefTitle": 1,
+              "protocolSection.statusModule.overallStatus": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "protocolSection.contactsLocationsModule.locations": {
+                  "$elemMatch": {
+                    "$and": [
+                      {
+                        "city": {
+                          "$eq": "Boston"
+                        }
+                      },
+                      {
+                        "country": {
+                          "$eq": "United States"
+                        }
+                      },
+                      {
+                        "status": {
+                          "$eq": "RECRUITING"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 1925,
+          "executionTimeMillis": 2497,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 259037,
+          "executionStages": {
+            "stage": "PROJECTION_DEFAULT",
+            "nReturned": 1925,
+            "executionTimeMillisEstimate": 1260,
+            "works": 259038,
+            "advanced": 1925,
+            "needTime": 257112,
+            "needYield": 0,
+            "saveState": 265,
+            "restoreState": 265,
+            "isEOF": 1,
+            "transformBy": {
+              "_id": 1,
+              "protocolSection.contactsLocationsModule.locations": 1,
+              "protocolSection.designModule.phases": 1,
+              "protocolSection.identificationModule.briefTitle": 1,
+              "protocolSection.statusModule.overallStatus": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "protocolSection.contactsLocationsModule.locations": {
+                  "$elemMatch": {
+                    "$and": [
+                      {
+                        "city": {
+                          "$eq": "Boston"
+                        }
+                      },
+                      {
+                        "country": {
+                          "$eq": "United States"
+                        }
+                      },
+                      {
+                        "status": {
+                          "$eq": "RECRUITING"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "nReturned": 1925,
+              "executionTimeMillisEstimate": 1260,
+              "works": 259038,
+              "advanced": 1925,
+              "needTime": 257112,
+              "needYield": 0,
+              "saveState": 265,
+              "restoreState": 265,
+              "isEOF": 1,
+              "direction": "forward",
+              "docsExamined": 259037
+            }
+          }
+        }
+      },
+      "nReturned": 1925,
+      "executionTimeMillisEstimate": 2411
+    },
+    {
+      "$unwind": {
+        "path": "$protocolSection.contactsLocationsModule.locations"
+      },
+      "nReturned": 83817,
+      "executionTimeMillisEstimate": 2420
+    },
+    {
+      "$match": {
+        "$and": [
+          {
+            "protocolSection.contactsLocationsModule.locations.country": {
+              "$eq": "United States"
+            }
+          },
+          {
+            "protocolSection.contactsLocationsModule.locations.city": {
+              "$eq": "Boston"
+            }
+          },
+          {
+            "protocolSection.contactsLocationsModule.locations.status": {
+              "$eq": "RECRUITING"
+            }
+          }
+        ]
+      },
+      "nReturned": 2339,
+      "executionTimeMillisEstimate": 2467
+    },
+    {
+      "$group": {
+        "_id": "$protocolSection.contactsLocationsModule.locations.centerId",
+        "studies": {
+          "$push": {
+            "nctId": "$_id",
+            "briefTitle": "$protocolSection.identificationModule.briefTitle",
+            "overallStatus": "$protocolSection.statusModule.overallStatus",
+            "phases": {
+              "$ifNull": [
+                "$protocolSection.designModule.phases",
+                {
+                  "$const": []
+                }
+              ]
+            },
+            "participationStatus": "$protocolSection.contactsLocationsModule.locations.status"
+          }
+        },
+        "studyCount": {
+          "$sum": {
+            "$const": 1
+          }
+        }
+      },
+      "maxAccumulatorMemoryUsageBytes": {
+        "studies": 1344341,
+        "studyCount": 42528
+      },
+      "totalOutputDataSizeBytes": 1483918,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "numBytesSpilledEstimate": 0,
+      "spilledRecords": 0,
+      "nReturned": 443,
+      "executionTimeMillisEstimate": 2467
+    },
+    {
+      "$lookup": {
+        "from": "centers",
+        "as": "centerDoc",
+        "localField": "_id",
+        "foreignField": "_id",
+        "unwinding": {
+          "preserveNullAndEmptyArrays": true
+        }
+      },
+      "totalDocsExamined": 443,
+      "totalKeysExamined": 443,
+      "collectionScans": 0,
+      "indexesUsed": [
+        "_id_"
+      ],
+      "nReturned": 443,
+      "executionTimeMillisEstimate": 2497
+    },
+    {
+      "$project": {
+        "studyCount": true,
+        "studies": true,
+        "centerId": "$_id",
+        "facility": "$centerDoc.facility",
+        "city": "$centerDoc.city",
+        "state": "$centerDoc.state",
+        "zip": "$centerDoc.zip",
+        "country": "$centerDoc.country",
+        "geoPoint": "$centerDoc.geoPoint",
+        "_id": false
+      },
+      "nReturned": 443,
+      "executionTimeMillisEstimate": 2497
+    }
+  ],
+  "serverInfo": {
+    "host": "3e4d5eb1c0ff",
+    "port": 27017,
+    "version": "7.0.48",
+    "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "command": {
+    "aggregate": "studies",
+    "pipeline": [
+      {
+        "$match": {
+          "protocolSection.contactsLocationsModule.locations": {
+            "$elemMatch": {
+              "country": "United States",
+              "city": "Boston",
+              "status": "RECRUITING"
+            }
+          }
+        }
+      },
+      {
+        "$unwind": "$protocolSection.contactsLocationsModule.locations"
+      },
+      {
+        "$match": {
+          "protocolSection.contactsLocationsModule.locations.country": "United States",
+          "protocolSection.contactsLocationsModule.locations.city": "Boston",
+          "protocolSection.contactsLocationsModule.locations.status": "RECRUITING"
+        }
+      },
+      {
+        "$group": {
+          "_id": "$protocolSection.contactsLocationsModule.locations.centerId",
+          "studies": {
+            "$push": {
+              "nctId": "$_id",
+              "briefTitle": "$protocolSection.identificationModule.briefTitle",
+              "overallStatus": "$protocolSection.statusModule.overallStatus",
+              "phases": {
+                "$ifNull": [
+                  "$protocolSection.designModule.phases",
+                  []
+                ]
+              },
+              "participationStatus": "$protocolSection.contactsLocationsModule.locations.status"
+            }
+          },
+          "studyCount": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$lookup": {
+          "from": "centers",
+          "localField": "_id",
+          "foreignField": "_id",
+          "as": "centerDoc"
+        }
+      },
+      {
+        "$unwind": {
+          "path": "$centerDoc",
+          "preserveNullAndEmptyArrays": true
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "centerId": "$_id",
+          "facility": "$centerDoc.facility",
+          "city": "$centerDoc.city",
+          "state": "$centerDoc.state",
+          "zip": "$centerDoc.zip",
+          "country": "$centerDoc.country",
+          "geoPoint": "$centerDoc.geoPoint",
+          "studyCount": 1,
+          "studies": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "hint": {
+      "$natural": 1
+    },
+    "$db": "clinical_trials_db"
+  },
+  "ok": 1.0
+}

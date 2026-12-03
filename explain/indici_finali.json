@@ -1,0 +1,56 @@
+{
+  "studies": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    },
+    {
+      "v": 2,
+      "key": {
+        "conditionSearchTerms": 1,
+        "protocolSection.statusModule.overallStatus": 1,
+        "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+        "_id": 1,
+        "protocolSection.designModule.enrollmentInfo.count": 1
+      },
+      "name": "idx_op2_esr"
+    },
+    {
+      "v": 2,
+      "key": {
+        "protocolSection.contactsLocationsModule.locations.country": 1,
+        "protocolSection.contactsLocationsModule.locations.city": 1,
+        "protocolSection.contactsLocationsModule.locations.status": 1
+      },
+      "name": "idx_op4_location"
+    },
+    {
+      "v": 2,
+      "key": {
+        "sponsorIds": 1
+      },
+      "name": "idx_op5_sponsor_ids"
+    }
+  ],
+  "centers": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    }
+  ],
+  "sponsors": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    }
+  ]
+}

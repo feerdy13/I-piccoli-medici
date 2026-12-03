@@ -1,0 +1,26 @@
+{
+  "idx_op2_esr": {
+    "nReturned": 20,
+    "totalKeysExamined": 66,
+    "totalDocsExamined": 20,
+    "executionTimeMillis": 1,
+    "stages": [
+      "LIMIT",
+      "PROJECTION_DEFAULT",
+      "FETCH",
+      "IXSCAN"
+    ]
+  },
+  "idx_op2_ers": {
+    "nReturned": 20,
+    "totalKeysExamined": 4939,
+    "totalDocsExamined": 20,
+    "executionTimeMillis": 3,
+    "stages": [
+      "PROJECTION_DEFAULT",
+      "FETCH",
+      "SORT",
+      "IXSCAN"
+    ]
+  }
+}

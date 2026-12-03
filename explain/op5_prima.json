@@ -1,0 +1,511 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "clinical_trials_db.studies",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "sponsorIds": {
+              "$eq": "incyte"
+            }
+          },
+          "queryHash": "B3F969FC",
+          "planCacheKey": "B3F969FC",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "PROJECTION_DEFAULT",
+            "transformBy": {
+              "_id": 1,
+              "protocolSection.designModule.phases": 1,
+              "protocolSection.identificationModule.briefTitle": 1,
+              "protocolSection.sponsorCollaboratorsModule.collaborators.sponsorId": 1,
+              "protocolSection.sponsorCollaboratorsModule.leadSponsor.sponsorId": 1,
+              "protocolSection.statusModule.overallStatus": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "sponsorIds": {
+                  "$eq": "incyte"
+                }
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 302,
+          "executionTimeMillis": 2986,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 259037,
+          "executionStages": {
+            "stage": "PROJECTION_DEFAULT",
+            "nReturned": 302,
+            "executionTimeMillisEstimate": 1871,
+            "works": 259038,
+            "advanced": 302,
+            "needTime": 258735,
+            "needYield": 0,
+            "saveState": 267,
+            "restoreState": 267,
+            "isEOF": 1,
+            "transformBy": {
+              "_id": 1,
+              "protocolSection.designModule.phases": 1,
+              "protocolSection.identificationModule.briefTitle": 1,
+              "protocolSection.sponsorCollaboratorsModule.collaborators.sponsorId": 1,
+              "protocolSection.sponsorCollaboratorsModule.leadSponsor.sponsorId": 1,
+              "protocolSection.statusModule.overallStatus": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "sponsorIds": {
+                  "$eq": "incyte"
+                }
+              },
+              "nReturned": 302,
+              "executionTimeMillisEstimate": 1871,
+              "works": 259038,
+              "advanced": 302,
+              "needTime": 258735,
+              "needYield": 0,
+              "saveState": 267,
+              "restoreState": 267,
+              "isEOF": 1,
+              "direction": "forward",
+              "docsExamined": 259037
+            }
+          }
+        }
+      },
+      "nReturned": 302,
+      "executionTimeMillisEstimate": 2977
+    },
+    {
+      "$facet": {
+        "totalDistinctStudies": [
+          {
+            "$internalFacetTeeConsumer": {},
+            "nReturned": 302,
+            "executionTimeMillisEstimate": 2977
+          },
+          {
+            "$group": {
+              "_id": {
+                "$const": null
+              },
+              "count": {
+                "$sum": {
+                  "$const": 1
+                }
+              }
+            },
+            "maxAccumulatorMemoryUsageBytes": {
+              "count": 96
+            },
+            "totalOutputDataSizeBytes": 245,
+            "usedDisk": false,
+            "spills": 0,
+            "spilledDataStorageSize": 0,
+            "numBytesSpilledEstimate": 0,
+            "spilledRecords": 0,
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 2977
+          },
+          {
+            "$project": {
+              "count": true,
+              "_id": false
+            },
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 2977
+          }
+        ],
+        "byStatus": [
+          {
+            "$internalFacetTeeConsumer": {},
+            "nReturned": 302,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "$group": {
+              "_id": "$protocolSection.statusModule.overallStatus",
+              "count": {
+                "$sum": {
+                  "$const": 1
+                }
+              }
+            },
+            "maxAccumulatorMemoryUsageBytes": {
+              "count": 576
+            },
+            "totalOutputDataSizeBytes": 1541,
+            "usedDisk": false,
+            "spills": 0,
+            "spilledDataStorageSize": 0,
+            "numBytesSpilledEstimate": 0,
+            "spilledRecords": 0,
+            "nReturned": 6,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "$project": {
+              "count": true,
+              "status": "$_id",
+              "_id": false
+            },
+            "nReturned": 6,
+            "executionTimeMillisEstimate": 0
+          }
+        ],
+        "byPhase": [
+          {
+            "$internalFacetTeeConsumer": {},
+            "nReturned": 302,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "$project": {
+              "_id": true,
+              "uniquePhases": {
+                "$let": {
+                  "vars": {
+                    "raw": {
+                      "$ifNull": [
+                        "$protocolSection.designModule.phases",
+                        {
+                          "$const": []
+                        }
+                      ]
+                    }
+                  },
+                  "in": {
+                    "$cond": [
+                      {
+                        "$gt": [
+                          {
+                            "$size": [
+                              "$$raw"
+                            ]
+                          },
+                          {
+                            "$const": 0
+                          }
+                        ]
+                      },
+                      {
+                        "$setUnion": [
+                          "$$raw",
+                          {
+                            "$const": []
+                          }
+                        ]
+                      },
+                      {
+                        "$const": [
+                          "NOT_SPECIFIED"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "nReturned": 302,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "$unwind": {
+              "path": "$uniquePhases"
+            },
+            "nReturned": 335,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "$group": {
+              "_id": "$uniquePhases",
+              "count": {
+                "$sum": {
+                  "$const": 1
+                }
+              }
+            },
+            "maxAccumulatorMemoryUsageBytes": {
+              "count": 576
+            },
+            "totalOutputDataSizeBytes": 1470,
+            "usedDisk": false,
+            "spills": 0,
+            "spilledDataStorageSize": 0,
+            "numBytesSpilledEstimate": 0,
+            "spilledRecords": 0,
+            "nReturned": 6,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "$project": {
+              "count": true,
+              "phase": "$_id",
+              "_id": false
+            },
+            "nReturned": 6,
+            "executionTimeMillisEstimate": 0
+          }
+        ],
+        "studies": [
+          {
+            "$internalFacetTeeConsumer": {},
+            "nReturned": 302,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "$project": {
+              "nctId": "$_id",
+              "briefTitle": "$protocolSection.identificationModule.briefTitle",
+              "overallStatus": "$protocolSection.statusModule.overallStatus",
+              "phases": {
+                "$ifNull": [
+                  "$protocolSection.designModule.phases",
+                  {
+                    "$const": []
+                  }
+                ]
+              },
+              "roles": {
+                "$concatArrays": [
+                  {
+                    "$cond": [
+                      {
+                        "$eq": [
+                          "$protocolSection.sponsorCollaboratorsModule.leadSponsor.sponsorId",
+                          {
+                            "$const": "incyte"
+                          }
+                        ]
+                      },
+                      {
+                        "$const": [
+                          "LEAD_SPONSOR"
+                        ]
+                      },
+                      {
+                        "$const": []
+                      }
+                    ]
+                  },
+                  {
+                    "$cond": [
+                      {
+                        "$in": [
+                          {
+                            "$const": "incyte"
+                          },
+                          {
+                            "$ifNull": [
+                              "$protocolSection.sponsorCollaboratorsModule.collaborators.sponsorId",
+                              {
+                                "$const": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "$const": [
+                          "COLLABORATOR"
+                        ]
+                      },
+                      {
+                        "$const": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              "_id": false
+            },
+            "nReturned": 302,
+            "executionTimeMillisEstimate": 0
+          }
+        ]
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 2977
+    }
+  ],
+  "serverInfo": {
+    "host": "3e4d5eb1c0ff",
+    "port": 27017,
+    "version": "7.0.48",
+    "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "command": {
+    "aggregate": "studies",
+    "pipeline": [
+      {
+        "$match": {
+          "sponsorIds": "incyte"
+        }
+      },
+      {
+        "$facet": {
+          "totalDistinctStudies": [
+            {
+              "$count": "count"
+            }
+          ],
+          "byStatus": [
+            {
+              "$group": {
+                "_id": "$protocolSection.statusModule.overallStatus",
+                "count": {
+                  "$sum": 1
+                }
+              }
+            },
+            {
+              "$project": {
+                "_id": 0,
+                "status": "$_id",
+                "count": 1
+              }
+            }
+          ],
+          "byPhase": [
+            {
+              "$project": {
+                "uniquePhases": {
+                  "$let": {
+                    "vars": {
+                      "raw": {
+                        "$ifNull": [
+                          "$protocolSection.designModule.phases",
+                          []
+                        ]
+                      }
+                    },
+                    "in": {
+                      "$cond": [
+                        {
+                          "$gt": [
+                            {
+                              "$size": "$$raw"
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "$setUnion": [
+                            "$$raw",
+                            []
+                          ]
+                        },
+                        [
+                          "NOT_SPECIFIED"
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "$unwind": "$uniquePhases"
+            },
+            {
+              "$group": {
+                "_id": "$uniquePhases",
+                "count": {
+                  "$sum": 1
+                }
+              }
+            },
+            {
+              "$project": {
+                "_id": 0,
+                "phase": "$_id",
+                "count": 1
+              }
+            }
+          ],
+          "studies": [
+            {
+              "$project": {
+                "_id": 0,
+                "nctId": "$_id",
+                "briefTitle": "$protocolSection.identificationModule.briefTitle",
+                "overallStatus": "$protocolSection.statusModule.overallStatus",
+                "phases": {
+                  "$ifNull": [
+                    "$protocolSection.designModule.phases",
+                    []
+                  ]
+                },
+                "roles": {
+                  "$concatArrays": [
+                    {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$protocolSection.sponsorCollaboratorsModule.leadSponsor.sponsorId",
+                            "incyte"
+                          ]
+                        },
+                        [
+                          "LEAD_SPONSOR"
+                        ],
+                        []
+                      ]
+                    },
+                    {
+                      "$cond": [
+                        {
+                          "$in": [
+                            "incyte",
+                            {
+                              "$ifNull": [
+                                "$protocolSection.sponsorCollaboratorsModule.collaborators.sponsorId",
+                                []
+                              ]
+                            }
+                          ]
+                        },
+                        [
+                          "COLLABORATOR"
+                        ],
+                        []
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "cursor": {},
+    "allowDiskUse": true,
+    "$db": "clinical_trials_db"
+  },
+  "ok": 1.0
+}

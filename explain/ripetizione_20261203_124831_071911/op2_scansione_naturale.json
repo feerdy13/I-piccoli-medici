@@ -1,0 +1,205 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "clinical_trials_db.studies",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "conditionSearchTerms": {
+            "$eq": "neoplasms"
+          }
+        },
+        {
+          "protocolSection.statusModule.overallStatus": {
+            "$eq": "RECRUITING"
+          }
+        },
+        {
+          "protocolSection.designModule.enrollmentInfo.count": {
+            "$gte": 100
+          }
+        }
+      ]
+    },
+    "queryHash": "C45F1CCF",
+    "planCacheKey": "9CF283CB",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 1,
+        "protocolSection.identificationModule.briefTitle": 1,
+        "protocolSection.statusModule.overallStatus": 1,
+        "protocolSection.statusModule.studyFirstPostDateStruct": 1,
+        "protocolSection.designModule.phases": 1,
+        "protocolSection.designModule.enrollmentInfo": 1
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 20,
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "conditionSearchTerms": {
+                  "$eq": "neoplasms"
+                }
+              },
+              {
+                "protocolSection.statusModule.overallStatus": {
+                  "$eq": "RECRUITING"
+                }
+              },
+              {
+                "protocolSection.designModule.enrollmentInfo.count": {
+                  "$gte": 100
+                }
+              }
+            ]
+          },
+          "direction": "forward"
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 20,
+    "executionTimeMillis": 3252,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 259037,
+    "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 20,
+      "executionTimeMillisEstimate": 2147,
+      "works": 259059,
+      "advanced": 20,
+      "needTime": 259038,
+      "needYield": 0,
+      "saveState": 276,
+      "restoreState": 276,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "protocolSection.identificationModule.briefTitle": 1,
+        "protocolSection.statusModule.overallStatus": 1,
+        "protocolSection.statusModule.studyFirstPostDateStruct": 1,
+        "protocolSection.designModule.phases": 1,
+        "protocolSection.designModule.enrollmentInfo": 1
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "nReturned": 20,
+        "executionTimeMillisEstimate": 2147,
+        "works": 259059,
+        "advanced": 20,
+        "needTime": 259038,
+        "needYield": 0,
+        "saveState": 276,
+        "restoreState": 276,
+        "isEOF": 1,
+        "sortPattern": {
+          "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+          "_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 20,
+        "type": "simple",
+        "totalDataSizeSorted": 341924,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "conditionSearchTerms": {
+                  "$eq": "neoplasms"
+                }
+              },
+              {
+                "protocolSection.statusModule.overallStatus": {
+                  "$eq": "RECRUITING"
+                }
+              },
+              {
+                "protocolSection.designModule.enrollmentInfo.count": {
+                  "$gte": 100
+                }
+              }
+            ]
+          },
+          "nReturned": 4939,
+          "executionTimeMillisEstimate": 2147,
+          "works": 259038,
+          "advanced": 4939,
+          "needTime": 254098,
+          "needYield": 0,
+          "saveState": 276,
+          "restoreState": 276,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 259037
+        }
+      }
+    }
+  },
+  "command": {
+    "find": "studies",
+    "filter": {
+      "conditionSearchTerms": "neoplasms",
+      "protocolSection.statusModule.overallStatus": "RECRUITING",
+      "protocolSection.designModule.enrollmentInfo.count": {
+        "$gte": 100
+      }
+    },
+    "projection": {
+      "_id": 1,
+      "protocolSection.identificationModule.briefTitle": 1,
+      "protocolSection.statusModule.overallStatus": 1,
+      "protocolSection.statusModule.studyFirstPostDateStruct": 1,
+      "protocolSection.designModule.phases": 1,
+      "protocolSection.designModule.enrollmentInfo": 1
+    },
+    "sort": {
+      "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+      "_id": 1
+    },
+    "limit": 20,
+    "hint": {
+      "$natural": 1
+    },
+    "$db": "clinical_trials_db"
+  },
+  "serverInfo": {
+    "host": "3e4d5eb1c0ff",
+    "port": 27017,
+    "version": "7.0.48",
+    "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "ok": 1.0
+}

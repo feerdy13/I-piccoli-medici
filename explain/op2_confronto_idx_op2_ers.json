@@ -1,0 +1,263 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "clinical_trials_db.studies",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "conditionSearchTerms": {
+            "$eq": "neoplasms"
+          }
+        },
+        {
+          "protocolSection.statusModule.overallStatus": {
+            "$eq": "RECRUITING"
+          }
+        },
+        {
+          "protocolSection.designModule.enrollmentInfo.count": {
+            "$gte": 100
+          }
+        }
+      ]
+    },
+    "queryHash": "C45F1CCF",
+    "planCacheKey": "D4A898B0",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 1,
+        "protocolSection.identificationModule.briefTitle": 1,
+        "protocolSection.statusModule.overallStatus": 1,
+        "protocolSection.statusModule.studyFirstPostDateStruct": 1,
+        "protocolSection.designModule.phases": 1,
+        "protocolSection.designModule.enrollmentInfo": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+            "_id": 1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 20,
+          "type": "default",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "conditionSearchTerms": 1,
+              "protocolSection.statusModule.overallStatus": 1,
+              "protocolSection.designModule.enrollmentInfo.count": 1,
+              "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+              "_id": 1
+            },
+            "indexName": "idx_op2_ers",
+            "isMultiKey": true,
+            "multiKeyPaths": {
+              "conditionSearchTerms": [
+                "conditionSearchTerms"
+              ],
+              "protocolSection.statusModule.overallStatus": [],
+              "protocolSection.designModule.enrollmentInfo.count": [],
+              "protocolSection.statusModule.studyFirstPostDateStruct.date": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "conditionSearchTerms": [
+                "[\"neoplasms\", \"neoplasms\"]"
+              ],
+              "protocolSection.statusModule.overallStatus": [
+                "[\"RECRUITING\", \"RECRUITING\"]"
+              ],
+              "protocolSection.designModule.enrollmentInfo.count": [
+                "[100, inf.0]"
+              ],
+              "protocolSection.statusModule.studyFirstPostDateStruct.date": [
+                "[MaxKey, MinKey]"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 20,
+    "executionTimeMillis": 3,
+    "totalKeysExamined": 4939,
+    "totalDocsExamined": 20,
+    "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 20,
+      "executionTimeMillisEstimate": 0,
+      "works": 4961,
+      "advanced": 20,
+      "needTime": 4940,
+      "needYield": 0,
+      "saveState": 4,
+      "restoreState": 4,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "protocolSection.identificationModule.briefTitle": 1,
+        "protocolSection.statusModule.overallStatus": 1,
+        "protocolSection.statusModule.studyFirstPostDateStruct": 1,
+        "protocolSection.designModule.phases": 1,
+        "protocolSection.designModule.enrollmentInfo": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 20,
+        "executionTimeMillisEstimate": 0,
+        "works": 4961,
+        "advanced": 20,
+        "needTime": 4940,
+        "needYield": 0,
+        "saveState": 4,
+        "restoreState": 4,
+        "isEOF": 1,
+        "docsExamined": 20,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "SORT",
+          "nReturned": 20,
+          "executionTimeMillisEstimate": 0,
+          "works": 4961,
+          "advanced": 20,
+          "needTime": 4940,
+          "needYield": 0,
+          "saveState": 4,
+          "restoreState": 4,
+          "isEOF": 1,
+          "sortPattern": {
+            "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+            "_id": 1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 20,
+          "type": "default",
+          "totalDataSizeSorted": 3840,
+          "usedDisk": false,
+          "spills": 0,
+          "spilledDataStorageSize": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 4939,
+            "executionTimeMillisEstimate": 0,
+            "works": 4940,
+            "advanced": 4939,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 4,
+            "restoreState": 4,
+            "isEOF": 1,
+            "keyPattern": {
+              "conditionSearchTerms": 1,
+              "protocolSection.statusModule.overallStatus": 1,
+              "protocolSection.designModule.enrollmentInfo.count": 1,
+              "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+              "_id": 1
+            },
+            "indexName": "idx_op2_ers",
+            "isMultiKey": true,
+            "multiKeyPaths": {
+              "conditionSearchTerms": [
+                "conditionSearchTerms"
+              ],
+              "protocolSection.statusModule.overallStatus": [],
+              "protocolSection.designModule.enrollmentInfo.count": [],
+              "protocolSection.statusModule.studyFirstPostDateStruct.date": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "conditionSearchTerms": [
+                "[\"neoplasms\", \"neoplasms\"]"
+              ],
+              "protocolSection.statusModule.overallStatus": [
+                "[\"RECRUITING\", \"RECRUITING\"]"
+              ],
+              "protocolSection.designModule.enrollmentInfo.count": [
+                "[100, inf.0]"
+              ],
+              "protocolSection.statusModule.studyFirstPostDateStruct.date": [
+                "[MaxKey, MinKey]"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            },
+            "keysExamined": 4939,
+            "seeks": 1,
+            "dupsTested": 4939,
+            "dupsDropped": 0
+          }
+        }
+      }
+    }
+  },
+  "command": {
+    "find": "studies",
+    "filter": {
+      "conditionSearchTerms": "neoplasms",
+      "protocolSection.statusModule.overallStatus": "RECRUITING",
+      "protocolSection.designModule.enrollmentInfo.count": {
+        "$gte": 100
+      }
+    },
+    "projection": {
+      "_id": 1,
+      "protocolSection.identificationModule.briefTitle": 1,
+      "protocolSection.statusModule.overallStatus": 1,
+      "protocolSection.statusModule.studyFirstPostDateStruct": 1,
+      "protocolSection.designModule.phases": 1,
+      "protocolSection.designModule.enrollmentInfo": 1
+    },
+    "sort": {
+      "protocolSection.statusModule.studyFirstPostDateStruct.date": -1,
+      "_id": 1
+    },
+    "limit": 20,
+    "hint": "idx_op2_ers",
+    "$db": "clinical_trials_db"
+  },
+  "serverInfo": {
+    "host": "3e4d5eb1c0ff",
+    "port": 27017,
+    "version": "7.0.48",
+    "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "ok": 1.0
+}

@@ -1,0 +1,73 @@
+{
+  "op2": {
+    "scansione_naturale": {
+      "nReturned": 20,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 259037,
+      "executionTimeMillis": 3252,
+      "stages": [
+        "PROJECTION_DEFAULT",
+        "SORT",
+        "COLLSCAN"
+      ]
+    },
+    "indici_disponibili": {
+      "nReturned": 20,
+      "totalKeysExamined": 66,
+      "totalDocsExamined": 20,
+      "executionTimeMillis": 1,
+      "stages": [
+        "LIMIT",
+        "PROJECTION_DEFAULT",
+        "FETCH",
+        "IXSCAN"
+      ]
+    }
+  },
+  "op4": {
+    "scansione_naturale": {
+      "nReturned": 1925,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 259037,
+      "executionTimeMillis": 2497,
+      "stages": [
+        "PROJECTION_DEFAULT",
+        "COLLSCAN"
+      ]
+    },
+    "indici_disponibili": {
+      "nReturned": 1925,
+      "totalKeysExamined": 1925,
+      "totalDocsExamined": 1925,
+      "executionTimeMillis": 132,
+      "stages": [
+        "PROJECTION_DEFAULT",
+        "FETCH",
+        "IXSCAN"
+      ]
+    }
+  },
+  "op5": {
+    "scansione_naturale": {
+      "nReturned": 302,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 259037,
+      "executionTimeMillis": 2651,
+      "stages": [
+        "PROJECTION_DEFAULT",
+        "COLLSCAN"
+      ]
+    },
+    "indici_disponibili": {
+      "nReturned": 302,
+      "totalKeysExamined": 302,
+      "totalDocsExamined": 302,
+      "executionTimeMillis": 11,
+      "stages": [
+        "PROJECTION_DEFAULT",
+        "FETCH",
+        "IXSCAN"
+      ]
+    }
+  }
+}
