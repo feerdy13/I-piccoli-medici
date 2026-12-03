@@ -1,0 +1,16 @@
+{
+  "db": "clinical_trials_db",
+  "collections": 3,
+  "views": 0,
+  "objects": 775789,
+  "avgObjSize": 6225.748618503227,
+  "dataSize": 4829867295.0,
+  "storageSize": 2080120832.0,
+  "indexes": 6,
+  "indexSize": 101269504.0,
+  "totalSize": 2181390336.0,
+  "scaleFactor": 1,
+  "fsUsedSize": 500663566336.0,
+  "fsTotalSize": 510913409024.0,
+  "ok": 1.0
+}

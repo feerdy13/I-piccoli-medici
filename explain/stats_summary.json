@@ -1,0 +1,51 @@
+{
+  "exportedAt": "2026-12-03T19:01:06+01:00",
+  "database": "clinical_trials_db",
+  "dbStats": {
+    "collections": 3,
+    "objects": 775789,
+    "dataSizeMB": 4606.12,
+    "storageSizeMB": 1983.76,
+    "indexes": 6,
+    "indexSizeMB": 96.58,
+    "totalSizeMB": 2080.34
+  },
+  "collections": {
+    "studies": {
+      "count": 259037,
+      "avgObjSizeBytes": 18161,
+      "dataSizeMB": 4486.63,
+      "storageSizeMB": 1931.77,
+      "nindexes": 4,
+      "totalIndexSizeMB": 72.54,
+      "indexSizesMB": {
+        "_id_": 7.5,
+        "idx_op2_esr": 54.36,
+        "idx_op4_location": 7.0,
+        "idx_op5_sponsor_ids": 3.68
+      }
+    },
+    "centers": {
+      "count": 457361,
+      "avgObjSizeBytes": 256,
+      "dataSizeMB": 111.96,
+      "storageSizeMB": 47.96,
+      "nindexes": 1,
+      "totalIndexSizeMB": 21.1,
+      "indexSizesMB": {
+        "_id_": 21.1
+      }
+    },
+    "sponsors": {
+      "count": 59391,
+      "avgObjSizeBytes": 132,
+      "dataSizeMB": 7.53,
+      "storageSizeMB": 4.02,
+      "nindexes": 1,
+      "totalIndexSizeMB": 2.94,
+      "indexSizesMB": {
+        "_id_": 2.94
+      }
+    }
+  }
+}

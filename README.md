@@ -12,8 +12,8 @@ Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integr
 | `import/` | Script di acquisizione, pulizia, caricamento ed esportazione dei campioni, configurazione, manifest delle fonti e rapporti su pulizia e caricamento |
 | `schema/` | Validatori `$jsonSchema` e prove di inserimenti rifiutati |
 | `crud/` | Script Python delle operazioni CRUD (OP1–OP6), modulo condiviso di coerenza, suite di test e risultati salvati |
-| `indexes/` | Creazione degli indici |
-| `explain/` | Output JSON di `explain()`, prima e dopo gli indici |
+| `indexes/` | Script `mongosh` per la creazione degli indici definitivi (e candidato ERS) e script Python per misure, confronto ESR/ERS ed export `stats()` |
+| `explain/` | Output completi `explain("executionStats")` prima/dopo, confronto ESR/ERS, inventario indici e output completi `db.stats()` / `coll.stats()` |
 | `queries/` | Query e pipeline di aggregation |
 | `sample/` | Campione casuale di 1.000 documenti per collezione |
 | `docker-compose.yml` | Avvio di MongoDB e Neo4j in locale |
@@ -49,8 +49,22 @@ Tutti i comandi vanno lanciati dalla radice del progetto.
    - `python import/04_export_sample.py`
 8. Eseguire la suite di verifica delle operazioni CRUD sul database dedicato `clinical_trials_crud_test` (lascia intatto `clinical_trials_db` e salva gli esiti in `crud/crud_results.json` e `crud/crud_results.txt`):
    - `python crud/test_crud.py`
+9. Creare i 3 indici definitivi su `clinical_trials_db` (non eseguire `create_op2_ers_candidate.js` nella configurazione finale):
+   - **Windows PowerShell:**
+     - `Get-Content indexes/create_op2_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin`
+     - `Get-Content indexes/create_op4_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin`
+     - `Get-Content indexes/create_op5_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin`
+   - **macOS / Linux (bash/zsh):**
+     - `docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op2_index.js`
+     - `docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op4_index.js`
+     - `docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op5_index.js`
+10. Esportare gli output completi di `db.stats()` e `coll.stats()` in `explain/`:
+    - `python indexes/export_stats.py`
+11. *(Facoltativo, per riprodurre le misure sperimentali)* Eseguire:
+    - `python indexes/measure_indexes.py` (confronto tra scansione naturale forzata e indici disponibili);
+    - `python indexes/compare_op2_indexes.py` (confronto diretto ESR vs ERS con rimozione automatica dell'indice temporaneo ERS).
 
-I passi successivi (indici, `explain()`/`stats()` e query analitiche) verranno aggiunti qui man mano che vengono scritti.
+I passi successivi (query e pipeline analitiche) verranno aggiunti qui man mano che vengono scritti.
 
 ## Fonti dei dati
 Le fonti sono due, entrambe pubbliche e gestite dalla U.S. National Library of Medicine (NLM). La descrizione completa di ogni acquisizione (indirizzi, filtri, date, numero di record e checksum SHA-256 dei file) è in [import/manifest.json](import/manifest.json).
@@ -159,3 +173,15 @@ Tutti gli script usano per impostazione predefinita il database isolato `clinica
 
 ### Coerenza dei dati duplicati
 Gli `_id` di `centers` e `sponsors` restano immutabili dopo OP6; eventuali correzioni aggiornano `nameKey` (sponsor) o `aliasKeys` (centri) così OP1 riconosce sia la vecchia sia la nuova grafia senza creare duplicati. Su MongoDB standalone, OP6 aggiorna prima l'anagrafica (fonte di verità) e poi riallinea le copie in `studies` con funzioni `update_many` idempotenti (`sync_center_copies`, `sync_sponsor_copies`), rieseguibili in sicurezza in caso di interruzione.
+
+## Indici, `explain()` e `stats()` (`indexes/`, `explain/`)
+Su `clinical_trials_db` sono stati creati tre indici aggiuntivi su `studies`, mentre `centers` e `sponsors` mantengono il solo indice automatico `_id_` (usato anche da OP3 e dal `$lookup` di OP4).
+
+| Indice | Collezione | OP | Script | Output `explain()` |
+|---|---|---|---|---|
+| `idx_op2_esr` | `studies` | OP2 | `indexes/create_op2_index.js` | `explain/op2_prima.json`, `explain/op2_dopo.json` |
+| `idx_op4_location` | `studies` | OP4 | `indexes/create_op4_index.js` | `explain/op4_prima.json`, `explain/op4_dopo.json` |
+| `idx_op5_sponsor_ids` | `studies` | OP5 | `indexes/create_op5_index.js` | `explain/op5_prima.json`, `explain/op5_dopo.json` |
+| `idx_op2_ers` *(scartato)* | `studies` | OP2 | `indexes/create_op2_ers_candidate.js` | `explain/op2_confronto_idx_op2_esr.json`, `explain/op2_confronto_idx_op2_ers.json` |
+
+Gli output completi delle statistiche post-indici (`db.stats()` e `coll.stats()` per tutte e tre le collezioni) sono salvati in `explain/db_stats.json`, `explain/coll_stats_studies.json`, `explain/coll_stats_centers.json`, `explain/coll_stats_sponsors.json` e riepilogati in `explain/stats_summary.json` (`96,58 MB` totali di indici su `1.983,76 MB` di storage WiredTiger). L'inventario finale è in `explain/indici_finali.json`.
