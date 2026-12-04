@@ -185,7 +185,7 @@ Su `clinical_trials_db` sono stati creati tre indici aggiuntivi su `studies`, me
 | `idx_op5_sponsor_ids` | `studies` | OP5 | `indexes/create_op5_index.js` | `explain/op5_prima.json`, `explain/op5_dopo.json` |
 | `idx_op2_ers` *(scartato)* | `studies` | OP2 | `indexes/create_op2_ers_candidate.js` | `explain/op2_confronto_idx_op2_esr.json`, `explain/op2_confronto_idx_op2_ers.json` |
 
-Gli output completi delle statistiche post-indici (`db.stats()` e `coll.stats()` per tutte e tre le collezioni) sono salvati in `explain/db_stats.json`, `explain/coll_stats_studies.json`, `explain/coll_stats_centers.json`, `explain/coll_stats_sponsors.json` e riepilogati in `explain/stats_summary.json` (`96,58 MB` totali di indici su `1.983,76 MB` di storage WiredTiger). L'inventario finale è in `explain/indici_finali.json`.
+Gli output completi delle statistiche post-indici (`db.stats()` e `coll.stats()` per tutte e tre le collezioni) sono salvati in `explain/db_stats.json`, `explain/coll_stats_studies.json`, `explain/coll_stats_centers.json`, `explain/coll_stats_sponsors.json` e riepilogati in `explain/stats_summary.json` (`96,58 MiB` totali di indici su `1.983,76 MiB` di storage WiredTiger). L'inventario finale è in `explain/indici_finali.json`.
 
 ## Query e aggregation: capitolo 7 (`queries/`)
 
