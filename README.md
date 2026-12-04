@@ -14,7 +14,7 @@ Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integr
 | `crud/` | Script Python delle operazioni CRUD (OP1–OP6), modulo condiviso di coerenza, suite di test e risultati salvati |
 | `indexes/` | Script `mongosh` per la creazione degli indici definitivi (e candidato ERS) e script Python per misure, confronto ESR/ERS ed export `stats()` |
 | `explain/` | Output completi `explain("executionStats")` prima/dopo, confronto ESR/ERS, inventario indici e output completi `db.stats()` / `coll.stats()` |
-| `queries/` | Query e pipeline di aggregation |
+| `queries/` | Definizioni delle 3 query e 3 pipeline autonome (OP2–OP5), script di esecuzione e verifica, guida dedicata e risultati salvati in `queries/results/` |
 | `sample/` | Campione casuale di 1.000 documenti per collezione |
 | `docker-compose.yml` | Avvio di MongoDB e Neo4j in locale |
 | `requirements.txt` | Librerie Python necessarie |
@@ -63,7 +63,6 @@ Tutti i comandi vanno lanciati dalla radice del progetto.
 11. *(Facoltativo, per riprodurre le misure sperimentali)* Eseguire:
     - `python indexes/measure_indexes.py` (confronto tra scansione naturale forzata e indici disponibili);
     - `python indexes/compare_op2_indexes.py` (confronto diretto ESR vs ERS con rimozione automatica dell'indice temporaneo ERS).
-
 12. Eseguire le tre query e le tre pipeline del capitolo 7, con verifica dei risultati:
     - `python queries/run_queries.py`
 
