@@ -1,0 +1,50 @@
+{
+  "pipeline": [
+    {
+      "$match": {
+        "sponsorIds": "incyte"
+      }
+    },
+    {
+      "$group": {
+        "_id": "$protocolSection.statusModule.overallStatus",
+        "count": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "status": "$_id",
+        "count": 1
+      }
+    }
+  ],
+  "documents": [
+    {
+      "count": 89,
+      "status": "RECRUITING"
+    },
+    {
+      "count": 46,
+      "status": "TERMINATED"
+    },
+    {
+      "count": 16,
+      "status": "WITHDRAWN"
+    },
+    {
+      "count": 8,
+      "status": "NOT_YET_RECRUITING"
+    },
+    {
+      "count": 45,
+      "status": "ACTIVE_NOT_RECRUITING"
+    },
+    {
+      "count": 98,
+      "status": "COMPLETED"
+    }
+  ]
+}

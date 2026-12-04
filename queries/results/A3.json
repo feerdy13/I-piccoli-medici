@@ -1,0 +1,90 @@
+{
+  "pipeline": [
+    {
+      "$match": {
+        "sponsorIds": "incyte"
+      }
+    },
+    {
+      "$project": {
+        "uniquePhases": {
+          "$let": {
+            "vars": {
+              "raw": {
+                "$ifNull": [
+                  "$protocolSection.designModule.phases",
+                  []
+                ]
+              }
+            },
+            "in": {
+              "$cond": [
+                {
+                  "$gt": [
+                    {
+                      "$size": "$$raw"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "$setUnion": [
+                    "$$raw",
+                    []
+                  ]
+                },
+                [
+                  "NOT_SPECIFIED"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "$unwind": "$uniquePhases"
+    },
+    {
+      "$group": {
+        "_id": "$uniquePhases",
+        "count": {
+          "$sum": 1
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "phase": "$_id",
+        "count": 1
+      }
+    }
+  ],
+  "documents": [
+    {
+      "count": 3,
+      "phase": "PHASE4"
+    },
+    {
+      "count": 116,
+      "phase": "PHASE1"
+    },
+    {
+      "count": 152,
+      "phase": "PHASE2"
+    },
+    {
+      "count": 4,
+      "phase": "EARLY_PHASE1"
+    },
+    {
+      "count": 58,
+      "phase": "PHASE3"
+    },
+    {
+      "count": 2,
+      "phase": "NA"
+    }
+  ]
+}

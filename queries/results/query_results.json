@@ -1,0 +1,63 @@
+{
+  "startedAt": "2026-12-04T17:39:31+01:00",
+  "database": "clinical_trials_db",
+  "parameters": {
+    "db": "clinical_trials_db",
+    "condition": "Neoplasms",
+    "status": "RECRUITING",
+    "min_enrollment": 100,
+    "nct": "NCT05750823",
+    "country": "United States",
+    "city": "Boston",
+    "area_condition": null,
+    "sponsor": "incyte"
+  },
+  "results": {
+    "Q1": {
+      "returned": 20,
+      "file": "Q1.json"
+    },
+    "Q2": {
+      "returned": 1,
+      "file": "Q2.json"
+    },
+    "Q3": {
+      "returned": 20,
+      "file": "Q3.json"
+    },
+    "A1": {
+      "returned": 443,
+      "file": "A1.json"
+    },
+    "A2": {
+      "returned": 6,
+      "file": "A2.json"
+    },
+    "A3": {
+      "returned": 6,
+      "file": "A3.json"
+    }
+  },
+  "checks": {
+    "Q1_risultati_non_vuoti_e_massimo_20": true,
+    "Q1_documenti_rispettano_i_filtri": true,
+    "Q1_ordine_data_decrescente_NCT_crescente": true,
+    "Q2_scheda_trovata": true,
+    "Q3_sedi_proiettate_rispettano_tutti_i_filtri": true,
+    "A1_centri_distinti": true,
+    "A1_copertura_degli_studi_selezionati": true,
+    "A1_conteggi_e_partecipazioni": true,
+    "A1_anagrafiche_dei_centri_presenti": true,
+    "A2_conteggi_coincidono_con_riferimento_Python": true,
+    "A2_somma_stati_uguale_a_studi_distinti": true,
+    "A3_fasi_deduplicate_e_mancanti_coerenti": true
+  },
+  "referenceCounts": {
+    "areaStudies": 1925,
+    "sponsorStudies": 302
+  },
+  "finishedAt": "2026-12-04T17:39:32+01:00",
+  "passedCases": 12,
+  "totalCases": 12,
+  "success": true
+}

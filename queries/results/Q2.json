@@ -1,0 +1,1499 @@
+{
+  "query": {
+    "filter": {
+      "_id": "NCT05750823"
+    },
+    "limit": 1
+  },
+  "documents": [
+    {
+      "_id": "NCT05750823",
+      "sponsorIds": [
+        "incyte"
+      ],
+      "conditionSearchTerms": [
+        "nonsegmental vitiligo with genital involvement",
+        "vitiligo",
+        "hypopigmentation",
+        "pigmentation disorders",
+        "skin diseases",
+        "skin and connective tissue diseases"
+      ],
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05750823",
+          "orgStudyIdInfo": {
+            "id": "INCB 18424-219"
+          },
+          "secondaryIdInfos": [
+            {
+              "id": "2023-503737-22-00",
+              "type": "REGISTRY",
+              "domain": "EU CT Number"
+            }
+          ],
+          "organization": {
+            "fullName": "Incyte Corporation",
+            "class": "INDUSTRY"
+          },
+          "briefTitle": "A Study to Assess the Safety and Efficacy of Ruxolitinib Cream in Participants With Genital Vitiligo",
+          "officialTitle": "An Open-Label, Phase 2, Safety, and Efficacy Study of Ruxolitinib Cream in Participants With Genital Vitiligo"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-01",
+          "overallStatus": "COMPLETED",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": true,
+            "nctId": "NCT05722912",
+            "statusForNctId": "APPROVED_FOR_MARKETING"
+          },
+          "startDateStruct": {
+            "date": {
+              "$date": "2023-04-11T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          },
+          "primaryCompletionDateStruct": {
+            "date": {
+              "$date": "2025-03-06T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          },
+          "completionDateStruct": {
+            "date": {
+              "$date": "2025-03-06T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          },
+          "studyFirstSubmitDate": "2023-02-20",
+          "studyFirstSubmitQcDate": "2023-02-20",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2023-03-02T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          },
+          "resultsFirstSubmitDate": "2026-02-28",
+          "resultsFirstSubmitQcDate": "2026-02-28",
+          "resultsFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-03-20T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          },
+          "lastUpdateSubmitDate": "2026-02-28",
+          "lastUpdatePostDateStruct": {
+            "date": {
+              "$date": "2026-03-20T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "sponsorId": "incyte",
+            "name": "Incyte Corporation",
+            "class": "INDUSTRY"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": true,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "An open-label study in which participants with non-segmental vitiligo with genital involvement will apply ruxolitinib 1.5% cream twice a day (BID) to all depigmented areas (up to 10% BSA) for up to 48 weeks. Participants should continue to treat depigmented areas identified for treatment at baseline regardless of whether the area begins to improve or fully repigment."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Nonsegmental Vitiligo With Genital Involvement"
+          ],
+          "keywords": [
+            "Vitiligo",
+            "Genital Vitiligo",
+            "INCB18424",
+            "Ruxolitinib Cream"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ],
+          "designInfo": {
+            "allocation": "NA",
+            "interventionModel": "SINGLE_GROUP",
+            "primaryPurpose": "TREATMENT",
+            "maskingInfo": {
+              "masking": "NONE"
+            }
+          },
+          "enrollmentInfo": {
+            "count": 49,
+            "type": "ACTUAL"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Ruxolitinib Cream",
+              "type": "EXPERIMENTAL",
+              "description": "Participants with non-segmental vitiligo with genital involvement will receive ruxolitinib 1.5% cream BID for up to 48 weeks",
+              "interventionNames": [
+                "Drug: Ruxolitinib Cream"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Ruxolitinib Cream",
+              "description": "Ruxolitinib cream will be applied twice daily for upto 48 weeks",
+              "armGroupLabels": [
+                "Ruxolitinib Cream"
+              ],
+              "otherNames": [
+                "Opzelura"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Percentage of Participants Achieving a Genital Vitiligo Noticeability Scale (VNS) of \"4 - A Lot Less Noticeable\" or \"5 - No Longer Noticeable\" at Week 48",
+              "description": "The VNS is a patient-reported measure of vitiligo treatment success that has a 5-point scale. The participant was asked to respond to the following query: \"Compared with before treatment, how noticeable is the vitiligo now? Responses: (1) more noticeable, (2) as noticeable, (3) slightly less noticeable, (4) a lot less noticeable, or (5) no longer noticeable. The baseline genital photograph was shown to the participant for reference. A VNS score of 4 or 5 can be interpreted as representing treatment success.",
+              "timeFrame": "Baseline; Week 48"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Number of Participants With Any Treatment-emergent Adverse Event (TEAE)",
+              "description": "An adverse event (AE) is any untoward medical occurrence associated with the use of a drug in humans, whether or not it is considered drug related. An AE can therefore be any unfavorable or unintended sign (including an abnormal laboratory finding), symptom, or disease (new or exacerbated) temporally associated with the use of study cream. A TEAE was defined as any AE either reported for the first time or the worsening of a pre-existing event after the first dose of study drug and within 30 days of the last administration of study drug.",
+              "timeFrame": "up to approximately 14 months"
+            },
+            {
+              "measure": "Percentage of Participants Achieving Genital-Physician Global Vitiligo Assessment (PhGVA) of 0 or 1 at Week 48",
+              "description": "The severity of genital vitiligo was assessed by the physician using the PhGVA, which has a 5-point scale: 0=clear, no signs of vitiligo or complete/near complete repigmentation; 1=almost clear, mostly pigmented areas with small depigmented or difficult to repigment areas (e.g., shaft of penis or labia minora); 2=mild disease, modest areas of depigmentation with approximately 50% pigmentation within vitiligo areas or significant perifollicular pattern present; 3=moderate disease, large areas of depigmented vitiligo areas/significant depigmentation within vitiligo areas; 4=severe disease, extensive areas of vitiligo with complete depigmentation. Response was reported for the genital region (Genital-PhGVA).",
+              "timeFrame": "Week 48"
+            },
+            {
+              "measure": "Change From Baseline in Affected Body Surface Area (BSA) in the Genital Region at Weeks 24 and 48",
+              "description": "BSA assessments were performed using the palmar method and was estimated to the nearest 0.1%. The approximate size of the participant's entire palmar surface (i.e., the palm plus 5 digits) was considered as 1% BSA, and the approximate size of the participant's thumb was considered as 0.1% BSA. Total BSA takes into account the depigmented areas for each of the following body regions: head/neck (including face and scalp), upper extremities (including axillae), hands, trunk (including genitalia), lower extremities (including buttocks), and feet. The BSA depigmented by vitiligo was assessed for the genitals (which represents approximately 1% of the trunk). Genital BSA takes into account the depigmented areas of the labia majora, labia minora, and perineum in females and the penis, scrotum, and perineum in males. Change from baseline was calculated as the post-baseline value minus the baseline value.",
+              "timeFrame": "Baseline; Weeks 24 and 48"
+            },
+            {
+              "measure": "Percentage of Participants Achieving ≥50% Improvement in Total Body Vitiligo Area Scoring Index (T-VASI50) at Weeks 24 and 48",
+              "description": "A T-VASI50 responder achieved ≥50% improvement from Baseline in T-VASI, calculated with contributions from 6 sites. The percentage of vitiligo involvement was estimated in hand units (percentage of BSA estimated to the nearest 0.1%) by the Investigator using the Palmar Method. The Investigator used his/her hand to mimic the participant's hand size to evaluate percent BSA vitiligo involvement. The degree of depigmentation for each site was estimated to the nearest percentage: 0% (no depigmentation present), 10% (only specks of depigmentation present), 25% (pigmented area exceeded depigmented area), 50% (depigmented and pigmented area was equal), 75% (depigmented area exceeded pigmented area), 90% (specks of pigment present), 100% (no pigment present). T-VASI was then derived by multiplying the values assessed for the vitiligo involvement by the percentage of affected skin for each site and summing the values (range: 0-100; lower scores indicate increased improvement).",
+              "timeFrame": "Baseline; Weeks 24 and 48"
+            },
+            {
+              "measure": "Percentage of Participants Achieving ≥75% Improvement in Total Body Vitiligo Area Scoring Index (T-VASI75) at Weeks 24 and 48",
+              "description": "A T-VASI75 responder achieved ≥75% improvement from Baseline in T-VASI, calculated with contributions from 6 sites. The percentage of vitiligo involvement was estimated in hand units (percentage of BSA estimated to the nearest 0.1%) by the Investigator using the Palmar Method. The Investigator used his/her hand to mimic the participant's hand size to evaluate percent BSA vitiligo involvement. The degree of depigmentation for each site was estimated to the nearest percentage: 0% (no depigmentation present), 10% (only specks of depigmentation present), 25% (pigmented area exceeded depigmented area), 50% (depigmented and pigmented area was equal), 75% (depigmented area exceeded pigmented area), 90% (specks of pigment present), 100% (no pigment present). T-VASI was then derived by multiplying the values assessed for the vitiligo involvement by the percentage of affected skin for each site and summing the values (range: 0-100; lower scores indicate increased improvement).",
+              "timeFrame": "Baseline; Weeks 24 and 48"
+            },
+            {
+              "measure": "Percentage of Participants Achieving ≥90% Improvement in Total Body Vitiligo Area Scoring Index (T-VASI90) at Weeks 24 and 48",
+              "description": "A T-VASI90 responder achieved ≥90% improvement from Baseline in T-VASI, calculated with contributions from 6 sites. The percentage of vitiligo involvement was estimated in hand units (percentage of BSA estimated to the nearest 0.1%) by the Investigator using the Palmar Method. The Investigator used his/her hand to mimic the participant's hand size to evaluate percent BSA vitiligo involvement. The degree of depigmentation for each site was estimated to the nearest percentage: 0% (no depigmentation present), 10% (only specks of depigmentation present), 25% (pigmented area exceeded depigmented area), 50% (depigmented and pigmented area was equal), 75% (depigmented area exceeded pigmented area), 90% (specks of pigment present), 100% (no pigment present). T-VASI was then derived by multiplying the values assessed for the vitiligo involvement by the percentage of affected skin for each site and summing the values (range: 0-100; lower scores indicate increased improvement).",
+              "timeFrame": "Baseline; Weeks 24 and 48"
+            },
+            {
+              "measure": "Percentage of Participants Achieving a Genital VNS of \"4 - A Lot Less Noticeable\" or \"5 - No Longer Noticeable\" at Week 24",
+              "description": "The VNS is a patient-reported measure of vitiligo treatment success that has a 5-point scale. The participant was asked to respond to the following query: \"Compared with before treatment, how noticeable is the vitiligo now? Responses: (1) more noticeable, (2) as noticeable, (3) slightly less noticeable, (4) a lot less noticeable, or (5) no longer noticeable. The baseline genital photograph was shown to the participant for reference. A VNS score of 4 or 5 can be interpreted as representing treatment success.",
+              "timeFrame": "Baseline; Week 24"
+            },
+            {
+              "measure": "Percentage of Participants in Each Category of the Color-matching Question at Weeks 24 and 48",
+              "description": "Participants were shown their baseline genital photograph for reference, and were asked to respond to the following query: \"At this point of your treatment, how well does your genital skin color match between your treated vitiligo skin and normal skin?: Responses: (1) excellent, (2) very good, (3) good, (4) poor, or (5) very poor.",
+              "timeFrame": "Baseline; Weeks 24 and 48"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Clinical diagnosis of nonsegmental vitiligo with genital involvement\n* At least ≥ 0.25% BSA of nonsegmental vitiligo in the genital area.\n* Pigmented hair within some of the genital vitiligo areas.\n* At least 1 genital target lesion that is ≥ 0.1% BSA that has a pigmented hair within it.\n* Vitiligo on areas of the body besides the genitals.\n* Total body vitiligo area not exceeding 10% BSA.\n* Willing to have genital photography conducted.\n* Must agree to discontinue all agents used to treat vitiligo from screening through the final safety follow-up visit. Over-the-counter preparations deemed acceptable by the investigator and camouflage makeups are permitted.\n\nExclusion Criteria:\n\n* Other forms of vitiligo (eg, segmental) or other differential diagnosis of vitiligo or other skin depigmentation disorders.\n* Prior or current use of depigmentation treatments (eg, monobenzone).\n* Active or recurrent genital warts or herpes.\n* Male participants with partners with known current/active cervical intraepithelial neoplasia or anal intraepithelial neoplasia.\n* An active sexually transmitted disease, sexually transmitted infection, or other skin disorder affecting the genital area (eg, scabies, fungal infection, molluscum).\n* Had ≥ 3 laser hair removal treatments in an area to be treated for vitiligo.\n* Any serious illness or medical, physical, or psychiatric condition(s) that, in the investigator's opinion, would interfere with full participation in the study or interpretation of study data.\n* Clinical laboratory test results outside of protocol defined ranges\n* Pregnant or lactating participants, or those considering pregnancy during the period of their study participation.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "minimumAgeYears": 18.0
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "centerfordermatologyclinicalresearch|fremont|unitedstates",
+              "facility": "Center for Dermatology Clinical Research, Inc.",
+              "city": "Fremont",
+              "country": "United States",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "vitiligopigmentationinstituteofsoutherncalifornia|losangeles|unitedstates",
+              "facility": "Vitiligo & Pigmentation Institute of Southern California",
+              "city": "Los Angeles",
+              "country": "United States",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "hamzavidermatology|fortgratiot|unitedstates",
+              "facility": "Hamzavi Dermatology",
+              "city": "Fort Gratiot",
+              "country": "United States",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "apexclinicalresearchcenter|mayfield|unitedstates",
+              "facility": "Apex Clinical Research Center",
+              "city": "Mayfield",
+              "country": "United States",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "austininstituteforclinicalresearchaicrpflugerville|pflugerville|unitedstates",
+              "facility": "Austin Institute For Clinical Research Aicr Pflugerville",
+              "city": "Pflugerville",
+              "country": "United States",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "innovativedermatologylegacymedicalvillage|plano|unitedstates",
+              "facility": "Innovative Dermatology: Legacy Medical Village",
+              "city": "Plano",
+              "country": "United States",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "dermatologyresearchinstitute|calgary|canada",
+              "facility": "Dermatology Research Institute",
+              "city": "Calgary",
+              "country": "Canada",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "simcomedhealth|barrie|canada",
+              "facility": "Simcomed Health Ltd",
+              "city": "Barrie",
+              "country": "Canada",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "skincentrefordermatology|peterborough|canada",
+              "facility": "SKiN Centre for Dermatology",
+              "city": "Peterborough",
+              "country": "Canada",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "researchtoronto|toronto|canada",
+              "facility": "Research Toronto",
+              "city": "Toronto",
+              "country": "Canada",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "centrehospitalieruniversitairedebordeaux|bordeaux|france",
+              "facility": "Centre Hospitalier Universitaire de Bordeaux",
+              "city": "Bordeaux",
+              "country": "France",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "hopitalhenrimondorservicededermatologie|creteil|france",
+              "facility": "Hopital Henri Mondor Service de Dermatologie",
+              "city": "Créteil",
+              "country": "France",
+              "status": "NOT_REPORTED"
+            },
+            {
+              "centerId": "chunicehopitalarchet2|nice|france",
+              "facility": "Chu Nice Hopital Archet 2",
+              "city": "Nice",
+              "country": "France",
+              "status": "NOT_REPORTED"
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "YES",
+          "description": "Incyte shares data with qualified external researchers after a research proposal is submitted. These requests are reviewed and approved by a review panel on the basis of scientific merit. All data provided is anonymized to respect the privacy of patients who have participated in the trial in line with applicable laws and regulations.\n\nThe trial data availability is according to the criteria and process described on https://www.incyte.com/our-company/compliance-and-transparency",
+          "infoTypes": [
+            "STUDY_PROTOCOL",
+            "SAP"
+          ],
+          "timeFrame": "Data will be shared after the primary publication or 2 years after the study has ended for market authorized products and indications.",
+          "accessCriteria": "Data from eligible studies will be shared with qualified researchers according to the criteria and process described in the Data Sharing section of the www.incyteclinicaltrials.com website. For approved requests, the researchers will be granted access to anonymized data under the terms of a data sharing agreement.",
+          "url": "https://www.incyte.com/our-company/compliance-and-transparency"
+        }
+      },
+      "resultsSection": {
+        "participantFlowModule": {
+          "preAssignmentDetails": "This study was conducted at 12 study centers in Canada, France, and the United States.",
+          "groups": [
+            {
+              "id": "FG000",
+              "title": "Ruxolitinib 1.5% Cream BID",
+              "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+            }
+          ],
+          "periods": [
+            {
+              "title": "Overall Study",
+              "milestones": [
+                {
+                  "type": "STARTED",
+                  "achievements": [
+                    {
+                      "groupId": "FG000",
+                      "numSubjects": "49"
+                    }
+                  ]
+                },
+                {
+                  "type": "COMPLETED",
+                  "achievements": [
+                    {
+                      "groupId": "FG000",
+                      "numSubjects": "35"
+                    }
+                  ]
+                },
+                {
+                  "type": "NOT COMPLETED",
+                  "achievements": [
+                    {
+                      "groupId": "FG000",
+                      "numSubjects": "14"
+                    }
+                  ]
+                }
+              ],
+              "dropWithdraws": [
+                {
+                  "type": "Lost to Follow-up",
+                  "reasons": [
+                    {
+                      "groupId": "FG000",
+                      "numSubjects": "2"
+                    }
+                  ]
+                },
+                {
+                  "type": "Withdrawal by Subject",
+                  "reasons": [
+                    {
+                      "groupId": "FG000",
+                      "numSubjects": "10"
+                    }
+                  ]
+                },
+                {
+                  "type": "Unable to Attend Safety Follow-Up Visit",
+                  "reasons": [
+                    {
+                      "groupId": "FG000",
+                      "numSubjects": "1"
+                    }
+                  ]
+                },
+                {
+                  "type": "Sponsor Decision",
+                  "reasons": [
+                    {
+                      "groupId": "FG000",
+                      "numSubjects": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "baselineCharacteristicsModule": {
+          "groups": [
+            {
+              "id": "BG000",
+              "title": "Ruxolitinib 1.5% Cream BID",
+              "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+            }
+          ],
+          "denoms": [
+            {
+              "units": "Participants",
+              "counts": [
+                {
+                  "groupId": "BG000",
+                  "value": "49"
+                }
+              ]
+            }
+          ],
+          "measures": [
+            {
+              "title": "Age, Continuous",
+              "paramType": "MEAN",
+              "dispersionType": "STANDARD_DEVIATION",
+              "unitOfMeasure": "years",
+              "classes": [
+                {
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "41.9",
+                          "spread": "13.77"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Sex: Female, Male",
+              "paramType": "COUNT_OF_PARTICIPANTS",
+              "unitOfMeasure": "Participants",
+              "classes": [
+                {
+                  "categories": [
+                    {
+                      "title": "Female",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "20"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Male",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "29"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Race/Ethnicity, Customized",
+              "paramType": "COUNT_OF_PARTICIPANTS",
+              "unitOfMeasure": "Participants",
+              "classes": [
+                {
+                  "categories": [
+                    {
+                      "title": "White",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "26"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Black/African-American",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Asian",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "9"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Native Hawaiian/Pacific Islander",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Not Reported",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "5"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Unknown",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Egyptian",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Colombian",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Persian",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Asian, White",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Indian",
+                      "measurements": [
+                        {
+                          "groupId": "BG000",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outcomeMeasuresModule": {
+          "outcomeMeasures": [
+            {
+              "type": "PRIMARY",
+              "title": "Percentage of Participants Achieving a Genital Vitiligo Noticeability Scale (VNS) of \"4 - A Lot Less Noticeable\" or \"5 - No Longer Noticeable\" at Week 48",
+              "description": "The VNS is a patient-reported measure of vitiligo treatment success that has a 5-point scale. The participant was asked to respond to the following query: \"Compared with before treatment, how noticeable is the vitiligo now? Responses: (1) more noticeable, (2) as noticeable, (3) slightly less noticeable, (4) a lot less noticeable, or (5) no longer noticeable. The baseline genital photograph was shown to the participant for reference. A VNS score of 4 or 5 can be interpreted as representing treatment success.",
+              "populationDescription": "Full Analysis Set: all participants enrolled in the study who applied ruxolitinib cream at least once. Only participants with available data were analyzed.",
+              "reportingStatus": "POSTED",
+              "paramType": "NUMBER",
+              "unitOfMeasure": "percentage of participants",
+              "timeFrame": "Baseline; Week 48",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "27.0"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SECONDARY",
+              "title": "Number of Participants With Any Treatment-emergent Adverse Event (TEAE)",
+              "description": "An adverse event (AE) is any untoward medical occurrence associated with the use of a drug in humans, whether or not it is considered drug related. An AE can therefore be any unfavorable or unintended sign (including an abnormal laboratory finding), symptom, or disease (new or exacerbated) temporally associated with the use of study cream. A TEAE was defined as any AE either reported for the first time or the worsening of a pre-existing event after the first dose of study drug and within 30 days of the last administration of study drug.",
+              "populationDescription": "Full Analysis Set",
+              "reportingStatus": "POSTED",
+              "paramType": "COUNT_OF_PARTICIPANTS",
+              "unitOfMeasure": "Participants",
+              "timeFrame": "up to approximately 14 months",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "19"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SECONDARY",
+              "title": "Percentage of Participants Achieving Genital-Physician Global Vitiligo Assessment (PhGVA) of 0 or 1 at Week 48",
+              "description": "The severity of genital vitiligo was assessed by the physician using the PhGVA, which has a 5-point scale: 0=clear, no signs of vitiligo or complete/near complete repigmentation; 1=almost clear, mostly pigmented areas with small depigmented or difficult to repigment areas (e.g., shaft of penis or labia minora); 2=mild disease, modest areas of depigmentation with approximately 50% pigmentation within vitiligo areas or significant perifollicular pattern present; 3=moderate disease, large areas of depigmented vitiligo areas/significant depigmentation within vitiligo areas; 4=severe disease, extensive areas of vitiligo with complete depigmentation. Response was reported for the genital region (Genital-PhGVA).",
+              "populationDescription": "Full Analysis Set. Only participants with available data were analyzed.",
+              "reportingStatus": "POSTED",
+              "paramType": "NUMBER",
+              "unitOfMeasure": "percentage of participants",
+              "timeFrame": "Week 48",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "10.8"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SECONDARY",
+              "title": "Change From Baseline in Affected Body Surface Area (BSA) in the Genital Region at Weeks 24 and 48",
+              "description": "BSA assessments were performed using the palmar method and was estimated to the nearest 0.1%. The approximate size of the participant's entire palmar surface (i.e., the palm plus 5 digits) was considered as 1% BSA, and the approximate size of the participant's thumb was considered as 0.1% BSA. Total BSA takes into account the depigmented areas for each of the following body regions: head/neck (including face and scalp), upper extremities (including axillae), hands, trunk (including genitalia), lower extremities (including buttocks), and feet. The BSA depigmented by vitiligo was assessed for the genitals (which represents approximately 1% of the trunk). Genital BSA takes into account the depigmented areas of the labia majora, labia minora, and perineum in females and the penis, scrotum, and perineum in males. Change from baseline was calculated as the post-baseline value minus the baseline value.",
+              "populationDescription": "Full Analysis Set. Only participants with available data were analyzed.",
+              "reportingStatus": "POSTED",
+              "paramType": "MEAN",
+              "dispersionType": "Standard Deviation",
+              "unitOfMeasure": "BSA percentage",
+              "timeFrame": "Baseline; Weeks 24 and 48",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "title": "Baseline",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "49"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "0.762",
+                          "spread": "0.4899"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Change from baseline at Week 24",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "41"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "-0.115",
+                          "spread": "0.4224"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Change from baseline at Week 48",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "-0.185",
+                          "spread": "0.4129"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SECONDARY",
+              "title": "Percentage of Participants Achieving ≥50% Improvement in Total Body Vitiligo Area Scoring Index (T-VASI50) at Weeks 24 and 48",
+              "description": "A T-VASI50 responder achieved ≥50% improvement from Baseline in T-VASI, calculated with contributions from 6 sites. The percentage of vitiligo involvement was estimated in hand units (percentage of BSA estimated to the nearest 0.1%) by the Investigator using the Palmar Method. The Investigator used his/her hand to mimic the participant's hand size to evaluate percent BSA vitiligo involvement. The degree of depigmentation for each site was estimated to the nearest percentage: 0% (no depigmentation present), 10% (only specks of depigmentation present), 25% (pigmented area exceeded depigmented area), 50% (depigmented and pigmented area was equal), 75% (depigmented area exceeded pigmented area), 90% (specks of pigment present), 100% (no pigment present). T-VASI was then derived by multiplying the values assessed for the vitiligo involvement by the percentage of affected skin for each site and summing the values (range: 0-100; lower scores indicate increased improvement).",
+              "populationDescription": "Full Analysis Set. Only participants with available data were analyzed.",
+              "reportingStatus": "POSTED",
+              "paramType": "NUMBER",
+              "unitOfMeasure": "percentage of participants",
+              "timeFrame": "Baseline; Weeks 24 and 48",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "title": "Week 24",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "41"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "24.4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 48",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "35.1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SECONDARY",
+              "title": "Percentage of Participants Achieving ≥75% Improvement in Total Body Vitiligo Area Scoring Index (T-VASI75) at Weeks 24 and 48",
+              "description": "A T-VASI75 responder achieved ≥75% improvement from Baseline in T-VASI, calculated with contributions from 6 sites. The percentage of vitiligo involvement was estimated in hand units (percentage of BSA estimated to the nearest 0.1%) by the Investigator using the Palmar Method. The Investigator used his/her hand to mimic the participant's hand size to evaluate percent BSA vitiligo involvement. The degree of depigmentation for each site was estimated to the nearest percentage: 0% (no depigmentation present), 10% (only specks of depigmentation present), 25% (pigmented area exceeded depigmented area), 50% (depigmented and pigmented area was equal), 75% (depigmented area exceeded pigmented area), 90% (specks of pigment present), 100% (no pigment present). T-VASI was then derived by multiplying the values assessed for the vitiligo involvement by the percentage of affected skin for each site and summing the values (range: 0-100; lower scores indicate increased improvement).",
+              "populationDescription": "Full Analysis Set. Only participants with available data were analyzed.",
+              "reportingStatus": "POSTED",
+              "paramType": "NUMBER",
+              "unitOfMeasure": "percentage of participants",
+              "timeFrame": "Baseline; Weeks 24 and 48",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "title": "Week 24",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "41"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "7.3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 48",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "16.2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SECONDARY",
+              "title": "Percentage of Participants Achieving ≥90% Improvement in Total Body Vitiligo Area Scoring Index (T-VASI90) at Weeks 24 and 48",
+              "description": "A T-VASI90 responder achieved ≥90% improvement from Baseline in T-VASI, calculated with contributions from 6 sites. The percentage of vitiligo involvement was estimated in hand units (percentage of BSA estimated to the nearest 0.1%) by the Investigator using the Palmar Method. The Investigator used his/her hand to mimic the participant's hand size to evaluate percent BSA vitiligo involvement. The degree of depigmentation for each site was estimated to the nearest percentage: 0% (no depigmentation present), 10% (only specks of depigmentation present), 25% (pigmented area exceeded depigmented area), 50% (depigmented and pigmented area was equal), 75% (depigmented area exceeded pigmented area), 90% (specks of pigment present), 100% (no pigment present). T-VASI was then derived by multiplying the values assessed for the vitiligo involvement by the percentage of affected skin for each site and summing the values (range: 0-100; lower scores indicate increased improvement).",
+              "populationDescription": "Full Analysis Set. Only participants with available data were analyzed.",
+              "reportingStatus": "POSTED",
+              "paramType": "NUMBER",
+              "unitOfMeasure": "percentage of participants",
+              "timeFrame": "Baseline; Weeks 24 and 48",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "title": "Week 24",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "41"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "0.0"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 48",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "8.1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SECONDARY",
+              "title": "Percentage of Participants Achieving a Genital VNS of \"4 - A Lot Less Noticeable\" or \"5 - No Longer Noticeable\" at Week 24",
+              "description": "The VNS is a patient-reported measure of vitiligo treatment success that has a 5-point scale. The participant was asked to respond to the following query: \"Compared with before treatment, how noticeable is the vitiligo now? Responses: (1) more noticeable, (2) as noticeable, (3) slightly less noticeable, (4) a lot less noticeable, or (5) no longer noticeable. The baseline genital photograph was shown to the participant for reference. A VNS score of 4 or 5 can be interpreted as representing treatment success.",
+              "populationDescription": "Full Analysis Set. Only participants with available data wee analyzed.",
+              "reportingStatus": "POSTED",
+              "paramType": "NUMBER",
+              "unitOfMeasure": "percentage of participants",
+              "timeFrame": "Baseline; Week 24",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "17.9"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SECONDARY",
+              "title": "Percentage of Participants in Each Category of the Color-matching Question at Weeks 24 and 48",
+              "description": "Participants were shown their baseline genital photograph for reference, and were asked to respond to the following query: \"At this point of your treatment, how well does your genital skin color match between your treated vitiligo skin and normal skin?: Responses: (1) excellent, (2) very good, (3) good, (4) poor, or (5) very poor.",
+              "populationDescription": "Full Analysis Set. Only participants with available data were analyzed.",
+              "reportingStatus": "POSTED",
+              "paramType": "NUMBER",
+              "unitOfMeasure": "percentage of participants",
+              "timeFrame": "Baseline; Weeks 24 and 48",
+              "groups": [
+                {
+                  "id": "OG000",
+                  "title": "Ruxolitinib 1.5% Cream BID",
+                  "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks."
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "OG000",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ],
+              "classes": [
+                {
+                  "title": "Week 24; Excellent",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "39"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "10.3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 24; Very good",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "39"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "15.4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 24; Good",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "39"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "25.6"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 24; Poor",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "39"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "43.6"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 24; Very poor",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "39"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "5.1"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 48; Excellent",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "10.8"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 48; Very good",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "16.2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 48; Good",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "40.5"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 48; Poor",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "24.3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Week 48; Very poor",
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "37"
+                        }
+                      ]
+                    }
+                  ],
+                  "categories": [
+                    {
+                      "measurements": [
+                        {
+                          "groupId": "OG000",
+                          "value": "8.1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "adverseEventsModule": {
+          "frequencyThreshold": "5",
+          "timeFrame": "up to approximately 14 months",
+          "description": "Adverse events have been reported for the Full Analysis Set, comprised of all participants enrolled in the study who applied ruxolitinib cream at least once.",
+          "eventGroups": [
+            {
+              "id": "EG000",
+              "title": "Ruxolitinib 1.5% Cream BID",
+              "description": "Participants with nonsegmental vitiligo with genital involvement applied ruxolitinib 1.5% cream twice daily (BID) to all depigmented areas (up to 10% body surface area \\[BSA\\]) for up to 48 weeks.",
+              "deathsNumAffected": 0,
+              "deathsNumAtRisk": 49,
+              "seriousNumAffected": 1,
+              "seriousNumAtRisk": 49,
+              "otherNumAffected": 0,
+              "otherNumAtRisk": 49
+            }
+          ],
+          "seriousEvents": [
+            {
+              "term": "Substance-induced psychotic disorder",
+              "organSystem": "Psychiatric disorders",
+              "sourceVocabulary": "MedDRA 27.1",
+              "assessmentType": "SYSTEMATIC_ASSESSMENT",
+              "stats": [
+                {
+                  "groupId": "EG000",
+                  "numEvents": 1,
+                  "numAffected": 1,
+                  "numAtRisk": 49
+                }
+              ]
+            }
+          ]
+        },
+        "moreInfoModule": {
+          "certainAgreement": {
+            "piSponsorEmployee": false,
+            "restrictionType": "OTHER",
+            "restrictiveAgreement": true,
+            "otherDetails": "Following the first publication, the Institution and/or Principal Investigator may publish data or results from the Study, provided, however, that the Institution and/or Principal Investigator submits the proposed publication to the Sponsor for review at least sixty (60) days prior to the date of the proposed publication. Sponsor may remove from the proposed publication any information that is considered confidential and/or proprietary other than Study data and results."
+          }
+        }
+      },
+      "documentSection": {
+        "largeDocumentModule": {
+          "largeDocs": [
+            {
+              "typeAbbrev": "Prot",
+              "hasProtocol": true,
+              "hasSap": false,
+              "hasIcf": false,
+              "label": "Study Protocol",
+              "date": "2023-02-28",
+              "uploadDate": "2026-02-28T11:30",
+              "filename": "Prot_000.pdf",
+              "size": 749117
+            },
+            {
+              "typeAbbrev": "SAP",
+              "hasProtocol": false,
+              "hasSap": true,
+              "hasIcf": false,
+              "label": "Statistical Analysis Plan",
+              "date": "2024-11-06",
+              "uploadDate": "2026-02-28T11:30",
+              "filename": "SAP_001.pdf",
+              "size": 445946
+            }
+          ]
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-11-25"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D014820",
+              "term": "Vitiligo"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D017496",
+              "term": "Hypopigmentation"
+            },
+            {
+              "id": "D010859",
+              "term": "Pigmentation Disorders"
+            },
+            {
+              "id": "D012871",
+              "term": "Skin Diseases"
+            },
+            {
+              "id": "D017437",
+              "term": "Skin and Connective Tissue Diseases"
+            }
+          ]
+        },
+        "interventionBrowseModule": {
+          "meshes": [
+            {
+              "id": "C540383",
+              "term": "ruxolitinib"
+            }
+          ]
+        }
+      },
+      "hasResults": true
+    }
+  ]
+}

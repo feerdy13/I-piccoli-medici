@@ -1,0 +1,575 @@
+{
+  "query": {
+    "filter": {
+      "conditionSearchTerms": "neoplasms",
+      "protocolSection.statusModule.overallStatus": "RECRUITING",
+      "protocolSection.designModule.enrollmentInfo.count": {
+        "$gte": 100
+      }
+    },
+    "projection": {
+      "_id": 1,
+      "protocolSection.identificationModule.briefTitle": 1,
+      "protocolSection.statusModule.overallStatus": 1,
+      "protocolSection.statusModule.studyFirstPostDateStruct": 1,
+      "protocolSection.designModule.phases": 1,
+      "protocolSection.designModule.enrollmentInfo": 1
+    },
+    "sort": [
+      [
+        "protocolSection.statusModule.studyFirstPostDateStruct.date",
+        -1
+      ],
+      [
+        "_id",
+        1
+      ]
+    ],
+    "limit": 20
+  },
+  "documents": [
+    {
+      "_id": "NCT07958743",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "FWD1802 vs Physician's Choice Endocrine Therapy in ER+/HER2- Locally Advanced or Metastatic Breast Cancer With ESR1 Mutation"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-25T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollmentInfo": {
+            "count": 214,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07955051",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "A Trial of KJ-103 in Solid Cancers"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-24T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 133,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07955909",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Compare Treatment Efficacy Between Spot-Marking and Clip-Marking Targeted Axillary Dissection （TAD）Initially Node-positive Breast Cancer Patients After Neoadjuvant Systemic Treatments"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-24T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2",
+            "PHASE3"
+          ],
+          "enrollmentInfo": {
+            "count": 486,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07957820",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "A Study of ZW209 in Participants With Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-24T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ],
+          "enrollmentInfo": {
+            "count": 140,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07946380",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Mesopancreas Excision in Pancreaticoduodenectomy for Pancreatic Ductal Adenocarcinoma"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-18T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "NA"
+          ],
+          "enrollmentInfo": {
+            "count": 110,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07946848",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Phase 2 Study to Evaluate Dose Optimization and Anti-tumor Activity of Atebimetinib in Participants With Advanced or Metastatic NSCLC."
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-18T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 100,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07940881",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "SI-B037-ST-101 in Adult Patients With Advanced/Metastatic Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-17T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ],
+          "enrollmentInfo": {
+            "count": 400,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07941128",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Pragmatic AI-Assisted Lung Cancer Translational Study"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-17T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "NA"
+          ],
+          "enrollmentInfo": {
+            "count": 150,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07942168",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Doxorubicin Plus Dacarbazine Versus Doxorubicin Alone as First-Line Therapy for Metastatic or Recurrent Uterine Leiomyosarcoma"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-17T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 100,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07940179",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Access Study Assessing the Safety of Prostate-specific Membrane Antigen Radioligands for Positron Emission Tomography"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-16T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "NA"
+          ],
+          "enrollmentInfo": {
+            "count": 5000,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07935889",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Advanced Imaging-Guided Standard Versus Dose-Intensified Radiation Therapy for the Treatment of Newly Diagnosed Glioblastoma, SAGA 2.0 Trial"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-13T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollmentInfo": {
+            "count": 292,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07931300",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Multicenter Study of SIS Patch in High-risk Colorectal Anastomosis"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-12T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "NA"
+          ],
+          "enrollmentInfo": {
+            "count": 255,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07932626",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Virtual Reality Education Before CyberKnife Treatment for Prostate Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-12T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "NA"
+          ],
+          "enrollmentInfo": {
+            "count": 100,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07932808",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Naxitamab Enabled Transplant-Free Study in High-Risk Neuroblastoma"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-12T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 101,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07933055",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Phase 1b/2 to Evaluate the Safety, Tolerability, and Efficacy of TXN10128 in Combination With TOPO-I Inhibitor-based Therapies (Irinotecan or TROP2 ADC) in Advanced or Metastatic EGFR Mutated NSCLC"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-12T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 104,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07928167",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Lenvatinib And Stereotactic radiothErapy With pembRolizumab in Metastatic Kidney Cancer Patients"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-10T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 150,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07929415",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Single Versus Double Stapling and Two Purse-String Techniques in Rectal Cancer Surgery"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-10T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "NA"
+          ],
+          "enrollmentInfo": {
+            "count": 124,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07929740",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Bioavailability and Bioequivalence Study of Ziftomenib in Participants With Relapsed/Refractory AML or MDS"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-10T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1"
+          ],
+          "enrollmentInfo": {
+            "count": 126,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07925021",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "A Study of SYS6010 Combined With Enlonstobart in Patients With Previously Systemic Treatment-Naive R/M Nasopharyngeal Carcinoma"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-09T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollmentInfo": {
+            "count": 424,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    },
+    {
+      "_id": "NCT07925190",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "A Study Comparing Mesutoclax + Azacitidine Versus Venetoclax + Azacitidine in Untreated Acute Myeloid Leukemia (AML) Patients"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "studyFirstPostDateStruct": {
+            "date": {
+              "$date": "2026-11-09T00:00:00Z"
+            },
+            "type": "ACTUAL",
+            "datePrecision": "DAY"
+          }
+        },
+        "designModule": {
+          "phases": [
+            "PHASE3"
+          ],
+          "enrollmentInfo": {
+            "count": 318,
+            "type": "ESTIMATED"
+          }
+        }
+      }
+    }
+  ]
+}

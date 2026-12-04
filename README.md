@@ -64,7 +64,8 @@ Tutti i comandi vanno lanciati dalla radice del progetto.
     - `python indexes/measure_indexes.py` (confronto tra scansione naturale forzata e indici disponibili);
     - `python indexes/compare_op2_indexes.py` (confronto diretto ESR vs ERS con rimozione automatica dell'indice temporaneo ERS).
 
-I passi successivi (query e pipeline analitiche) verranno aggiunti qui man mano che vengono scritti.
+12. Eseguire le tre query e le tre pipeline del capitolo 7, con verifica dei risultati:
+    - `python queries/run_queries.py`
 
 ## Fonti dei dati
 Le fonti sono due, entrambe pubbliche e gestite dalla U.S. National Library of Medicine (NLM). La descrizione completa di ogni acquisizione (indirizzi, filtri, date, numero di record e checksum SHA-256 dei file) è in [import/manifest.json](import/manifest.json).
@@ -185,3 +186,17 @@ Su `clinical_trials_db` sono stati creati tre indici aggiuntivi su `studies`, me
 | `idx_op2_ers` *(scartato)* | `studies` | OP2 | `indexes/create_op2_ers_candidate.js` | `explain/op2_confronto_idx_op2_esr.json`, `explain/op2_confronto_idx_op2_ers.json` |
 
 Gli output completi delle statistiche post-indici (`db.stats()` e `coll.stats()` per tutte e tre le collezioni) sono salvati in `explain/db_stats.json`, `explain/coll_stats_studies.json`, `explain/coll_stats_centers.json`, `explain/coll_stats_sponsors.json` e riepilogati in `explain/stats_summary.json` (`96,58 MB` totali di indici su `1.983,76 MB` di storage WiredTiger). L'inventario finale è in `explain/indici_finali.json`.
+
+## Query e aggregation: capitolo 7 (`queries/`)
+
+Dopo caricamento e creazione degli indici, eseguire dalla radice:
+
+```bash
+python queries/run_queries.py
+```
+
+Lo script esegue tre query find (OP2, OP3 e OP4) e tre pipeline aggregate autonome (centri per zona, studi dello sponsor per stato e per fase), senza modificare documenti o indici. Le definizioni sono in `queries/workload.py`; gli output completi e il rapporto dei controlli sono in `queries/results/`.
+
+La prima verifica sul database completo ha superato 12/12 controlli: A1 restituisce 443 centri per 1.925 studi nella zona Boston/United States in reclutamento; A2 e A3 producono rispettivamente 6 gruppi di stato e 6 gruppi di fase sui 302 studi dello sponsor `incyte`. I conteggi per fase deduplicano le fasi all'interno di ciascuno studio e possono sommare a più del totale degli studi distinti.
+
+Per parametri, operatori, stage, risultati e limiti dei controlli vedere [queries/README.md](queries/README.md). Il comando può sovrascrivere soltanto i propri file di risultato; per conservare una nuova esecuzione usare `--out-dir`.

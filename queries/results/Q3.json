@@ -1,0 +1,462 @@
+{
+  "query": {
+    "filter": {
+      "protocolSection.contactsLocationsModule.locations": {
+        "$elemMatch": {
+          "country": "United States",
+          "city": "Boston",
+          "status": "RECRUITING"
+        }
+      }
+    },
+    "projection": {
+      "_id": 1,
+      "protocolSection.identificationModule.briefTitle": 1,
+      "protocolSection.contactsLocationsModule.locations": {
+        "$filter": {
+          "input": "$protocolSection.contactsLocationsModule.locations",
+          "as": "loc",
+          "cond": {
+            "$and": [
+              {
+                "$eq": [
+                  "$$loc.country",
+                  "United States"
+                ]
+              },
+              {
+                "$eq": [
+                  "$$loc.city",
+                  "Boston"
+                ]
+              },
+              {
+                "$eq": [
+                  "$$loc.status",
+                  "RECRUITING"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sort": [
+      [
+        "_id",
+        1
+      ]
+    ],
+    "limit": 20
+  },
+  "documents": [
+    {
+      "_id": "NCT03394365",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "A Phase 3 Study of Tabelecleucel for Participants With Epstein-Barr Virus-Associated Post-Transplant Lymphoproliferative Disease After Failure With Rituximab or Rituximab and Chemotherapy"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "danafarbercancerinstitutebrighamandwomenshospitaladultsandpediatrics|boston|unitedstates",
+              "facility": "Dana Farber Cancer Institute, Brigham and Women's Hospital (Adults and Pediatrics)",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03422367",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "JASPER Early Intervention for Tuberous Sclerosis"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "bostonchildrenshospital|boston|unitedstates",
+              "facility": "Boston Children's Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03433586",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "COMT on Aspirin Platelets Effects (CAPE)"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "brighamandwomenshospital|boston|unitedstates",
+              "facility": "Brigham and Women's Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03435796",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Long-Term Follow-up Protocol for Participants Treated With Gene-Modified T Cells"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "massachusettsgeneralhospitaldanafarbercancerinstitute|boston|unitedstates",
+              "facility": "Massachusetts General Hospital / Dana-Farber Cancer Institute",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03471260",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Ivosidenib and Venetoclax With or Without Azacitidine in Treating Patients With IDH1 Mutated Hematologic Malignancies"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "danafarbercancerinstitute|boston|unitedstates",
+              "facility": "Dana-Farber Cancer Institute",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03473132",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Assessment of Coagulation Factor Levels in Left Ventricular Device (LVAD )Patients Following Temporary Warfarin Reversal With Four Factor Prothrombin Complex Concentrate (4F-PCC)"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "brighamandwomenshospital|boston|unitedstates",
+              "facility": "Brigham and Women's Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03501667",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Testing Pediatric Rheumatology Diagnostic Decision Support in Clinical Use"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "bostonchildrenshospital|boston|unitedstates",
+              "facility": "Boston Children's Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03509961",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "The EndRAD Trial: Eliminating Total Body Irradiation (TBI) for NGS-MRD Negative Children, Adolescents, and Young Adults With B-ALL"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "floatinghospitalforchildrenattuftsmedicalcenter|boston|unitedstates",
+              "facility": "Floating Hospital for Children at Tufts Medical Center",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            },
+            {
+              "centerId": "danafabercancerinstitutebostonchildrenshospital|boston|unitedstates",
+              "facility": "Dana Faber Cancer Institute/ Boston Children's Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03516708",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Epacadostat (INCB024360) Added to Preoperative Chemoradiation in Patients With Locally Advanced Rectal Cancer"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "danafarbercancerinstitute|boston|unitedstates",
+              "facility": "Dana-Farber Cancer Institute",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03524222",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Home Hospital for Suddenly Ill Adults"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "brighamandwomenshospital|boston|unitedstates",
+              "facility": "Brigham and Women's Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            },
+            {
+              "centerId": "brighamandwomensfaulknerhospital|boston|unitedstates",
+              "facility": "Brigham and Women's Faulkner Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03526835",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "A Study of Bispecific Antibody MCLA-158 in Patients With Advanced Solid Tumors"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "massachusettsgeneralhospitaldanafarber|boston|unitedstates",
+              "facility": "Massachusetts General Hospital - Dana Farber",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03529019",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Nutrition in Patient With Critical Limb Ischemia"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "bostonmedicalcenter|boston|unitedstates",
+              "facility": "Boston Medical Center",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03530852",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "A 90 Day, Phase 3,Open Labeled Exploratory Study of RELiZORB"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "bostonchildrenshospital|boston|unitedstates",
+              "facility": "Boston Children's Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03535545",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Preliminary Evaluation of [68Ga]CBP8 in Healthy Individuals, Lung Cancer, and Idiopathic Pulmonary Fibrosis Patients"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "massachusettsgeneralhospital|boston|unitedstates",
+              "facility": "Massachusetts General Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03536312",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Treatment in Thoracic Aortic Aneurysm: Surgery vs Surveillance"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "massachusettsgeneralhospital|boston|unitedstates",
+              "facility": "Massachusetts General Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            },
+            {
+              "centerId": "bethisraeldeaconessmedicalcenter|boston|unitedstates",
+              "facility": "Beth Israel Deaconess Medical Center",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03546374",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Medtronic Terminate AF Study"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "massachusettsgeneralhospital|boston|unitedstates",
+              "facility": "Massachusetts General Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03549559",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Imaging Histone Deacetylase in the Heart"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "massachusettsgeneralhospital|boston|unitedstates",
+              "facility": "Massachusetts General Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03550391",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Stereotactic Radiosurgery Compared With Hippocampal-Avoidant Whole Brain Radiotherapy (HA-WBRT) Plus Memantine for 5 or More Brain Metastases"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "tuftsmedicalcenter|boston|unitedstates",
+              "facility": "Tufts Medical Center",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03561259",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "A Study of Therapeutic Iobenguane (131-I) and Vorinostat for Recurrent or Progressive High-Risk Neuroblastoma Subjects"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "danafarbercancerinstitute|boston|unitedstates",
+              "facility": "Dana-Farber Cancer Institute",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "NCT03564340",
+      "protocolSection": {
+        "identificationModule": {
+          "briefTitle": "Study of REGN4018 (Ubamatamab) Administered Alone or in Combination With Cemiplimab in Adult Patients With Recurrent Ovarian Cancer or Other Recurrent Mucin-16 Expressing (MUC16+) Cancers"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "centerId": "massachusettsgeneralhospital|boston|unitedstates",
+              "facility": "Massachusetts General Hospital",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            },
+            {
+              "centerId": "danafarberharvardcancercenter|boston|unitedstates",
+              "facility": "Dana Farber/Harvard Cancer Center",
+              "city": "Boston",
+              "country": "United States",
+              "status": "RECRUITING"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
