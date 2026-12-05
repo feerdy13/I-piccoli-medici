@@ -80,7 +80,7 @@ Filtri usati, definiti in `import/config.py`:
 | Prima pubblicazione dal 1° gennaio 2018 | `AREA[StudyFirstPostDate]RANGE[2018-01-01,MAX]` | Porta il volume a 4-5 GB, gestibile su un PC |
 | Nessun filtro su età, paese, patologia o stato | — | Servono sia gli studi aperti ai minori sia quelli solo per adulti, per poterli confrontare |
 
-A novembre 2026 questi filtri selezionano 259.037 studi nel registro. Il download del 26 novembre 2026 (dati elaborati da ClinicalTrials.gov il 25 novembre 2026) ha prodotto 4,11 GB di JSON.
+A novembre 2026 questi filtri selezionano 259.037 studi nel registro. Il download del 26 novembre 2026 (dati elaborati da ClinicalTrials.gov il 25 novembre 2026) ha prodotto 4,11 GiB di JSON.
 
 I [termini d'uso](https://clinicaltrials.gov/about-site/terms-conditions) chiedono di citare ClinicalTrials.gov come fonte, di indicare la data in cui ha elaborato i dati (`data_timestamp_utc` nel manifest) e di descrivere le modifiche apportate ai dati (vedi la sezione sulla pulizia).
 
@@ -175,7 +175,7 @@ Tutti gli script usano per impostazione predefinita il database isolato `clinica
 Gli `_id` di `centers` e `sponsors` restano immutabili dopo OP6; eventuali correzioni aggiornano `nameKey` (sponsor) o `aliasKeys` (centri) così OP1 riconosce sia la vecchia sia la nuova grafia senza creare duplicati. Su MongoDB standalone, OP6 aggiorna prima l'anagrafica (fonte di verità) e poi riallinea le copie in `studies` con funzioni `update_many` idempotenti (`sync_center_copies`, `sync_sponsor_copies`), rieseguibili in sicurezza in caso di interruzione.
 
 ## Indici, `explain()` e `stats()` (`indexes/`, `explain/`)
-Su `clinical_trials_db` sono stati creati tre indici aggiuntivi su `studies`, mentre `centers` e `sponsors` mantengono il solo indice automatico `_id_` (usato anche da OP3 e dal `$lookup` di OP4).
+Su `clinical_trials_db` sono stati creati tre indici aggiuntivi su `studies`, mentre `centers` e `sponsors` mantengono il solo indice automatico `_id_` (usato dal `$lookup` di OP4 e dalla lettura dello sponsor in OP5; OP3 usa l'indice `_id_` di `studies`).
 
 | Indice | Collezione | OP | Script | Output `explain()` |
 |---|---|---|---|---|

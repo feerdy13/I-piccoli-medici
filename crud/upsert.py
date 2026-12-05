@@ -11,9 +11,10 @@ Regole esplicite su anagrafiche, campi locali e studi cancellati:
     vengono create solo quelle mancanti;
   - i campi locali derivati (sponsorIds, conditionSearchTerms e stati NOT_REPORTED)
     vengono sempre rigenerati coerentemente dalla rettifica verificata;
-  - il riallineamento richiede la conferma esplicita del revisore (verified_rectification)
-    e, nel caso di studio precedentemente rimosso in OP6, la verifica che il motivo della
-    cancellazione sia stato risolto (deletion_reason_resolved).
+  - il riallineamento viene bloccato se il revisore segnala che la rettifica non è verificata
+    (verified_rectification=False) o, per uno studio rimosso in OP6, che il motivo della
+    cancellazione non è risolto (deletion_reason_resolved=False); se non indicato,
+    entrambe le verifiche si considerano già fatte.
 
 Come si lancia, dalla radice del progetto:
   python crud/upsert.py --demo

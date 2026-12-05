@@ -36,7 +36,7 @@ PAGE_SIZE = 1000  # massimo consentito dall'API
 CT_REQUEST_PAUSE = 1.0  # secondi tra una richiesta e l'altra, per non sovraccaricare il servizio
 
 # Filtro di acquisizione (sintassi Essie, parametro filter.advanced dell'API).
-# Download del 26/11/2026: 259.037 studi, 4,11 GB di JSON.
+# Download del 26/11/2026: 259.037 studi, 4,11 GiB di JSON.
 CT_FILTER_ADVANCED = (
     "AREA[StudyType]INTERVENTIONAL"
     " AND AREA[StudyFirstPostDate]RANGE[2018-01-01,MAX]"
