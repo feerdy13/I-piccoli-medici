@@ -2,7 +2,7 @@
 
 **Gruppo 5:** Ferdinando Paparo (IE22700107), Pasquale Piccolo (IE22700104), Gabriele Pannuto (IE22700110)
 
-Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integrate con il vocabolario medico MeSH. Il database viene usato prima in MongoDB e poi in Neo4j. Le scelte di modellazione, validazione e indicizzazione sono spiegate in [RELAZIONE.md](RELAZIONE.md).
+Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integrate con il vocabolario medico MeSH. Il database viene usato prima in MongoDB e poi in Neo4j. Le scelte di modellazione, validazione, operazioni CRUD, indicizzazione e query sono spiegate in [RELAZIONE.md](RELAZIONE.md).
 
 ## Struttura del progetto
 | Cartella o file | Contenuto |
@@ -186,7 +186,7 @@ Su `clinical_trials_db` sono stati creati tre indici aggiuntivi su `studies`, me
 
 Gli output completi delle statistiche post-indici (`db.stats()` e `coll.stats()` per tutte e tre le collezioni) sono salvati in `explain/db_stats.json`, `explain/coll_stats_studies.json`, `explain/coll_stats_centers.json`, `explain/coll_stats_sponsors.json` e riepilogati in `explain/stats_summary.json` (`96,58 MiB` totali di indici su `1.983,76 MiB` di storage WiredTiger). L'inventario finale è in `explain/indici_finali.json`.
 
-## Query e aggregation: capitolo 7 (`queries/`)
+## Query e aggregation (queries/)
 
 Dopo caricamento e creazione degli indici, eseguire dalla radice:
 

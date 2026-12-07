@@ -56,7 +56,7 @@ def main():
     )
     args = parser.parse_args()
 
-    out_dir = Path(args.out_dir)
+    out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with MongoClient(config.MONGO_URI, serverSelectionTimeoutMS=5000) as client:
@@ -97,7 +97,12 @@ def main():
             "collections": {},
         }
 
-        print(f"Statistiche esportate per {args.db} in {out_dir.relative_to(ROOT).as_posix()}/")
+        try:
+            display_dir = out_dir.relative_to(ROOT).as_posix()
+        except ValueError:
+            display_dir = out_dir.as_posix()
+
+        print(f"Statistiche esportate per {args.db} in {display_dir}/")
         print("-" * 78)
         print(
             f"{'Collezione':<12} {'Documenti':>10} {'Dati (MB)':>11} "
