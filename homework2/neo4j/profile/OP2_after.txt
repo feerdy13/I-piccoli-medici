@@ -1,0 +1,70 @@
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| nctId         | briefTitle                                                                                                                                                                                              | overallStatus | phases               | studyFirstPostDate | enrollmentCount |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| "NCT07958743" | "FWD1802 vs Physician's Choice Endocrine Therapy in ER+/HER2- Locally Advanced or Metastatic Breast Cancer With ESR1 Mutation"                                                                          | "RECRUITING"  | ["PHASE3"]           | 2026-11-25         | 214             |
+| "NCT07955051" | "A Trial of KJ-103 in Solid Cancers"                                                                                                                                                                    | "RECRUITING"  | ["PHASE1", "PHASE2"] | 2026-11-24         | 133             |
+| "NCT07955909" | "Compare Treatment Efficacy Between Spot-Marking and Clip-Marking Targeted Axillary Dissection （TAD）Initially Node-positive Breast Cancer Patients After Neoadjuvant Systemic Treatments"               | "RECRUITING"  | ["PHASE2", "PHASE3"] | 2026-11-24         | 486             |
+| "NCT07957820" | "A Study of ZW209 in Participants With Advanced Solid Tumors"                                                                                                                                           | "RECRUITING"  | ["PHASE1"]           | 2026-11-24         | 140             |
+| "NCT07946380" | "Mesopancreas Excision in Pancreaticoduodenectomy for Pancreatic Ductal Adenocarcinoma"                                                                                                                 | "RECRUITING"  | ["NA"]               | 2026-11-18         | 110             |
+| "NCT07946848" | "Phase 2 Study to Evaluate Dose Optimization and Anti-tumor Activity of Atebimetinib in Participants With Advanced or Metastatic NSCLC."                                                                | "RECRUITING"  | ["PHASE2"]           | 2026-11-18         | 100             |
+| "NCT07940881" | "SI-B037-ST-101 in Adult Patients With Advanced/Metastatic Solid Tumors"                                                                                                                                | "RECRUITING"  | ["PHASE1"]           | 2026-11-17         | 400             |
+| "NCT07941128" | "Pragmatic AI-Assisted Lung Cancer Translational Study"                                                                                                                                                 | "RECRUITING"  | ["NA"]               | 2026-11-17         | 150             |
+| "NCT07942168" | "Doxorubicin Plus Dacarbazine Versus Doxorubicin Alone as First-Line Therapy for Metastatic or Recurrent Uterine Leiomyosarcoma"                                                                        | "RECRUITING"  | ["PHASE2"]           | 2026-11-17         | 100             |
+| "NCT07940179" | "Access Study Assessing the Safety of Prostate-specific Membrane Antigen Radioligands for Positron Emission Tomography"                                                                                 | "RECRUITING"  | ["NA"]               | 2026-11-16         | 5000            |
+| "NCT07935889" | "Advanced Imaging-Guided Standard Versus Dose-Intensified Radiation Therapy for the Treatment of Newly Diagnosed Glioblastoma, SAGA 2.0 Trial"                                                          | "RECRUITING"  | ["PHASE3"]           | 2026-11-13         | 292             |
+| "NCT07931300" | "Multicenter Study of SIS Patch in High-risk Colorectal Anastomosis"                                                                                                                                    | "RECRUITING"  | ["NA"]               | 2026-11-12         | 255             |
+| "NCT07932626" | "Virtual Reality Education Before CyberKnife Treatment for Prostate Cancer"                                                                                                                             | "RECRUITING"  | ["NA"]               | 2026-11-12         | 100             |
+| "NCT07932808" | "Naxitamab Enabled Transplant-Free Study in High-Risk Neuroblastoma"                                                                                                                                    | "RECRUITING"  | ["PHASE2"]           | 2026-11-12         | 101             |
+| "NCT07933055" | "Phase 1b/2 to Evaluate the Safety, Tolerability, and Efficacy of TXN10128 in Combination With TOPO-I Inhibitor-based Therapies (Irinotecan or TROP2 ADC) in Advanced or Metastatic EGFR Mutated NSCLC" | "RECRUITING"  | ["PHASE1", "PHASE2"] | 2026-11-12         | 104             |
+| "NCT07928167" | "Lenvatinib And Stereotactic radiothErapy With pembRolizumab in Metastatic Kidney Cancer Patients"                                                                                                      | "RECRUITING"  | ["PHASE2"]           | 2026-11-10         | 150             |
+| "NCT07929415" | "Single Versus Double Stapling and Two Purse-String Techniques in Rectal Cancer Surgery"                                                                                                                | "RECRUITING"  | ["NA"]               | 2026-11-10         | 124             |
+| "NCT07929740" | "Bioavailability and Bioequivalence Study of Ziftomenib in Participants With Relapsed/Refractory AML or MDS"                                                                                            | "RECRUITING"  | ["PHASE1"]           | 2026-11-10         | 126             |
+| "NCT07925021" | "A Study of SYS6010 Combined With Enlonstobart in Patients With Previously Systemic Treatment-Naive R/M Nasopharyngeal Carcinoma"                                                                       | "RECRUITING"  | ["PHASE3"]           | 2026-11-09         | 424             |
+| "NCT07925190" | "A Study Comparing Mesutoclax + Azacitidine Versus Venetoclax + Azacitidine in Untreated Acute Myeloid Leukemia (AML) Patients"                                                                         | "RECRUITING"  | ["PHASE3"]           | 2026-11-09         | 318             |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------------------+
+| Plan      | Statement   | Version | Planner | Runtime   | Time | DbHits | Rows | Memory (Bytes) |
++-------------------------------------------------------------------------------------------------+
+| "PROFILE" | "READ_ONLY" | "5"     | "COST"  | "SLOTTED" | 63   | 107604 | 20   | 9472           |
++-------------------------------------------------------------------------------------------------+
+
+
+Cypher 5
+
+Planner COST
+
+Runtime SLOTTED
+
+Runtime version 5.26.35
+
++----------------------+----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+------------------------------------+
+| Operator             | Id | Details                                                                                              | Estimated Rows | Rows  | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Ordered by                         |
++----------------------+----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+------------------------------------+
+| +ProduceResults      |  0 | nctId, briefTitle, overallStatus, phases, studyFirstPostDate, enrollmentCount                        |             16 |    20 |       0 |              0 |                    0/0 |                                    |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+                                    |
+| +Projection          |  1 | coalesce(cache[s.phases], $autolist_0) AS phases, cache[s.briefTitle] AS briefTitle,                 |             16 |    20 |       0 |                |                    0/0 |                                    |
+| |                    |    | cache[s.overallStatus] AS overallStatus, cache[s.enrollmentCount] AS enrollmentCount                 |                |       |         |                |                        |                                    |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+                                    |
+| +CacheProperties     |  2 | cache[s.phases], cache[s.briefTitle]                                                                 |             16 |    20 |      40 |                |                    0/0 |                                    |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+                                    |
+| +Skip                |  3 | ($pagina - 1) * 20                                                                                   |             16 |    20 |       0 |                |                    0/0 |                                    |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+                                    |
+| +Top                 |  4 | studyFirstPostDate DESC, nctId ASC LIMIT 20 + ($pagina - 1) * 20                                     |             17 |    20 |       0 |           9392 |                    0/0 | studyFirstPostDate DESC, nctId ASC |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+------------------------------------+
+| +Projection          |  5 | cache[s.studyFirstPostDate] AS studyFirstPostDate, cache[s.nctId] AS nctId                           |             17 |  4939 |       0 |                |                    0/0 |                                    |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+------------------------------------+
+| +CacheProperties     |  6 | cache[s.studyFirstPostDate], cache[s.nctId]                                                          |             17 |  4939 |    9878 |                |                    0/0 |                                    |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+------------------------------------+
+| +Filter              |  7 | ($stato IS NULL OR cache[s.overallStatus] = $stato) AND ($minPartecipanti IS NULL OR cache[s.enrollm |             17 |  4939 |   57056 |                |                    0/0 |                                    |
+| |                    |    | entCount] >= $minPartecipanti) AND s:Studio                                                          |                |       |         |                |                        |                                    |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+------------------------------------+
+| +Expand(All)         |  8 | (t)<-[anon_0:INDICIZZATO_CON]-(s)                                                                    |             27 | 40626 |   40628 |                |                    0/0 |                                    |
+| |                    +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+------------------------------------+
+| +NodeUniqueIndexSeek |  9 | UNIQUE t:TermineMalattia(termine) WHERE termine = $malattia                                          |              1 |     1 |       2 |                |                    0/0 |                                    |
++----------------------+----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+------------------------------------+
+
+Total database accesses: 107604, total allocated memory: 9472
+
+20 rows
+ready to start consuming query after 31 ms, results consumed after another 32 ms
