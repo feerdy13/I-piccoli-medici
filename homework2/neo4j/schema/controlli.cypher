@@ -3,7 +3,8 @@
 // non sa imporre: proprietà obbligatorie, tipi, testi non vuoti, valori ammessi,
 // formato NCT, un solo sponsor principale per studio, un solo arco per coppia di nodi.
 // Attenzione: in Cypher "x IS :: STRING" è vero anche se x manca; per le proprietà
-// obbligatorie serve "IS :: STRING NOT NULL".
+// obbligatorie serve "IS :: STRING NOT NULL" e per liste senza elementi nulli
+// serve "LIST<STRING NOT NULL>".
 MATCH (s:Studio)
 WHERE NOT (
   CASE WHEN s.nctId IS :: STRING NOT NULL THEN s.nctId =~ 'NCT[0-9]{8}' ELSE false END
@@ -15,8 +16,9 @@ WHERE NOT (
            WHEN s.enrollmentCount IS :: INTEGER THEN s.enrollmentCount >= 0
            ELSE false END
   AND CASE WHEN s.phases IS NULL THEN true
-           WHEN s.phases IS :: LIST<STRING> THEN all(f IN s.phases WHERE f IN
-             ['EARLY_PHASE1', 'PHASE1', 'PHASE2', 'PHASE3', 'PHASE4', 'NA'])
+           WHEN s.phases IS :: LIST<STRING NOT NULL> THEN size(s.phases) > 0
+             AND all(f IN s.phases WHERE f IN
+               ['EARLY_PHASE1', 'PHASE1', 'PHASE2', 'PHASE3', 'PHASE4', 'NA'])
            ELSE false END)
 WITH count(s) AS n
 RETURN 'Studio: proprietà, tipi, valori e formato NCT' AS controllo, n AS violazioni
@@ -27,7 +29,7 @@ WITH count(s) AS n
 RETURN 'Studio: un solo sponsor principale' AS controllo, n AS violazioni
 UNION ALL
 MATCH (:Sponsor)-[r:PARTECIPA_A]->(:Studio)
-WHERE NOT CASE WHEN r.ruoli IS :: LIST<STRING> NOT NULL THEN size(r.ruoli) > 0
+WHERE NOT CASE WHEN r.ruoli IS :: LIST<STRING NOT NULL> NOT NULL THEN size(r.ruoli) > 0
                  AND all(x IN r.ruoli WHERE x IN ['LEAD_SPONSOR', 'COLLABORATOR'])
                ELSE false END
 WITH count(r) AS n
@@ -63,8 +65,11 @@ WHERE NOT (
   CASE WHEN c.centerId IS :: STRING NOT NULL THEN trim(c.centerId) <> '' ELSE false END
   AND all(v IN [c.facility, c.city, c.country] WHERE
       CASE WHEN v IS NULL THEN true WHEN v IS :: STRING THEN trim(v) <> '' ELSE false END)
+  AND all(v IN [c.state, c.zip] WHERE v IS NULL OR v IS :: STRING)
   AND CASE WHEN c.geoPoint IS NULL THEN true
            WHEN c.geoPoint IS :: POINT THEN c.geoPoint.srid = 4326
+             AND c.geoPoint.longitude >= -180 AND c.geoPoint.longitude <= 180
+             AND c.geoPoint.latitude >= -90 AND c.geoPoint.latitude <= 90
            ELSE false END)
 WITH count(c) AS n
 RETURN 'Centro: codice, testi e coordinate WGS-84' AS controllo, n AS violazioni
