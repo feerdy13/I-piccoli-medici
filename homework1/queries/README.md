@@ -2,7 +2,7 @@
 
 ## Esecuzione
 
-Dalla radice del progetto, con database completo caricato e MongoDB attivo:
+Dalla radice del repository entrare in `homework1/` con `cd homework1`. Eseguire i comandi seguenti da questa cartella, con MongoDB attivo e il database completo caricato:
 
 ```bash
 source .venv/bin/activate

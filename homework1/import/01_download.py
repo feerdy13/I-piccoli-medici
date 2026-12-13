@@ -28,7 +28,7 @@ File prodotti:
   data/raw/mesh_descriptors.xml       i descrittori MeSH (formato XML)
   import/manifest.json                il registro dell'acquisizione, con una parte per ogni fonte
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python import/01_download.py                 scarica le fonti che mancano
                                                (ClinicalTrials.gov: circa 4 GB in 10 minuti;
                                                MeSH: circa 300 MB)
@@ -92,7 +92,7 @@ def file_info(path):
         while chunk := f.read(1024 * 1024):
             sha.update(chunk)
     return {
-        "file": path.relative_to(config.BASE_DIR).as_posix(),  # percorso dalla radice del progetto
+        "file": path.relative_to(config.BASE_DIR).as_posix(),  # percorso relativo a homework1/
         "byte": path.stat().st_size,
         "sha256": sha.hexdigest(),
     }

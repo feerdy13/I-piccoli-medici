@@ -1,6 +1,6 @@
 from pathlib import Path
 
-# Radice del progetto (calcolata automaticamente ovunque si trovi la cartella)
+# Directory base dell’homework MongoDB, ricavata dalla posizione di questo file
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Cartelle della consegna MongoDB

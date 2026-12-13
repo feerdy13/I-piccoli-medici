@@ -7,7 +7,7 @@ Salva:
   - explain/coll_stats_sponsors.json     output integrale di collStats per sponsors
   - explain/stats_summary.json           riepilogo compatto (documenti, dimensioni dati/indici)
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python indexes/export_stats.py
 """
 import argparse

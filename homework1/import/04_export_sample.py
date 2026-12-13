@@ -14,7 +14,7 @@ File prodotti:
   sample/studies_sample.jsonl    1.000 documenti casuali di studies
   sample/sample_summary.json     riepilogo dell'estrazione (conteggi, dimensioni e SHA-256)
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python import/04_export_sample.py                 esporta 1.000 documenti per collezione
   python import/04_export_sample.py --sovrascrivi   rigenera i file anche se esistono già
 """

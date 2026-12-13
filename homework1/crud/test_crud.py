@@ -9,7 +9,7 @@ File prodotti:
   crud/crud_results.json   rapporto strutturato con dettagli, contatori e controlli
   crud/crud_results.txt    riepilogo leggibile dei casi superati
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python crud/test_crud.py
 """
 import argparse
@@ -942,7 +942,12 @@ def main():
             f"Database completo {common.config.MONGO_DB_NAME} intatto: "
             + ("SI" if prod_untouched else "NO")
         )
-        lines.append(f"Dettagli salvati in {json_path.relative_to(common.PROJECT_ROOT).as_posix()}")
+        display_path = json_path.resolve()
+        try:
+            display_path = display_path.relative_to(common.PROJECT_ROOT)
+        except ValueError:
+            pass  # Per i file esterni a homework1 si mostra il percorso assoluto.
+        lines.append(f"Dettagli salvati in {display_path.as_posix()}")
 
         summary_text = "\n".join(lines) + "\n"
         txt_path.write_text(summary_text, encoding="utf-8")

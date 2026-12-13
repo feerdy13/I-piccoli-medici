@@ -14,7 +14,7 @@ coerenza dei dati duplicati e derivati:
   5. aggiornamento delle condizioni di uno studio con rigenerazione atomica di
      conditionSearchTerms.
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python crud/update.py --demo
 """
 import argparse

@@ -16,7 +16,7 @@ Regole esplicite su anagrafiche, campi locali e studi cancellati:
     cancellazione non è risolto (deletion_reason_resolved=False); se non indicato,
     entrambe le verifiche si considerano già fatte.
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python crud/upsert.py --demo
   python crud/upsert.py --file percorso/rettifica.json --db clinical_trials_crud_test
 """

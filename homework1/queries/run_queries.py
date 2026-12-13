@@ -1,6 +1,6 @@
 """Esegue sei letture reali e verifica i risultati senza modificare MongoDB.
 
-Uso dalla radice: python queries/run_queries.py
+Eseguire dalla cartella homework1/: python queries/run_queries.py
 Scrive definizioni, risultati completi e rapporto nella cartella queries/results/.
 I parametri possono essere modificati tramite --help.
 """

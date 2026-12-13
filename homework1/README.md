@@ -26,7 +26,7 @@ I dati veri e propri stanno nella cartella `data/`, che non è su Git perché pe
 - `data/prova/`: download di prova (vedi sotto).
 
 ## Come eseguire tutto da zero, in ordine
-Dalla radice del repository eseguire cd homework1. Lanciare i comandi seguenti da questa directory.
+Dalla radice del repository eseguire `cd homework1`. Lanciare i comandi seguenti da questa directory.
 
 1. Creare e attivare l'ambiente virtuale Python, poi installare le librerie:
    - `python -m venv .venv`
@@ -188,7 +188,7 @@ Gli output completi delle statistiche post-indici (`db.stats()` e `coll.stats()`
 
 ## Query e aggregation (queries/)
 
-Dopo caricamento e creazione degli indici, eseguire dalla radice:
+Dopo il caricamento e la creazione degli indici, eseguire dalla cartella `homework1/`:
 
 ```bash
 python queries/run_queries.py

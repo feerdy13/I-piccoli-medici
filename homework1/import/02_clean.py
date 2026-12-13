@@ -43,7 +43,7 @@ Legge:   data/raw/clinicaltrials_raw.jsonl
 Scrive:  data/processed/mongo/clinicaltrials_clean.jsonl   gli studi puliti, uno per riga
          import/report_pulizia.json                        cosa è stato tolto o corretto, e i casi da controllare
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python import/02_clean.py
 """
 import json

@@ -42,7 +42,7 @@ Scrive:  le collezioni studies, centers e sponsors del database clinical_trials_
 Prima di lanciarlo servono: le librerie (pip install -r requirements.txt), MongoDB avviato
 (docker compose up -d mongodb) e il file pulito (python import/02_clean.py).
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python import/03_load_mongo.py                 carica tutto in clinical_trials_db
   python import/03_load_mongo.py --sovrascrivi   cancella le tre collezioni e ricarica tutto
   python import/03_load_mongo.py --prova 2000    prova veloce sui primi 2.000 studi, nel database

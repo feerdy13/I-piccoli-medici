@@ -4,7 +4,7 @@ Implementa le quattro letture del workload sul modello a tre collezioni
 (studies, centers, sponsors). Le funzioni build_* espongono filtri e pipeline in forma
 riutilizzabile per le verifiche explain() e le query analitiche.
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python crud/read.py --demo
   python crud/read.py --db clinical_trials_db --op op2 --condition "Neoplasms" --status RECRUITING --min-enrollment 100
   python crud/read.py --db clinical_trials_db --op op3 --nct NCT05750823

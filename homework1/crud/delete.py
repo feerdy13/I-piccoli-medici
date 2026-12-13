@@ -8,7 +8,7 @@ Implementa la cancellazione selettiva nel rispetto delle scelte del modello:
     di un'anagrafica solo se nessun documento in studies la referenzia; in caso contrario
     bloccano l'operazione sollevando ReferentialIntegrityError.
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python crud/delete.py --demo
   python crud/delete.py --db clinical_trials_crud_test --nct NCT99991099
 """

@@ -12,7 +12,7 @@ Regole applicate:
     vengono rimosse per lasciare il database pulito;
   - il database predefinito è clinical_trials_crud_test (mai clinical_trials_db per errore).
 
-Come si lancia, dalla radice del progetto:
+Eseguire dalla cartella homework1/:
   python crud/create.py --demo
   python crud/create.py --file percorso/studio.json --db clinical_trials_crud_test
 """
