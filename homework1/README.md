@@ -26,7 +26,7 @@ I dati veri e propri stanno nella cartella `data/`, che non è su Git perché pe
 - `data/prova/`: download di prova (vedi sotto).
 
 ## Come eseguire tutto da zero, in ordine
-Tutti i comandi vanno lanciati dalla radice del progetto.
+Dalla radice del repository eseguire cd homework1. Lanciare i comandi seguenti da questa directory.
 
 1. Creare e attivare l'ambiente virtuale Python, poi installare le librerie:
    - `python -m venv .venv`
