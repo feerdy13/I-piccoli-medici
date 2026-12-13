@@ -82,4 +82,4 @@ Le query coprono uguaglianza, confronto gte, condizioni combinate, array, proiez
 
 ## Nota per la riflessione sull'AI
 
-Durante la prima prova è emerso un suggerimento tecnico non valido: proiettare `$elemMatch` direttamente sul percorso annidato `protocolSection.contactsLocationsModule.locations`. MongoDB ha restituito codice 31275: «Cannot use $elemMatch projection on a nested field». La proiezione è stata sostituita con `$filter`, mantenendo `$elemMatch` nel predicato. La versione corretta ha superato i controlli reali. Questo è un caso effettivamente osservato, utilizzabile nel capitolo 8 senza inventare un errore dello strumento.
+Durante la prima prova è emerso un suggerimento tecnico non valido: proiettare `$elemMatch` direttamente sul percorso annidato `protocolSection.contactsLocationsModule.locations`. MongoDB ha restituito codice 31275: «Cannot use $elemMatch projection on a nested field». La proiezione è stata sostituita con `$filter`, mantenendo `$elemMatch` nel predicato. La versione corretta ha superato i controlli reali.

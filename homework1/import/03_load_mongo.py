@@ -277,7 +277,7 @@ def build_study(study, centers, sponsors, stats):
     stats["partecipazioni senza stato (NOT_REPORTED)"] += sum(
         1 for participation in contacts["locations"] if participation["status"] == NOT_REPORTED)
 
-    # Campi derivati, subito dopo _id come nell'esempio del capitolo 3; poi tutto lo studio
+    # Campi derivati, subito dopo _id; poi tutto lo studio
     terms = search_terms(study)
     if not terms:
         stats["studi senza termini di ricerca delle malattie"] += 1

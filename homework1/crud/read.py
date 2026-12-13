@@ -341,7 +341,7 @@ def read_op5_sponsor_overview(db, sponsor_id, *, studies_limit=None):
 
 
 def _run_demo(db):
-    """Esegue OP2–OP5 sui dati sintetici già inseriti in clinical_trials_crud_test da Step 2."""
+    """Esegue OP2–OP5 sui dati sintetici presenti in clinical_trials_crud_test."""
     op2_all = read_op2_search_studies(db, "Hypopigmentation", status="RECRUITING")
     op2_filtered = read_op2_search_studies(
         db, "Hypopigmentation", status="RECRUITING", min_enrollment=100
