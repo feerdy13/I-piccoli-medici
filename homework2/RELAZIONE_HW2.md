@@ -110,7 +110,7 @@
 
 **Vincoli definiti:** Quattro vincoli di unicità in [`homework2/neo4j/schema/vincoli.cypher`](neo4j/schema/vincoli.cypher) su `Studio.nctId`, `Centro.centerId`, `Sponsor.sponsorId` e `TermineMalattia.termine` (ciascuno crea un indice `RANGE`).
 
-**Cosa garantiva `$jsonSchema` e ora non è più garantito, e come lo si compensa:** Presenza, tipi, valori ammessi, coordinate e formato degli ID non sono vincolati in Neo4j 5 Community; si compensano importando dati già validati ed eseguendo gli 8 audit post-import in [`homework2/neo4j/schema/controlli.cypher`](neo4j/schema/controlli.cypher) (0 violazioni), che controllano anche unicità degli archi e sponsor principale unico.
+**Cosa garantiva `$jsonSchema` e ora non è più garantito, e come lo si compensa:** Presenza, tipi, valori ammessi, coordinate e formato degli ID non sono vincolati in Neo4j 5 Community; l'import parte da dati già validati e gli 8 audit post-import verificano le regole elencate in [`homework2/neo4j/schema/controlli.cypher`](neo4j/schema/controlli.cypher) (unicità degli archi, sponsor principale unico e proprietà attese), con 0 violazioni nella prova.
 
 | Indice | OP che lo usano | Neo4j Operatore prima → dopo | db hits prima → dopo | ms prima → dopo | File PROFILE |
 |---|---|---|---:|---:|---|
@@ -158,7 +158,7 @@ Il documento MongoDB è adatto alla lettura della scheda completa di uno studio.
 
 ### Prestazioni delle query
 
-Nelle esecuzioni con indici, gli `explain` consegnati in HW1 riportano 5, 173 e 30 ms per OP2, OP4 e OP5 (intera pipeline). I `PROFILE` Neo4j riportano rispettivamente 63, 125 e 65 ms, oltre a 32 ms per OP7. Per OP4 e OP5 i documenti esaminati da MongoDB riguardano il solo cursore iniziale; inoltre sono misure puntuali e documenti esaminati e DB hits misurano attività diverse. Il confronto prima e dopo entro ciascun motore rende più chiaro l'effetto degli indici: in Neo4j l'indice composto di OP4 riduce i DB hits da 960.758 a 45.939, mantenendo 443 centri finali.
+Negli `explain` MongoDB con indici, OP2 riporta 5 ms. Per OP4 e OP5, la sezione `$cursor` riporta rispettivamente 173 e 30 ms e i documenti esaminati dallo stadio di accesso agli studi. I `PROFILE` Neo4j riportano 63, 125 e 65 ms per le tre query, oltre a 32 ms per OP7. Sono misure puntuali; documenti esaminati e DB hits descrivono attività diverse. Il confronto prima e dopo entro ciascun motore rende più chiaro l'effetto degli indici: in Neo4j l'indice composto di OP4 riduce i DB hits da 960.758 a 45.939, mantenendo 443 centri finali.
 
 ### Un'idea diffusa smentita o ridimensionata dai nostri dati
 
@@ -166,8 +166,8 @@ Si ritiene spesso che nei grafi gli indici sui nodi siano secondari; invece anch
 
 ## 7. Riflessione critica e uso dell'AI (max 250 parole)
 
-**Parti in cui è stata usata l'AI:** Abbiamo usato l'AI generativa per preparare una prima versione del diagramma, discutere quali proprietà includere rispetto al workload, confrontare l'equivalenza tra query MongoDB e Cypher e rivedere la coerenza della relazione. Abbiamo verificato ogni proposta eseguendo lo script di importazione, le query e i piani `PROFILE` sui due database.
+**Parti in cui è stata usata l'AI:** Abbiamo usato l'AI generativa per preparare una prima versione del diagramma, discutere quali proprietà includere rispetto al workload, confrontare l'equivalenza tra query MongoDB e Cypher e rivedere la coerenza della relazione. Abbiamo verificato ogni proposta eseguendo lo script di importazione e le query, confrontando i piani `explain` in MongoDB e `PROFILE` in Neo4j.
 
-**Un suggerimento rifiutato e perché:** L'AI aveva proposto di includere `enrollmentType` in `Studio` e `aliasKeys` in `Sponsor`, per avvicinare il grafo ai dati disponibili in MongoDB. Il tipo di arruolamento compare nell'output di OP2 in HW1, ma il workload di HW2 richiede il numero di partecipanti. In HW1 `aliasKeys` riguarda peraltro la riconciliazione dei centri dopo OP6 (gli sponsor usano `nameKey`), mentre OP5 e OP8 individuano lo sponsor tramite `sponsorId`. Abbiamo quindi rimosso entrambe le proprietà dal diagramma per allinearlo ai campi importati e utilizzati in HW2.
+**Un suggerimento rifiutato e perché:** L'AI aveva proposto di includere `enrollmentType` in `Studio` e `aliasKeys` in `Sponsor`, per avvicinare il grafo ai dati disponibili in MongoDB. Il tipo di arruolamento compare nell'output di OP2 in HW1, ma il workload di HW2 richiede il numero di partecipanti. In HW1 `aliasKeys` può conservare chiavi precedenti dopo una correzione anagrafica, anche per gli sponsor; in HW2, OP5 e OP8 individuano lo sponsor tramite `sponsorId`. Abbiamo quindi rimosso entrambe le proprietà dal diagramma per allinearlo ai campi importati e utilizzati in HW2.
 
 **Cosa cambieremmo nel modello MongoDB dell'homework 1:** Ridurremmo le copie sintetiche delle anagrafiche negli studi. Per i centri conserveremmo il riferimento, lo stato della partecipazione e i campi geografici usati per filtrare OP4. Per gli sponsor conserveremmo i riferimenti e i ruoli, leggendo nome e classe dall'anagrafica quando servono. Questo ridurrebbe gli aggiornamenti da propagare dopo una correzione. Prima di adottare la modifica, misureremmo il costo dei recuperi aggiuntivi.

@@ -9,7 +9,7 @@
 **Applicazione e attori:** L'applicazione aiuta i medici a individuare studi clinici per i pazienti consultando studi, centri e sponsor. I revisori curano acquisizione, correzione e cancellazione dei dati.
 
 **Flusso delle operazioni:**
-1. Caricamento iniziale: acquisizione, rimozione dei dati personali e caricamento.
+1. Caricamento iniziale: acquisizione, rimozione dei dati personali individuati dal preprocessing e caricamento.
 2. Inserimento mensile: acquisizione dei nuovi studi.
 3. Revisione: correzione di anomalie e rimozione di record dopo verifica.
 4. Riallineamento: recepimento delle rettifiche ufficiali verificando le correzioni locali.
@@ -30,7 +30,7 @@ R indica una lettura, W una scrittura; A, M e B indicano frequenza stimata alta,
 
 ## 2. Modellazione (max 120 parole per relazione)
 
-Il modello comprende tre collezioni (`studies`, `centers`, `sponsors`) con `_id` immutabili (`aliasKeys` per centri e `nameKey` per sponsor gestiscono le correzioni in OP6) e stato locale `NOT_REPORTED` se assente.
+Il modello comprende tre collezioni (`studies`, `centers`, `sponsors`) con `_id` immutabili (`nameKey` e `aliasKeys` gestiscono le correzioni in OP6) e stato locale `NOT_REPORTED` se assente.
 
 **Relazione 1: Studio–Centro clinico**
 - **Cardinalità:** N:M: uno studio coinvolge più centri; un centro partecipa a più studi.
@@ -196,7 +196,7 @@ Validatori `$jsonSchema` (`strict`, `error`) in [`studies.validator.json`](schem
 
 ## 5. Indici (max 100 parole per indice)
 
-Misure `explain("executionStats")` sui 259.037 documenti di `studies` (script in `homework1/indexes/`, output e inventario [`indici_finali.json`](explain/indici_finali.json) in `homework1/explain/`; 65,04 MiB per i 3 indici aggiuntivi; OP3 e `$lookup` usano `_id_`).
+Misure `explain("executionStats")` sui 259.037 documenti di `studies` (script in `homework1/indexes/`, output e inventario [`indici_finali.json`](explain/indici_finali.json) in `homework1/explain/`; 65,04 MiB per i 3 indici aggiuntivi; OP3 e `$lookup` usano `_id_`). Per OP4 e OP5, `nReturned`, `docsExamined`, `keysExamined` e `ms` provengono dalla sezione `$cursor` dell'explain su `studies`; in OP4 i 1.925 studi selezionati producono 443 centri distinti.
 
 | Indice | OP servite | Stage prima → dopo | docsExamined prima → dopo | keysExamined | nReturned | ms prima → dopo | File explain |
 |---|---|---|---|---|---|---|---|
