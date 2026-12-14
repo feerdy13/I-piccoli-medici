@@ -1,7 +1,6 @@
 // Controlli da eseguire dopo l'import: ogni riga deve dare 0 violazioni.
-// Sostituiscono le regole dei validatori $jsonSchema di HW1 che Neo4j 5 Community
-// non sa imporre: proprietà obbligatorie, tipi, testi non vuoti, valori ammessi,
-// formato NCT, un solo sponsor principale per studio, un solo arco per coppia di nodi.
+// Verificano proprietà obbligatorie, tipi, testi non vuoti, valori ammessi,
+// formato NCT, uno sponsor principale per studio e archi unici per tipo e coppia.
 // Attenzione: in Cypher "x IS :: STRING" è vero anche se x manca; per le proprietà
 // obbligatorie serve "IS :: STRING NOT NULL" e per liste senza elementi nulli
 // serve "LIST<STRING NOT NULL>".
