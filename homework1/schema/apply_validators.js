@@ -1,4 +1,4 @@
-// Eseguire con mongosh. Il database di prova e' il valore predefinito.
+// Applica i validatori $jsonSchema (strict, error) a studies, centers e sponsors. Il database di prova e' il valore predefinito.
 const fs = require('fs');
 const path = require('path');
 const schemaDirectory = process.env.DBMS_SCHEMA_DIR || path.resolve('schema');

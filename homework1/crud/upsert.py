@@ -15,10 +15,6 @@ Regole esplicite su anagrafiche, campi locali e studi cancellati:
     (verified_rectification=False) o, per uno studio rimosso in OP6, che il motivo della
     cancellazione non è risolto (deletion_reason_resolved=False); se non indicato,
     entrambe le verifiche si considerano già fatte.
-
-Eseguire dalla cartella homework1/:
-  python crud/upsert.py --demo
-  python crud/upsert.py --file percorso/rettifica.json --db clinical_trials_crud_test
 """
 import argparse
 import json

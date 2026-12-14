@@ -4,7 +4,6 @@
 // Come la pipeline MongoDB di HW1, riceve paese e città senza spazi ai lati e la malattia
 //   già normalizzata come in OP2.
 // Misure, come in HW1: paese 'United States', citta 'Boston', malattia null.
-//   cypher-shell -P "{paese: 'United States', citta: 'Boston', malattia: null}" -f OP4.cypher
 MATCH (c:Centro {country: $paese, city: $citta})
       <-[sede:SI_SVOLGE_PRESSO {stato: 'RECRUITING'}]-(s:Studio)
 WHERE $malattia IS NULL

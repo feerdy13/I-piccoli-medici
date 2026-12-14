@@ -13,9 +13,6 @@ coerenza dei dati duplicati e derivati:
      atomica di sponsorIds;
   5. aggiornamento delle condizioni di uno studio con rigenerazione atomica di
      conditionSearchTerms.
-
-Eseguire dalla cartella homework1/:
-  python crud/update.py --demo
 """
 import argparse
 import copy

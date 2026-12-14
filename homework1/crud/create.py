@@ -11,10 +11,6 @@ Regole applicate:
     le eventuali anagrafiche appena create in questa chiamata e non usate da altri studi
     vengono rimosse per lasciare il database pulito;
   - il database predefinito è clinical_trials_crud_test (mai clinical_trials_db per errore).
-
-Eseguire dalla cartella homework1/:
-  python crud/create.py --demo
-  python crud/create.py --file percorso/studio.json --db clinical_trials_crud_test
 """
 import argparse
 import json

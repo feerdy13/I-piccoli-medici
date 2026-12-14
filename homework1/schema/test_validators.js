@@ -1,4 +1,4 @@
-// Eseguire con mongosh sul database di prova dopo apply_validators.js.
+// Prova i validatori $jsonSchema sul database di prova con inserimenti validi e non validi e salva gli esiti in JSON.
 const fs = require('fs');
 
 const databaseName = process.env.DBMS_DB || 'clinical_trials_validation_test';

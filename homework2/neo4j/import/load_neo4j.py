@@ -24,17 +24,6 @@ Regole della trasformazione:
     come nella pipeline OP5 di HW1; uno sponsor ripetuto nello studio dà un solo arco;
   - gli altri campi degli studi restano solo in MongoDB.
 MERGE rende l'import ripetibile: rilanciato sugli stessi dati non crea doppioni.
-
-Prima di lanciarlo servono: le librerie (pip install -r homework2/requirements.txt),
-MongoDB con HW1 caricato, Neo4j avviato (servizio neo4j di homework1/docker-compose.yml)
-e la password di Neo4j nella variabile NEO4J_PASSWORD (in PowerShell:
-$env:NEO4J_PASSWORD = "...").
-Variabili facoltative: MONGO_URI (mongodb://localhost:27017), MONGO_DB (clinical_trials_db),
-NEO4J_URI (bolt://localhost:7687), NEO4J_USER (neo4j), NEO4J_DATABASE (neo4j).
-
-Come si lancia, dalla radice del repository:
-  python homework2/neo4j/import/load_neo4j.py            importa (o completa) il grafo
-  python homework2/neo4j/import/load_neo4j.py --svuota   cancella nodi e archi, poi importa
 Esce con codice 1 se un conteggio del grafo non coincide con quello atteso.
 """
 import argparse

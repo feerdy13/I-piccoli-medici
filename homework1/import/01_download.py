@@ -28,14 +28,6 @@ File prodotti:
   data/raw/mesh_descriptors.xml       i descrittori MeSH (formato XML)
   import/manifest.json                il registro dell'acquisizione, con una parte per ogni fonte
 
-Eseguire dalla cartella homework1/:
-  python import/01_download.py                 scarica le fonti che mancano
-                                               (ClinicalTrials.gov: circa 4 GB in 10 minuti;
-                                               MeSH: circa 300 MB)
-  python import/01_download.py --sovrascrivi   rifà il download di tutte e due le fonti
-  python import/01_download.py --prova 2000    prova veloce: solo 2.000 studi di ClinicalTrials.gov,
-                                               salvati in data/prova/ (MeSH non viene scaricato)
-
 Documentazione:
   API di ClinicalTrials.gov: https://clinicaltrials.gov/data-api/api
   Download di MeSH:          https://www.nlm.nih.gov/databases/download/mesh.html

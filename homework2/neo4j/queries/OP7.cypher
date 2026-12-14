@@ -5,7 +5,6 @@
 // una visita in ampiezza (VarLengthExpand(Pruning,BFS)), senza elencare tutti i cammini.
 // Parametri: nct (studio di partenza), pagina (da 1, 20 studi per pagina).
 // Casi di verifica (homework2/mongodb/README.md): NCT03392025 e NCT05750823.
-//   cypher-shell -P "{nct: 'NCT03392025', pagina: 1}" -f OP7.cypher
 MATCH (s:Studio {nctId: $nct})
 MATCH p = (s)-[:SI_SVOLGE_PRESSO*1..4]-(altro:Studio)
 WHERE altro <> s

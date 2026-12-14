@@ -35,14 +35,14 @@ Tutti i comandi vanno lanciati dalla **radice del repository**, con il database 
 
 ```powershell
 .venv\Scripts\activate
-pip install neo4j pymongo tqdm
+pip install -r homework2/requirements.txt
 ```
 
 **macOS / Linux (bash/zsh):**
 
 ```bash
 source .venv/bin/activate
-pip install neo4j pymongo tqdm
+pip install -r homework2/requirements.txt
 ```
 
 ### 2. Avviare MongoDB e Neo4j
@@ -71,6 +71,26 @@ $env:NEO4J_PASSWORD = "clinicaltrials2026"
 ```bash
 NEO4J_PASSWORD=clinicaltrials2026 .venv/bin/python homework2/neo4j/import/load_neo4j.py --svuota
 ```
+
+Con `--svuota` lo script cancella tutti i nodi e gli archi prima di importare. Senza `--svuota`
+importa il grafo, o completa un import già iniziato, senza cancellare niente.
+
+**Windows (PowerShell):**
+
+```powershell
+$env:NEO4J_PASSWORD = "clinicaltrials2026"
+.venv\Scripts\python homework2/neo4j/import/load_neo4j.py
+```
+
+**macOS / Linux (bash/zsh):**
+
+```bash
+NEO4J_PASSWORD=clinicaltrials2026 .venv/bin/python homework2/neo4j/import/load_neo4j.py
+```
+
+Variabili d'ambiente facoltative, con il valore predefinito: `MONGO_URI` (`mongodb://localhost:27017`),
+`MONGO_DB` (`clinical_trials_db`), `NEO4J_URI` (`bolt://localhost:7687`), `NEO4J_USER` (`neo4j`),
+`NEO4J_DATABASE` (`neo4j`).
 
 Al termine lo script verifica automaticamente i conteggi di nodi e relazioni rispetto a MongoDB
 (259.037 `Studio`, 457.361 `Centro`, 59.391 `Sponsor`, 78.807 `TermineMalattia`,

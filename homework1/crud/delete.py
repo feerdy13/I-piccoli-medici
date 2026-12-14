@@ -7,10 +7,6 @@ Implementa la cancellazione selettiva nel rispetto delle scelte del modello:
   - delete_center(db, center_id) e delete_sponsor(db, sponsor_id): consentono la rimozione
     di un'anagrafica solo se nessun documento in studies la referenzia; in caso contrario
     bloccano l'operazione sollevando ReferentialIntegrityError.
-
-Eseguire dalla cartella homework1/:
-  python crud/delete.py --demo
-  python crud/delete.py --db clinical_trials_crud_test --nct NCT99991099
 """
 import argparse
 import json

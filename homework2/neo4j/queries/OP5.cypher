@@ -5,7 +5,6 @@
 // Parametri: sponsor (sponsorId, senza spazi ai lati come nella pipeline MongoDB di HW1).
 // Zero righe se lo sponsor non esiste.
 // Misure, come in HW1: sponsor 'incyte'.
-//   cypher-shell -P "{sponsor: 'incyte'}" -f OP5.cypher
 MATCH (sp:Sponsor {sponsorId: $sponsor})
 CALL (sp) {
   MATCH (sp)-[p:PARTECIPA_A]->(s:Studio)

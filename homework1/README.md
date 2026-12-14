@@ -43,10 +43,11 @@ Dalla radice del repository eseguire `cd homework1`. Lanciare i comandi seguenti
    - `docker exec -e DBMS_DB=clinical_trials_validation_test -e DBMS_RESULTS_PATH=/tmp/dbms-schema/validation_results.json clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/test_validators.js > schema/validation_results.txt`
 6. Caricare il database completo in MongoDB (circa 8 minuti). Lo script crea da solo le collezioni `studies`, `centers` e `sponsors` con i validatori attivi (il passo 5 serve solo per i test), carica gli studi, controlla il risultato e scrive `import/report_caricamento.json`:
    - `python import/03_load_mongo.py`
-   - per una prova veloce sui primi 2.000 studi, nel database a parte `clinical_trials_db_prova`: `python import/03_load_mongo.py --prova 2000`
+   - per una prova veloce sui primi 2.000 studi, nel database a parte `clinical_trials_db_prova` (il rapporto va in `data/prova/`): `python import/03_load_mongo.py --prova 2000`
    - per ricaricare da capo un database che contiene già dati: `python import/03_load_mongo.py --sovrascrivi`
 7. Esportare in `sample/` un campione casuale di 1.000 documenti per collezione (`$sample`, formato Extended JSON Lines) e il riepilogo `sample/sample_summary.json`:
    - `python import/04_export_sample.py`
+   - per rigenerare i file anche se esistono già: `python import/04_export_sample.py --sovrascrivi`
 8. Eseguire la suite di verifica delle operazioni CRUD sul database dedicato `clinical_trials_crud_test` (lascia intatto `clinical_trials_db` e salva gli esiti in `crud/crud_results.json` e `crud/crud_results.txt`):
    - `python crud/test_crud.py`
 9. Creare i 3 indici definitivi su `clinical_trials_db` (non eseguire `create_op2_ers_candidate.js` nella configurazione finale):
@@ -166,9 +167,15 @@ Le operazioni applicative del workload (OP1–OP6) sono implementate in Python c
 | `crud/test_crud.py` | Suite di 15 prove end-to-end (inclusi interruzione simulata, recupero e riesecuzione idempotente) | OP1–OP6 |
 
 ### Database di prova e comandi principali
-Tutti gli script usano per impostazione predefinita il database isolato `clinical_trials_crud_test` (selezionabile con `--db`) e bloccano i comandi distruttivi o dimostrativi sul database completo `clinical_trials_db`:
+I comandi seguenti vanno lanciati dalla cartella `homework1/`. Tutti gli script usano per impostazione predefinita il database isolato `clinical_trials_crud_test` (selezionabile con `--db`) e bloccano i comandi distruttivi o dimostrativi sul database completo `clinical_trials_db`:
 - `python crud/test_crud.py`: esegue tutti i 15 test da zero e salva `crud/crud_results.json` e `crud/crud_results.txt`;
 - `python crud/create.py --demo`, `python crud/upsert.py --demo`, `python crud/update.py --demo`, `python crud/delete.py --demo`, `python crud/read.py --demo`: verifiche rapide dei singoli moduli su `clinical_trials_crud_test`;
+- `python crud/create.py --file percorso/studio.json --db clinical_trials_crud_test`: inserisce gli studi contenuti in un file JSON o JSONL;
+- `python crud/upsert.py --file percorso/rettifica.json --db clinical_trials_crud_test`: riallinea lo studio rettificato contenuto in un file JSON;
+- `python crud/delete.py --db clinical_trials_crud_test --nct NCT99991099`: cancella lo studio con il codice NCT indicato;
+- `python crud/read.py --db clinical_trials_db --op op2 --condition "Neoplasms" --status RECRUITING --min-enrollment 100`: esempio di lettura di OP2 (sola consultazione) sul database completo;
+- `python crud/read.py --db clinical_trials_db --op op3 --nct NCT05750823`: esempio di lettura di OP3 (sola consultazione) sul database completo;
+- `python crud/read.py --db clinical_trials_db --op op4 --country Italy --city Milano --condition Vitiligo`: esempio di lettura di OP4 (sola consultazione) sul database completo;
 - `python crud/read.py --db clinical_trials_db --op op5 --sponsor incyte --limit 5`: esempio di lettura (sola consultazione) sul database completo.
 
 ### Coerenza dei dati duplicati

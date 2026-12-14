@@ -8,9 +8,6 @@ idempotente) e i controlli di coerenza prima/dopo su riferimenti, copie e campi 
 File prodotti:
   crud/crud_results.json   rapporto strutturato con dettagli, contatori e controlli
   crud/crud_results.txt    riepilogo leggibile dei casi superati
-
-Eseguire dalla cartella homework1/:
-  python crud/test_crud.py
 """
 import argparse
 import copy

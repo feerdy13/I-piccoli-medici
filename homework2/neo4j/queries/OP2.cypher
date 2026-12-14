@@ -3,7 +3,6 @@
 //   soglia), pagina (da 1). Come la query MongoDB di HW1, riceve il termine già normalizzato
 //   (minuscolo, spazi singoli: normalize_condition_term in homework1/crud/read.py).
 // Misure, come in HW1: malattia 'neoplasms', stato 'RECRUITING', minPartecipanti 100, pagina 1.
-//   cypher-shell -P "{malattia: 'neoplasms', stato: 'RECRUITING', minPartecipanti: 100, pagina: 1}" -f OP2.cypher
 MATCH (t:TermineMalattia {termine: $malattia})<-[:INDICIZZATO_CON]-(s:Studio)
 WHERE ($stato IS NULL OR s.overallStatus = $stato)
   AND ($minPartecipanti IS NULL OR s.enrollmentCount >= $minPartecipanti)

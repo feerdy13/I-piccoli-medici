@@ -4,7 +4,6 @@
 // non esiste o se nessun cammino rispetta il limite.
 // Casi di verifica (homework2/mongodb/README.md): incyte-stanforduniversity (2 archi),
 //   incyte-oregonmedicalresearchcenter (4 archi).
-//   cypher-shell -P "{partenza: 'incyte', arrivo: 'stanforduniversity'}" -f OP8.cypher
 MATCH (da:Sponsor {sponsorId: $partenza}), (a:Sponsor {sponsorId: $arrivo})
 WHERE da <> a
 MATCH p = shortestPath((da)-[:PARTECIPA_A*..4]-(a))
