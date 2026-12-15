@@ -852,7 +852,7 @@ def run_suite(db):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Esegue la suite di test CRUD (capitolo 5).")
+    parser = argparse.ArgumentParser(description="Esegue la suite di test CRUD (sezione 4).")
     parser.add_argument(
         "--db",
         default=common.DEFAULT_CRUD_DB,

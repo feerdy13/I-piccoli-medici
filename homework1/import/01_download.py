@@ -344,6 +344,8 @@ def main():
     parser.add_argument("--sovrascrivi", action="store_true",
                         help="rifà il download anche se i dati grezzi ci sono già")
     args = parser.parse_args()
+    if args.prova is not None and args.prova < 1:
+        parser.error("--prova vuole un numero di studi maggiore di zero")
     is_test = args.prova is not None
 
     # Dove salvare: il download vero va in data/raw/ e il manifest in import/.
@@ -351,25 +353,25 @@ def main():
     out_dir = config.TEST_DIR if is_test else config.RAW_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = (out_dir / config.MANIFEST_PATH.name) if is_test else config.MANIFEST_PATH
-    session = make_session()
 
-    # Fonte 1: ClinicalTrials.gov. Se gli studi ci sono già, la fonte viene saltata.
-    # Le prove invece si possono ripetere quante volte si vuole.
-    studies_path = out_dir / config.RAW_STUDIES_JSONL.name
-    if studies_path.exists() and not is_test and not args.sovrascrivi:
-        print(f"ClinicalTrials.gov: {studies_path} c'è già, lo salto. Per rifarlo usa --sovrascrivi.")
-    else:
-        download_clinicaltrials(session, out_dir, manifest_path, args.prova)
+    with make_session() as session:
+        # Fonte 1: ClinicalTrials.gov. Se gli studi ci sono già, la fonte viene saltata.
+        # Le prove invece si possono ripetere quante volte si vuole.
+        studies_path = out_dir / config.RAW_STUDIES_JSONL.name
+        if studies_path.exists() and not is_test and not args.sovrascrivi:
+            print(f"ClinicalTrials.gov: {studies_path} c'è già, lo salto. Per rifarlo usa --sovrascrivi.")
+        else:
+            download_clinicaltrials(session, out_dir, manifest_path, args.prova)
 
-    # Fonte 2: MeSH. Nelle prove non viene scaricato, perché la prova serve solo a
-    # controllare in fretta il download degli studi.
-    mesh_path = out_dir / config.RAW_MESH_XML.name
-    if is_test:
-        print("MeSH: nelle prove non viene scaricato.")
-    elif mesh_path.exists() and not args.sovrascrivi:
-        print(f"MeSH: {mesh_path} c'è già, lo salto. Per rifarlo usa --sovrascrivi.")
-    else:
-        download_mesh(session, out_dir, manifest_path)
+        # Fonte 2: MeSH. Nelle prove non viene scaricato, perché la prova serve solo a
+        # controllare in fretta il download degli studi.
+        mesh_path = out_dir / config.RAW_MESH_XML.name
+        if is_test:
+            print("MeSH: nelle prove non viene scaricato.")
+        elif mesh_path.exists() and not args.sovrascrivi:
+            print(f"MeSH: {mesh_path} c'è già, lo salto. Per rifarlo usa --sovrascrivi.")
+        else:
+            download_mesh(session, out_dir, manifest_path)
 
 
 if __name__ == "__main__":

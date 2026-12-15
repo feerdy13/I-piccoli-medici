@@ -335,6 +335,19 @@ def read_op5_sponsor_overview(db, sponsor_id, *, studies_limit=None):
 
 def _run_demo(db):
     """Esegue OP2–OP5 sui dati sintetici presenti in clinical_trials_crud_test."""
+    if db.name == common.config.MONGO_DB_NAME:
+        sys.exit("Errore: --demo non può essere eseguito sul database completo.")
+    if not set(common.COLLECTIONS).issubset(set(db.list_collection_names())):
+        common.reset_test_database(db)
+    common.assert_validators_active(db)
+
+    if db.studies.find_one({"_id": "NCT99991001"}, {"_id": 1}) is None:
+        try:
+            from crud.create import _demo_study, create_study
+        except ImportError:
+            from create import _demo_study, create_study
+        create_study(db, _demo_study("NCT99991001"))
+
     op2_all = read_op2_search_studies(db, "Hypopigmentation", status="RECRUITING")
     op2_filtered = read_op2_search_studies(
         db, "Hypopigmentation", status="RECRUITING", min_enrollment=100

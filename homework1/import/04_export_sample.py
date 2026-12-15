@@ -129,37 +129,37 @@ def main():
             "Per rigenerarli usa --sovrascrivi."
         )
 
-    client = MongoClient(config.MONGO_URI, serverSelectionTimeoutMS=5000)
-    client.admin.command("ping")
-    db = client[config.MONGO_DB_NAME]
+    with MongoClient(config.MONGO_URI, serverSelectionTimeoutMS=5000) as client:
+        client.admin.command("ping")
+        db = client[config.MONGO_DB_NAME]
 
-    started = now()
-    summary = {
-        "eseguito": {"inizio": started, "fine": None},
-        "script": "import/04_export_sample.py",
-        "database": config.MONGO_DB_NAME,
-        "dimensione_richiesta": args.dimensione,
-        "formato": "Extended JSON Lines (RELAXED_JSON_OPTIONS)",
-        "collezioni": {},
-    }
+        started = now()
+        summary = {
+            "eseguito": {"inizio": started, "fine": None},
+            "script": "import/04_export_sample.py",
+            "database": config.MONGO_DB_NAME,
+            "dimensione_richiesta": args.dimensione,
+            "formato": "Extended JSON Lines (RELAXED_JSON_OPTIONS)",
+            "collezioni": {},
+        }
 
-    print(f"Esporto {args.dimensione} documenti casuali per collezione da {config.MONGO_DB_NAME}")
-    for name in COLLECTIONS:
-        info = export_collection(db[name], out_paths[name], args.dimensione)
-        summary["collezioni"][name] = info
-        print(
-            f"  {name:<10} {info['documenti_esportati']:>5} / {info['documenti_totali_collezione']:>6} "
-            f"-> {info['file']} ({info['mb']:.2f} MB)"
-        )
-        if info["byte"] > GITHUB_WARN_BYTES:
+        print(f"Esporto {args.dimensione} documenti casuali per collezione da {config.MONGO_DB_NAME}")
+        for name in COLLECTIONS:
+            info = export_collection(db[name], out_paths[name], args.dimensione)
+            summary["collezioni"][name] = info
             print(
-                f"  Attenzione: {info['file']} supera {GITHUB_WARN_BYTES // (1024**2)} MB "
-                "(limite consigliato GitHub: 50 MB)."
+                f"  {name:<10} {info['documenti_esportati']:>5} / {info['documenti_totali_collezione']:>6} "
+                f"-> {info['file']} ({info['mb']:.2f} MB)"
             )
+            if info["byte"] > GITHUB_WARN_BYTES:
+                print(
+                    f"  Attenzione: {info['file']} supera {GITHUB_WARN_BYTES // (1024**2)} MB "
+                    "(limite consigliato GitHub: 50 MB)."
+                )
 
-    summary["eseguito"]["fine"] = now()
-    SUMMARY_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Riepilogo salvato in {SUMMARY_PATH.relative_to(config.BASE_DIR).as_posix()}")
+        summary["eseguito"]["fine"] = now()
+        SUMMARY_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Riepilogo salvato in {SUMMARY_PATH.relative_to(config.BASE_DIR).as_posix()}")
 
 
 if __name__ == "__main__":

@@ -36,6 +36,9 @@ def main():
     parser.add_argument("--sponsor", default="incyte")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "queries" / "results")
     args = parser.parse_args()
+    args.sponsor = args.sponsor.strip()
+    if not args.sponsor:
+        raise ValueError("sponsor non può essere vuoto")
     out = args.out_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
     report = {
@@ -158,4 +161,4 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except (PyMongoError, OSError, ValueError, KeyError) as error:
-        sys.exit(f"Errore nelle query del capitolo 7: {error}")
+        sys.exit(f"Errore nelle query della sezione 6: {error}")

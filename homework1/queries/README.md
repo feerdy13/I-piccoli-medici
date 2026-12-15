@@ -1,4 +1,4 @@
-# Query e aggregation — Capitolo 7
+# Query e aggregation — Sezione 6
 
 ## Esecuzione
 
@@ -17,7 +17,7 @@ Parametri disponibili:
 
 ```bash
 python queries/run_queries.py --help
-python queries/run_queries.py --out-dir data/prova/query_capitolo7
+python queries/run_queries.py --out-dir data/prova/query_sezione6
 ```
 
 Le condizioni predefinite sono: malattia Neoplasms, studio RECRUITING, almeno 100 partecipanti; codice NCT05750823; zona United States/Boston; sponsor incyte. `--area-condition` aggiunge il filtro facoltativo di malattia a Q3/A1. `--condition`, `--status` e `--min-enrollment` riguardano Q1; il filtro di partecipazione Q3/A1 rimane RECRUITING, come OP4.
@@ -72,7 +72,7 @@ Sono stati superati 12/12 controlli reali: filtri e ordinamento Q1; esistenza de
 
 Con parametri personalizzati senza corrispondenze, i controlli di non-vuoto possono fallire legittimamente: ciò non significa che MongoDB abbia rifiutato la query. Il programma segnala il fallimento nel rapporto.
 
-Queste prove non sono nuovi benchmark del capitolo 6. Non sono stati inventati tempi o conteggi nella relazione.
+Queste prove non sono nuovi benchmark della sezione 5. Non sono stati inventati tempi o conteggi nella relazione.
 
 ## Vincoli della relazione
 

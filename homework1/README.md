@@ -64,7 +64,7 @@ Dalla radice del repository eseguire `cd homework1`. Lanciare i comandi seguenti
 11. *(Facoltativo, per riprodurre le misure sperimentali)* Eseguire:
     - `python indexes/measure_indexes.py` (confronto tra scansione naturale forzata e indici disponibili);
     - `python indexes/compare_op2_indexes.py` (confronto diretto ESR vs ERS con rimozione automatica dell'indice temporaneo ERS).
-12. Eseguire le tre query e le tre pipeline del capitolo 7, con verifica dei risultati:
+12. Eseguire le tre query e le tre pipeline della sezione 6, con verifica dei risultati:
     - `python queries/run_queries.py`
 
 ## Fonti dei dati
@@ -169,7 +169,7 @@ Le operazioni applicative del workload (OP1–OP6) sono implementate in Python c
 ### Database di prova e comandi principali
 I comandi seguenti vanno lanciati dalla cartella `homework1/`. Tutti gli script usano per impostazione predefinita il database isolato `clinical_trials_crud_test` (selezionabile con `--db`) e bloccano i comandi distruttivi o dimostrativi sul database completo `clinical_trials_db`:
 - `python crud/test_crud.py`: esegue tutti i 15 test da zero e salva `crud/crud_results.json` e `crud/crud_results.txt`;
-- `python crud/create.py --demo`, `python crud/upsert.py --demo`, `python crud/update.py --demo`, `python crud/delete.py --demo`, `python crud/read.py --demo`: verifiche rapide dei singoli moduli su `clinical_trials_crud_test`;
+- `python crud/create.py --demo`, `python crud/upsert.py --demo`, `python crud/read.py --demo`, `python crud/update.py --demo`, `python crud/delete.py --demo`: verifiche rapide dei singoli moduli su `clinical_trials_crud_test` (ciascuna demo è eseguibile anche autonomamente);
 - `python crud/create.py --file percorso/studio.json --db clinical_trials_crud_test`: inserisce gli studi contenuti in un file JSON o JSONL;
 - `python crud/upsert.py --file percorso/rettifica.json --db clinical_trials_crud_test`: riallinea lo studio rettificato contenuto in un file JSON;
 - `python crud/delete.py --db clinical_trials_crud_test --nct NCT99991099`: cancella lo studio con il codice NCT indicato;
@@ -179,7 +179,7 @@ I comandi seguenti vanno lanciati dalla cartella `homework1/`. Tutti gli script 
 - `python crud/read.py --db clinical_trials_db --op op5 --sponsor incyte --limit 5`: esempio di lettura (sola consultazione) sul database completo.
 
 ### Coerenza dei dati duplicati
-Gli `_id` di `centers` e `sponsors` restano immutabili dopo OP6; eventuali correzioni aggiornano `nameKey` (sponsor) o `aliasKeys` (centri) così OP1 riconosce sia la vecchia sia la nuova grafia senza creare duplicati. Su MongoDB standalone, OP6 aggiorna prima l'anagrafica (fonte di verità) e poi riallinea le copie in `studies` con funzioni `update_many` idempotenti (`sync_center_copies`, `sync_sponsor_copies`), rieseguibili in sicurezza in caso di interruzione.
+Gli `_id` di `centers` e `sponsors` restano immutabili dopo OP6; eventuali correzioni aggiornano `nameKey` e `aliasKeys` (per gli sponsor in caso di rinomine successive) o `aliasKeys` (per i centri) così OP1 riconosce sia la vecchia sia la nuova grafia senza creare duplicati. Su MongoDB standalone, OP6 aggiorna prima l'anagrafica (fonte di verità) e poi riallinea le copie in `studies` con funzioni `update_many` idempotenti (`sync_center_copies`, `sync_sponsor_copies`), rieseguibili in sicurezza in caso di interruzione.
 
 ## Indici, `explain()` e `stats()` (`indexes/`, `explain/`)
 Su `clinical_trials_db` sono stati creati tre indici aggiuntivi su `studies`, mentre `centers` e `sponsors` mantengono il solo indice automatico `_id_` (usato dal `$lookup` di OP4 e dalla lettura dello sponsor in OP5; OP3 usa l'indice `_id_` di `studies`).

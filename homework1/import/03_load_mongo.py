@@ -1,7 +1,7 @@
 """Carica gli studi puliti in MongoDB, nelle tre collezioni del modello: studies, centers e sponsors.
 
-Lo script realizza il modello descritto nella relazione (capitolo 3) e rispetta i validatori
-$jsonSchema della cartella schema/ (capitolo 4). Lavora in sei passi:
+Lo script realizza il modello descritto nella relazione (sezione 2) e rispetta i validatori
+$jsonSchema della cartella schema/ (sezione 3). Lavora in sei passi:
   1. controlla che ci siano il file pulito e i tre validatori, e che MongoDB risponda;
   2. prima lettura del file: raccoglie tutti gli sponsor e tutti i centri clinici e, quando
      lo stesso sponsor o centro compare con valori diversi, sceglie quelli da tenere;
@@ -32,7 +32,7 @@ del README):
 Tutto il resto dello studio resta come l'ha lasciato 02_clean.py.
 
 Lo script non crea indici, oltre a quello automatico su _id: gli indici si creano dopo,
-misurando con explain() le query prima e dopo (capitolo 6).
+misurando con explain() le query prima e dopo (sezione 5).
 
 Legge:   data/processed/mongo/clinicaltrials_clean.jsonl
          schema/studies.validator.json, schema/centers.validator.json, schema/sponsors.validator.json
@@ -406,98 +406,98 @@ def main():
     if not config.CLEAN_STUDIES_JSONL.exists():
         sys.exit(f"Manca {config.CLEAN_STUDIES_JSONL}: lancia prima import/02_clean.py")
     validators = load_validators()
-    client = MongoClient(config.MONGO_URI, serverSelectionTimeoutMS=5000)
-    client.admin.command("ping")
-    db = client[db_name]
+    with MongoClient(config.MONGO_URI, serverSelectionTimeoutMS=5000) as client:
+        client.admin.command("ping")
+        db = client[db_name]
 
-    # Il database vero non si cancella per sbaglio: se contiene già dati serve --sovrascrivi
-    filled = [name for name in COLLECTIONS if db[name].estimated_document_count() > 0]
-    if filled and not is_test and not args.sovrascrivi:
-        sys.exit(f"Il database {db_name} contiene già dati ({', '.join(filled)}). "
-                 "Per cancellarli e ricaricare tutto da capo usa --sovrascrivi.")
+        # Il database vero non si cancella per sbaglio: se contiene già dati serve --sovrascrivi
+        filled = [name for name in COLLECTIONS if db[name].estimated_document_count() > 0]
+        if filled and not is_test and not args.sovrascrivi:
+            sys.exit(f"Il database {db_name} contiene già dati ({', '.join(filled)}). "
+                     "Per cancellarli e ricaricare tutto da capo usa --sovrascrivi.")
 
-    started = now()
-    stats = Counter()
+        started = now()
+        stats = Counter()
 
-    # 2. Prima lettura: anagrafiche di sponsor e centri, con i valori da tenere
-    print("Prima lettura: raccolgo sponsor e centri clinici")
-    sponsor_values, center_values = collect_registries(read_studies(json.loads, args.prova), stats)
-    sponsors = {key: build_sponsor(key, values) for key, values in sponsor_values.items()}
-    centers = {key: build_center(key, values) for key, values in center_values.items()}
-    stats["sponsor con più grafie del nome (tenuta la più frequente)"] = sum(
-        1 for values in sponsor_values.values() if distinct(values, "name") > 1)
-    stats["sponsor con più classi (tenuta la più frequente, UNKNOWN solo se unica)"] = sum(
-        1 for values in sponsor_values.values() if distinct(values, "class") > 1)
-    stats["centri con valori diversi tra le sedi (tenuto il più frequente)"] = sum(
-        1 for values in center_values.values() if any(distinct(values, field) > 1
-                                                      for field in CENTER_FIELDS + ("geoPoint",)))
-    stats["centri con nome generico, distinti dal codice postale"] = sum(
-        1 for key in centers if key.count("|") == 3)
-    del sponsor_values, center_values  # i contatori non servono più: si libera la memoria
+        # 2. Prima lettura: anagrafiche di sponsor e centri, con i valori da tenere
+        print("Prima lettura: raccolgo sponsor e centri clinici")
+        sponsor_values, center_values = collect_registries(read_studies(json.loads, args.prova), stats)
+        sponsors = {key: build_sponsor(key, values) for key, values in sponsor_values.items()}
+        centers = {key: build_center(key, values) for key, values in center_values.items()}
+        stats["sponsor con più grafie del nome (tenuta la più frequente)"] = sum(
+            1 for values in sponsor_values.values() if distinct(values, "name") > 1)
+        stats["sponsor con più classi (tenuta la più frequente, UNKNOWN solo se unica)"] = sum(
+            1 for values in sponsor_values.values() if distinct(values, "class") > 1)
+        stats["centri con valori diversi tra le sedi (tenuto il più frequente)"] = sum(
+            1 for values in center_values.values() if any(distinct(values, field) > 1
+                                                          for field in CENTER_FIELDS + ("geoPoint",)))
+        stats["centri con nome generico, distinti dal codice postale"] = sum(
+            1 for key in centers if key.count("|") == 3)
+        del sponsor_values, center_values  # i contatori non servono più: si libera la memoria
 
-    # 3. Collezioni nuove con i validatori attivi, prima di inserire qualunque documento
-    print(f"Preparo il database {db_name}")
-    create_collections(db, validators)
+        # 3. Collezioni nuove con i validatori attivi, prima di inserire qualunque documento
+        print(f"Preparo il database {db_name}")
+        create_collections(db, validators)
 
-    report = {
-        "eseguito": {"inizio": started, "fine": None},
-        "script": "import/03_load_mongo.py",
-        "file_letto": config.CLEAN_STUDIES_JSONL.relative_to(config.BASE_DIR).as_posix(),
-        "database": db_name,
-        "prova": args.prova,
-        "studi_letti": None,
-        "documenti_caricati": Counter({name: 0 for name in COLLECTIONS}),
-        "documenti_rifiutati": Counter({name: 0 for name in COLLECTIONS}),
-        "documenti_nel_database": None,
-        "trasformazioni": None,
-        "controlli": None,
-        "dimensione_massima_bson": {},
-        "esempi_di_rifiuti": [],
-        "esito": None,
-    }
+        report = {
+            "eseguito": {"inizio": started, "fine": None},
+            "script": "import/03_load_mongo.py",
+            "file_letto": config.CLEAN_STUDIES_JSONL.relative_to(config.BASE_DIR).as_posix(),
+            "database": db_name,
+            "prova": args.prova,
+            "studi_letti": None,
+            "documenti_caricati": Counter({name: 0 for name in COLLECTIONS}),
+            "documenti_rifiutati": Counter({name: 0 for name in COLLECTIONS}),
+            "documenti_nel_database": None,
+            "trasformazioni": None,
+            "controlli": None,
+            "dimensione_massima_bson": {},
+            "esempi_di_rifiuti": [],
+            "esito": None,
+        }
 
-    # 4. Anagrafiche, prima degli studi che le citano
-    print(f"Inserisco {len(sponsors)} sponsor e {len(centers)} centri")
-    insert_documents(db.sponsors, sponsors.values(), report)
-    insert_documents(db.centers, centers.values(), report)
+        # 4. Anagrafiche, prima degli studi che le citano
+        print(f"Inserisco {len(sponsors)} sponsor e {len(centers)} centri")
+        insert_documents(db.sponsors, sponsors.values(), report)
+        insert_documents(db.centers, centers.values(), report)
 
-    # 5. Seconda lettura: ogni studio viene trasformato e inserito
-    print("Seconda lettura: trasformo e inserisco gli studi")
-    studies = (build_study(study, centers, sponsors, stats)
-               for study in read_studies(json_util.loads, args.prova))
-    insert_documents(db.studies, studies, report)
+        # 5. Seconda lettura: ogni studio viene trasformato e inserito
+        print("Seconda lettura: trasformo e inserisco gli studi")
+        studies = (build_study(study, centers, sponsors, stats)
+                   for study in read_studies(json_util.loads, args.prova))
+        insert_documents(db.studies, studies, report)
 
-    # 6. Controlli finali: il caricamento è riuscito solo se non manca niente
-    print("Controlli finali")
-    report["studi_letti"] = stats.pop("studi trasformati", 0)
-    report["documenti_nel_database"] = {name: db[name].count_documents({}) for name in COLLECTIONS}
-    report["trasformazioni"] = dict(stats)
-    report["controlli"] = final_checks(db)
-    expected = {"sponsors": len(sponsors), "centers": len(centers), "studies": report["studi_letti"]}
-    ok = (report["documenti_nel_database"] == expected
-          and sum(report["documenti_rifiutati"].values()) == 0
-          and not any(report["controlli"].values()))
-    report["esito"] = "ok" if ok else "da controllare"
-    report["eseguito"]["fine"] = now()
+        # 6. Controlli finali: il caricamento è riuscito solo se non manca niente
+        print("Controlli finali")
+        report["studi_letti"] = stats.pop("studi trasformati", 0)
+        report["documenti_nel_database"] = {name: db[name].count_documents({}) for name in COLLECTIONS}
+        report["trasformazioni"] = dict(stats)
+        report["controlli"] = final_checks(db)
+        expected = {"sponsors": len(sponsors), "centers": len(centers), "studies": report["studi_letti"]}
+        ok = (report["documenti_nel_database"] == expected
+              and sum(report["documenti_rifiutati"].values()) == 0
+              and not any(report["controlli"].values()))
+        report["esito"] = "ok" if ok else "da controllare"
+        report["eseguito"]["fine"] = now()
 
-    # Rapporto su file; default=str serve per le date dentro i dettagli dei rifiuti
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+        # Rapporto su file; default=str serve per le date dentro i dettagli dei rifiuti
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
-    # Riepilogo a video
-    print(f"Documenti nel database {db_name}:")
-    for name in COLLECTIONS:
-        print(f"  {report['documenti_nel_database'][name]:>9}  {name} "
-              f"(attesi {expected[name]}, rifiutati {report['documenti_rifiutati'][name]})")
-    print("Trasformazioni:")
-    for kind, number in report["trasformazioni"].items():
-        print(f"  {number:>9}  {kind}")
-    print("Controlli (devono essere tutti 0):")
-    for kind, number in report["controlli"].items():
-        print(f"  {number:>9}  {kind}")
-    print(f"Esito: {report['esito']}. Rapporto: {report_path}")
-    if not ok:
-        sys.exit(1)
+        # Riepilogo a video
+        print(f"Documenti nel database {db_name}:")
+        for name in COLLECTIONS:
+            print(f"  {report['documenti_nel_database'][name]:>9}  {name} "
+                  f"(attesi {expected[name]}, rifiutati {report['documenti_rifiutati'][name]})")
+        print("Trasformazioni:")
+        for kind, number in report["trasformazioni"].items():
+            print(f"  {number:>9}  {kind}")
+        print("Controlli (devono essere tutti 0):")
+        for kind, number in report["controlli"].items():
+            print(f"  {number:>9}  {kind}")
+        print(f"Esito: {report['esito']}. Rapporto: {report_path}")
+        if not ok:
+            sys.exit(1)
 
 
 if __name__ == "__main__":
