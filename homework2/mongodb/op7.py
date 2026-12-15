@@ -2,8 +2,10 @@
 import argparse
 import json
 import os
+import sys
 
 from pymongo import MongoClient
+from pymongo.errors import PyMongoError
 
 PAGE_SIZE = 20
 MODULE = "contactsLocationsModule"
@@ -56,5 +58,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.page < 1:
         parser.error("--page deve essere almeno 1")
-    with MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017")) as client:
-        print(json.dumps(related_studies(client["clinical_trials_db"], args.nct, args.page), indent=2))
+    try:
+        with MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017")) as client:
+            db = client[os.getenv("MONGO_DB", "clinical_trials_db")]
+            print(json.dumps(related_studies(db, args.nct, args.page), indent=2))
+    except (PyMongoError, ValueError) as error:
+        sys.exit(f"Errore in mongodb/op7.py: {error}")

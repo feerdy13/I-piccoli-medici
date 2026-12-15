@@ -2,8 +2,10 @@
 import argparse
 import json
 import os
+import sys
 
 from pymongo import MongoClient
+from pymongo.errors import PyMongoError
 
 
 def shortest_path(db, start, end):
@@ -34,5 +36,9 @@ if __name__ == "__main__":
     parser.add_argument("start")
     parser.add_argument("end")
     args = parser.parse_args()
-    with MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017")) as client:
-        print(json.dumps(shortest_path(client["clinical_trials_db"], args.start, args.end), indent=2))
+    try:
+        with MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017")) as client:
+            db = client[os.getenv("MONGO_DB", "clinical_trials_db")]
+            print(json.dumps(shortest_path(db, args.start, args.end), indent=2))
+    except (PyMongoError, ValueError) as error:
+        sys.exit(f"Errore in mongodb/op8.py: {error}")

@@ -34,7 +34,9 @@ from datetime import datetime
 from pathlib import Path
 
 from neo4j import GraphDatabase
+from neo4j.exceptions import DriverError, Neo4jError
 from pymongo import MongoClient
+from pymongo.errors import PyMongoError
 from tqdm import tqdm
 
 SCHEMA_FILE = Path(__file__).resolve().parent.parent / "schema" / "vincoli.cypher"
@@ -222,47 +224,43 @@ def main():
         sys.exit("Imposta NEO4J_PASSWORD con la password di Neo4j (la stessa di NEO4J_AUTH "
                  "in homework1/docker-compose.yml).")
     start = time.perf_counter()
-    mongo = MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017"),
-                        serverSelectionTimeoutMS=5000)
-    db = mongo[os.getenv("MONGO_DB", "clinical_trials_db")]
-    driver = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
-                                  auth=(os.getenv("NEO4J_USER", "neo4j"), password))
-    try:
-        driver.verify_connectivity()
-        expected = {name: db[name].count_documents({})
-                    for name in ("studies", "centers", "sponsors")}
-        if expected["studies"] == 0:
-            sys.exit(f"La collezione studies di {db.name} è vuota: carica prima HW1.")
-        expected = {"Studio": expected["studies"], "Centro": expected["centers"],
-                    "Sponsor": expected["sponsors"], "TermineMalattia": 0,
-                    "SI_SVOLGE_PRESSO": 0, "PARTECIPA_A": 0, "INDICIZZATO_CON": 0}
+    with MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017"),
+                     serverSelectionTimeoutMS=5000) as mongo:
+        db = mongo[os.getenv("MONGO_DB", "clinical_trials_db")]
+        with GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
+                                  auth=(os.getenv("NEO4J_USER", "neo4j"), password)) as driver:
+            driver.verify_connectivity()
+            expected = {name: db[name].count_documents({})
+                        for name in ("studies", "centers", "sponsors")}
+            if expected["studies"] == 0:
+                sys.exit(f"La collezione studies di {db.name} è vuota: carica prima HW1.")
+            expected = {"Studio": expected["studies"], "Centro": expected["centers"],
+                        "Sponsor": expected["sponsors"], "TermineMalattia": 0,
+                        "SI_SVOLGE_PRESSO": 0, "PARTECIPA_A": 0, "INDICIZZATO_CON": 0}
 
-        with driver.session(database=os.getenv("NEO4J_DATABASE", "neo4j")) as session:
-            if args.svuota:
-                # Prima gli archi, poi i nodi, a blocchi: DETACH DELETE di molti nodi con
-                # decine di migliaia di archi supera la memoria per transazione.
-                print("Cancello archi e nodi esistenti...")
-                session.run("MATCH ()-[r]->() CALL (r) { DELETE r } "
-                            "IN TRANSACTIONS OF 10000 ROWS").consume()
-                session.run("MATCH (n) CALL (n) { DELETE n } "
-                            "IN TRANSACTIONS OF 10000 ROWS").consume()
+            with driver.session(database=os.getenv("NEO4J_DATABASE", "neo4j")) as session:
+                if args.svuota:
+                    # Prima gli archi, poi i nodi, a blocchi: DETACH DELETE di molti nodi con
+                    # decine di migliaia di archi supera la memoria per transazione.
+                    print("Cancello archi e nodi esistenti...")
+                    session.run("MATCH ()-[r]->() CALL (r) { DELETE r } "
+                                "IN TRANSACTIONS OF 10000 ROWS").consume()
+                    session.run("MATCH (n) CALL (n) { DELETE n } "
+                                "IN TRANSACTIONS OF 10000 ROWS").consume()
 
-            # 1. Vincoli di unicità, prima di qualunque nodo
-            for statement in read_statements(SCHEMA_FILE):
-                session.run(statement).consume()
-            session.run("CALL db.awaitIndexes(300)").consume()
-            print(f"Vincoli creati da {SCHEMA_FILE.name}")
+                # 1. Vincoli di unicità, prima di qualunque nodo
+                for statement in read_statements(SCHEMA_FILE):
+                    session.run(statement).consume()
+                session.run("CALL db.awaitIndexes(300)").consume()
+                print(f"Vincoli creati da {SCHEMA_FILE.name}")
 
-            # 2. Anagrafiche; 3. studi, termini e archi
-            import_registry(session, "Sponsor", Q_SPONSOR, sponsor_rows(db), expected["Sponsor"])
-            import_registry(session, "Centro", Q_CENTRI, center_rows(db), expected["Centro"])
-            import_studies(session, db, expected)
+                # 2. Anagrafiche; 3. studi, termini e archi
+                import_registry(session, "Sponsor", Q_SPONSOR, sponsor_rows(db), expected["Sponsor"])
+                import_registry(session, "Centro", Q_CENTRI, center_rows(db), expected["Centro"])
+                import_studies(session, db, expected)
 
-            # 4. Conteggi del grafo confrontati con MongoDB
-            counts = graph_counts(session)
-    finally:
-        driver.close()
-        mongo.close()
+                # 4. Conteggi del grafo confrontati con MongoDB
+                counts = graph_counts(session)
 
     print(f"\n{'Elemento':<20}{'Atteso':>12}{'Nel grafo':>12}")
     for name, value in expected.items():
@@ -274,4 +272,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (PyMongoError, Neo4jError, DriverError) as error:
+        sys.exit(f"Errore in load_neo4j.py: {error}")

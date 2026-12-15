@@ -13,6 +13,8 @@ Le scelte progettuali e i risultati sono documentati in [RELAZIONE_HW2.md](RELAZ
 |---|---|
 | `RELAZIONE_HW2.md` | La relazione di Homework 2, sul modello fornito per la consegna |
 | `README.md` | Questo file: come eseguire tutto da zero, in ordine |
+| `requirements.txt` | Dipendenze Python (`pymongo`, `neo4j`, `tqdm`) |
+| `Immagini/` | Diagramma del modello a grafo (`Grafo.png`) e vista di esempio (`bloom-visualisation.png`) |
 | `mongodb/` | Implementazione MongoDB delle operazioni a grafo `OP7` e `OP8` (`op7.py`, `op8.py`, [README](mongodb/README.md)) |
 | `neo4j/import/` | Script Python `load_neo4j.py` per importare il grafo da MongoDB con verifica automatica dei 7 conteggi |
 | `neo4j/schema/` | Vincoli di unicità (`vincoli.cypher`), indice secondario (`indici.cypher`) e audit post-import (`controlli.cypher`) |
@@ -24,10 +26,8 @@ Le scelte progettuali e i risultati sono documentati in [RELAZIONE_HW2.md](RELAZ
 Tutti i comandi vanno eseguiti dalla **radice del repository** con l'ambiente virtuale
 `.venv` di Homework 1 (con `neo4j`, `pymongo` e `tqdm` installati) e il database
 MongoDB `clinical_trials_db` già popolato come indicato in `homework1/README.md`.
-## Come eseguire tutto da zero, in ordine
 
-Tutti i comandi vanno lanciati dalla **radice del repository**, con il database MongoDB
-`clinical_trials_db` già popolato come indicato in `homework1/README.md`.
+## Come eseguire tutto da zero, in ordine
 
 ### 1. Attivare l'ambiente virtuale e verificare le dipendenze (`neo4j`, `pymongo`, `tqdm`)
 
@@ -55,7 +55,7 @@ docker compose -f homework1/docker-compose.yml up -d
 
 *(Su macchine con 8 GB di RAM, prima dell'import si può ridurre temporaneamente in memoria la
 cache WiredTiger di MongoDB a 512 MB senza modificare `docker-compose.yml`:
-`docker exec clinicaltrials_mongo mongosh admin --quiet --eval 'db.adminCommand({ setParameter: 1, wiredTigerEngineRuntimeConfig: "cache_size=512M" })'`.)*
+`docker exec clinicaltrials_mongo mongosh admin --quiet --eval "db.adminCommand({ setParameter: 1, wiredTigerEngineRuntimeConfig: 'cache_size=512M' })"`.)*
 
 ### 3. Importare il grafo in Neo4j (crea i 4 vincoli e verifica i 7 conteggi)
 
@@ -72,8 +72,9 @@ $env:NEO4J_PASSWORD = "clinicaltrials2026"
 NEO4J_PASSWORD=clinicaltrials2026 .venv/bin/python homework2/neo4j/import/load_neo4j.py --svuota
 ```
 
-Con `--svuota` lo script cancella tutti i nodi e gli archi prima di importare. Senza `--svuota`
-importa il grafo, o completa un import già iniziato, senza cancellare niente.
+Con `--svuota` lo script cancella tutti i nodi e gli archi prima di importare.
+
+In alternativa, senza `--svuota`, per importare o riprendere un import già iniziato senza cancellare i dati esistenti:
 
 **Windows (PowerShell):**
 
@@ -101,7 +102,8 @@ Al termine lo script verifica automaticamente i conteggi di nodi e relazioni ris
 **Windows (PowerShell):**
 
 ```powershell
-Get-Content homework2/neo4j/schema/controlli.cypher -Raw | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026
+[Console]::OutputEncoding = $OutputEncoding = New-Object System.Text.UTF8Encoding $false
+Get-Content homework2/neo4j/schema/controlli.cypher -Raw -Encoding UTF8 | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026
 ```
 
 **macOS / Linux (bash/zsh):**
@@ -115,7 +117,8 @@ docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 
 **Windows (PowerShell):**
 
 ```powershell
-Get-Content homework2/neo4j/schema/indici.cypher -Raw | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026
+[Console]::OutputEncoding = $OutputEncoding = New-Object System.Text.UTF8Encoding $false
+Get-Content homework2/neo4j/schema/indici.cypher -Raw -Encoding UTF8 | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026
 docker exec clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 "CALL db.awaitIndexes(300);"
 ```
 
@@ -131,11 +134,12 @@ docker exec clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 "CA
 **Windows (PowerShell):**
 
 ```powershell
-Get-Content homework2/neo4j/queries/OP2.cypher -Raw | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{malattia: 'neoplasms', stato: 'RECRUITING', minPartecipanti: 100, pagina: 1}"
-Get-Content homework2/neo4j/queries/OP4.cypher -Raw | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{paese: 'United States', citta: 'Boston', malattia: null}"
-Get-Content homework2/neo4j/queries/OP5.cypher -Raw | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{sponsor: 'incyte'}"
-Get-Content homework2/neo4j/queries/OP7.cypher -Raw | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{nct: 'NCT03392025', pagina: 1}"
-Get-Content homework2/neo4j/queries/OP8.cypher -Raw | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{partenza: 'incyte', arrivo: 'stanforduniversity'}"
+[Console]::OutputEncoding = $OutputEncoding = New-Object System.Text.UTF8Encoding $false
+Get-Content homework2/neo4j/queries/OP2.cypher -Raw -Encoding UTF8 | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{malattia: 'neoplasms', stato: 'RECRUITING', minPartecipanti: 100, pagina: 1}"
+Get-Content homework2/neo4j/queries/OP4.cypher -Raw -Encoding UTF8 | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{paese: 'United States', citta: 'Boston', malattia: null}"
+Get-Content homework2/neo4j/queries/OP5.cypher -Raw -Encoding UTF8 | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{sponsor: 'incyte'}"
+Get-Content homework2/neo4j/queries/OP7.cypher -Raw -Encoding UTF8 | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{nct: 'NCT03392025', pagina: 1}"
+Get-Content homework2/neo4j/queries/OP8.cypher -Raw -Encoding UTF8 | docker exec -i clinicaltrials_neo4j cypher-shell -u neo4j -p clinicaltrials2026 -P "{partenza: 'incyte', arrivo: 'stanforduniversity'}"
 ```
 
 **macOS / Linux (bash/zsh):**

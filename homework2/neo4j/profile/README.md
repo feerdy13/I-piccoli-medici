@@ -14,12 +14,13 @@ l'indice composito `centro_paese_citta`. I tempi possono variare tra esecuzioni.
 $ErrorActionPreference = "Stop"
 $utf8NoBom = New-Object System.Text.UTF8Encoding $false
 [Console]::OutputEncoding = $utf8NoBom
+$OutputEncoding = $utf8NoBom
 
 $reports = Join-Path ([IO.Path]::GetTempPath()) ("neo4j-profile-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
 New-Item -ItemType Directory -Path $reports | Out-Null
 Write-Host "Report: $reports"
 
-$neo4jPass = (docker exec clinicaltrials_neo4j sh -c 'printf "%s" "${NEO4J_AUTH#*/}"').Trim()
+$neo4jPass = (docker exec clinicaltrials_neo4j sh -c 'set -f; IFS=; printf %s ${NEO4J_AUTH#*/}').Trim()
 
 function Invoke-Cypher {
   param([string]$Query, [string]$Parameters, [string]$QueryFile, [switch]$VerboseFormat)
@@ -153,4 +154,4 @@ CYPHER
 Per ogni coppia confrontare l'operatore di accesso nella tabella del piano e
 `Rows`, `DbHits` e `Time` nel riepilogo `PROFILE` (per `OP4_before.txt` e
 `OP4_after.txt`, che includono le 443 righe di risultato, il piano è nelle
-ultime ~35 righe del file).
+ultime ~48 righe del file).
