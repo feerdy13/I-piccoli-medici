@@ -26,12 +26,15 @@ I dati veri e propri stanno nella cartella `data/`, che non è su Git perché pe
 - `data/prova/`: download di prova (vedi sotto).
 
 ## Come eseguire tutto da zero, in ordine
-Dalla radice del repository eseguire `cd homework1`. Lanciare i comandi seguenti da questa directory.
 
-1. Creare e attivare l'ambiente virtuale Python, poi installare le librerie:
+1. Dalla **radice del repository**, creare e attivare l'ambiente virtuale Python (condiviso anche con `homework2`), poi entrare in `homework1/` e installare le librerie:
    - `python -m venv .venv`
    - `.venv\Scripts\activate` (Windows) oppure `source .venv/bin/activate` (macOS e Linux)
+   - `cd homework1`
    - `pip install -r requirements.txt`
+
+Lanciare tutti i comandi seguenti (passi 2–12) dalla cartella `homework1/` con l'ambiente virtuale attivo.
+
 2. Avviare MongoDB:
    - `docker compose up -d mongodb`
 3. Scaricare i dati grezzi (circa 4 GB di studi e 300 MB di MeSH, una decina di minuti):

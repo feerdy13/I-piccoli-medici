@@ -5,11 +5,11 @@
 Dalla radice del repository entrare in `homework1/` con `cd homework1`. Eseguire i comandi seguenti da questa cartella, con MongoDB attivo e il database completo caricato:
 
 ```bash
-source .venv/bin/activate
+source ../.venv/bin/activate
 python queries/run_queries.py
 ```
 
-Su Windows attivare `.venv\Scripts\activate` al posto del comando source.
+Su Windows attivare `..\.venv\Scripts\activate` al posto del comando source.
 
 Sono usate le librerie già presenti in requirements.txt; non occorre reinstallare MongoDB o ricaricare dati. Lo script esegue soltanto letture sul database: non inserisce/cancella documenti e non crea/cancella indici. Sovrascrive i propri output locali in `queries/results/`; per conservare una nuova esecuzione separata usare `--out-dir`.
 
