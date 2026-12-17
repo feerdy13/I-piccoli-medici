@@ -25,25 +25,108 @@ I dati veri e propri stanno nella cartella `data/`, che non è su Git perché pe
 - `data/processed/neo4j/`: dati per Neo4j.
 - `data/prova/`: download di prova (vedi sotto).
 
+## Scelta della modalità di esecuzione
+
+Seguire i passi 1–12 scegliendo una sola modalità per MongoDB. Nei passi 2, 5 e 9 usare i comandi della modalità scelta. I comandi Python degli altri passi sono comuni a entrambe le modalità.
+
+| Modalità | Software necessario |
+|---|---|
+| Con Docker | Docker Desktop su Windows/macOS oppure Docker Engine con Compose su Linux. MongoDB viene eseguito nel container definito in `docker-compose.yml`. |
+| Senza Docker | MongoDB Community Server 7.0 e MongoDB Shell (`mongosh`) installati localmente. I comandi `mongod` e `mongosh` devono essere disponibili nel terminale. |
+
+La versione 7.0 corrisponde a quella utilizzata nel file Compose del progetto. Entrambe le modalità usano `mongodb://localhost:27017/`, la connessione già configurata negli script Python.
+
+Per installare il software seguire le guide ufficiali adatte al sistema operativo. MongoDB Shell può richiedere un'installazione separata.
+
+- [Docker](https://docs.docker.com/get-docker/)
+- [MongoDB Community Server 7.0 su macOS](https://www.mongodb.com/docs/v7.0/tutorial/install-mongodb-on-os-x/)
+- [MongoDB Community Server 7.0 su Windows](https://www.mongodb.com/docs/v7.0/tutorial/install-mongodb-on-windows/)
+- [MongoDB Community Server 7.0 su Linux](https://www.mongodb.com/docs/v7.0/administration/install-on-linux/)
+- [Installazione di MongoDB Shell](https://www.mongodb.com/docs/mongodb-shell/install/)
+
 ## Come eseguire tutto da zero, in ordine
 
-1. Dalla **radice del repository**, creare e attivare l'ambiente virtuale Python (condiviso anche con `homework2`), poi entrare in `homework1/` e installare le librerie:
-   - `python -m venv .venv`
-   - `.venv\Scripts\activate` (Windows) oppure `source .venv/bin/activate` (macOS e Linux)
-   - `cd homework1`
-   - `pip install -r requirements.txt`
+1. Dalla **radice del repository**, creare e attivare l'ambiente virtuale Python (condiviso anche con `homework2`), poi entrare in `homework1/` e installare le librerie.
 
-Lanciare tutti i comandi seguenti (passi 2–12) dalla cartella `homework1/` con l'ambiente virtuale attivo.
+   **macOS / Linux (bash/zsh)**
 
-2. Avviare MongoDB (tramite [Docker](https://docs.docker.com/get-docker/) — **Docker Desktop** su Windows/macOS o **Docker Engine** su Linux — usato dal gruppo per mantenere allineate le versioni di MongoDB e Neo4j; in alternativa è possibile usare un'installazione locale di MongoDB sulla porta `27017`, lanciando i comandi `mongosh` direttamente senza `docker exec`):
-   - `docker compose up -d mongodb`
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   cd homework1
+   pip install -r requirements.txt
+   ```
+
+   **Windows PowerShell**
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   cd homework1
+   pip install -r requirements.txt
+   ```
+
+   Con l'ambiente virtuale attivo, usare `python` per i passi successivi. Lanciare tutti i comandi dei passi 2–12 dalla cartella `homework1/` con l'ambiente virtuale attivo.
+
+2. Avviare MongoDB nella modalità scelta.
+
+   **Con Docker**
+
+   Eseguire dalla cartella `homework1/`:
+
+   ```bash
+   docker compose up -d mongodb
+   ```
+
+   **Senza Docker**
+
+   Se MongoDB è già attivo come servizio locale sulla porta `27017`, verificarne la connessione con il comando riportato sotto.
+
+   Per avviare manualmente una nuova istanza, aprire un secondo terminale nella cartella `homework1/` e usare i seguenti comandi, validi su macOS/Linux e Windows PowerShell. Nel secondo terminale usare `python3` su macOS/Linux se il comando `python` è assente, oppure attivare l'ambiente virtuale anche in quella sessione con `source ../.venv/bin/activate` (macOS/Linux) o `..\.venv\Scripts\Activate.ps1` (Windows PowerShell).
+
+   ```bash
+   python -c "from pathlib import Path; Path('data/local_mongo').mkdir(parents=True, exist_ok=True)"
+   mongod --dbpath data/local_mongo --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 2
+   ```
+
+   Attendere il messaggio che indica che MongoDB accetta connessioni e lasciare aperto questo terminale durante le prove. I file del database vengono conservati in `data/local_mongo/`. Proseguire dal primo terminale, nella cartella `homework1/` con l'ambiente virtuale attivo.
+
+   Avviare una sola istanza sulla porta `27017`. Se si passa dalla modalità Docker a quella locale, arrestare prima il servizio Docker con `docker compose stop mongodb`. I due avvii usano directory dati distinte e richiedono ciascuno il caricamento previsto al passo 6.
+
+   Verificare la connessione locale con:
+
+   ```bash
+   mongosh "mongodb://localhost:27017/" --quiet --eval "db.adminCommand({ ping: 1 })"
+   ```
+
+   La risposta deve contenere `ok: 1`.
+
 3. Scaricare i dati grezzi (circa 4 GB di studi e 300 MB di MeSH, una decina di minuti):
    - `python import/01_download.py`
 4. Pulire i dati (circa 6 minuti):
    - `python import/02_clean.py`
-5. Applicare i validatori `$jsonSchema` sul database di prova ed eseguire i test di validazione (salva gli esiti in `schema/apply_results.txt`, `schema/validation_results.txt` e `schema/validation_results.json`):
-   - `docker exec -e DBMS_SCHEMA_DIR=/tmp/dbms-schema -e DBMS_DB=clinical_trials_validation_test clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/apply_validators.js > schema/apply_results.txt`
-   - `docker exec -e DBMS_DB=clinical_trials_validation_test -e DBMS_RESULTS_PATH=/tmp/dbms-schema/validation_results.json clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/test_validators.js > schema/validation_results.txt`
+5. Applicare i validatori `$jsonSchema` sul database di prova ed eseguire i test di validazione (salva gli esiti in `schema/apply_results.txt`, `schema/validation_results.txt` e `schema/validation_results.json`).
+
+   **Con Docker — macOS/Linux e Windows PowerShell**
+
+   ```bash
+   docker exec -e DBMS_SCHEMA_DIR=/tmp/dbms-schema -e DBMS_DB=clinical_trials_validation_test clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/apply_validators.js > schema/apply_results.txt
+   docker exec -e DBMS_DB=clinical_trials_validation_test -e DBMS_RESULTS_PATH=/tmp/dbms-schema/validation_results.json clinicaltrials_mongo mongosh --quiet --file /tmp/dbms-schema/test_validators.js > schema/validation_results.txt
+   ```
+
+   **Senza Docker — macOS/Linux e Windows PowerShell**
+
+   Eseguire i comandi seguenti nel terminale del sistema operativo, con MongoDB Shell (`mongosh`) installata separatamente e disponibile nel PATH, dalla cartella `homework1/`.
+
+   ```bash
+   mongosh "mongodb://localhost:27017/" --quiet --eval "process.env.DBMS_SCHEMA_DIR='schema'; process.env.DBMS_DB='clinical_trials_validation_test'; load('schema/apply_validators.js');" > schema/apply_results.txt
+   mongosh "mongodb://localhost:27017/" --quiet --eval "process.env.DBMS_DB='clinical_trials_validation_test'; process.env.DBMS_RESULTS_PATH='schema/validation_results.json'; load('schema/test_validators.js');" > schema/validation_results.txt
+   ```
+
+   Le variabili impostate in `mongosh` tramite `process.env` indicano il database di prova e i percorsi locali degli schemi e dei risultati. Le assegnazioni valgono per il processo `mongosh` avviato dal comando. In particolare, `DBMS_RESULTS_PATH` permette di scrivere il rapporto JSON nella cartella `schema/` del progetto.
+
+   In Windows PowerShell 5.1, la redirezione `>` salva questi report di testo in UTF-16 LE. La codifica dei file `.txt` può quindi differire tra sistemi operativi.
+
 6. Caricare il database completo in MongoDB (circa 8 minuti). Lo script crea da solo le collezioni `studies`, `centers` e `sponsors` con i validatori attivi (il passo 5 serve solo per i test), carica gli studi, controlla il risultato e scrive `import/report_caricamento.json`:
    - `python import/03_load_mongo.py`
    - per una prova veloce sui primi 2.000 studi, nel database a parte `clinical_trials_db_prova` (il rapporto va in `data/prova/`): `python import/03_load_mongo.py --prova 2000`
@@ -53,15 +136,34 @@ Lanciare tutti i comandi seguenti (passi 2–12) dalla cartella `homework1/` con
    - per rigenerare i file anche se esistono già: `python import/04_export_sample.py --sovrascrivi`
 8. Eseguire la suite di verifica delle operazioni CRUD sul database dedicato `clinical_trials_crud_test` (lascia intatto `clinical_trials_db` e salva gli esiti in `crud/crud_results.json` e `crud/crud_results.txt`):
    - `python crud/test_crud.py`
-9. Creare i 3 indici definitivi su `clinical_trials_db` (non eseguire `create_op2_ers_candidate.js` nella configurazione finale):
-   - **Windows PowerShell:**
-     - `Get-Content indexes/create_op2_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin`
-     - `Get-Content indexes/create_op4_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin`
-     - `Get-Content indexes/create_op5_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin`
-   - **macOS / Linux (bash/zsh):**
-     - `docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op2_index.js`
-     - `docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op4_index.js`
-     - `docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op5_index.js`
+9. Creare i 3 indici definitivi su `clinical_trials_db` (non eseguire `create_op2_ers_candidate.js` nella configurazione finale).
+
+   **Con Docker — Windows PowerShell**
+
+   ```powershell
+   Get-Content indexes/create_op2_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin
+   Get-Content indexes/create_op4_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin
+   Get-Content indexes/create_op5_index.js -Raw | docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin
+   ```
+
+   **Con Docker — macOS / Linux (bash/zsh)**
+
+   ```bash
+   docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op2_index.js
+   docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op4_index.js
+   docker exec -i clinicaltrials_mongo mongosh --quiet --file /dev/stdin < indexes/create_op5_index.js
+   ```
+
+   **Senza Docker — macOS/Linux e Windows PowerShell**
+
+   Eseguire i comandi seguenti nel terminale del sistema operativo, con `mongosh` disponibile nel PATH, dalla cartella `homework1/`.
+
+   ```bash
+   mongosh "mongodb://localhost:27017/" --quiet --file indexes/create_op2_index.js
+   mongosh "mongodb://localhost:27017/" --quiet --file indexes/create_op4_index.js
+   mongosh "mongodb://localhost:27017/" --quiet --file indexes/create_op5_index.js
+   ```
+
 10. Esportare gli output completi di `db.stats()` e `coll.stats()` in `explain/`:
     - `python indexes/export_stats.py`
 11. *(Facoltativo, per riprodurre le misure sperimentali)* Eseguire:
@@ -69,6 +171,12 @@ Lanciare tutti i comandi seguenti (passi 2–12) dalla cartella `homework1/` con
     - `python indexes/compare_op2_indexes.py` (confronto diretto ESR vs ERS con rimozione automatica dell'indice temporaneo ERS).
 12. Eseguire le tre query e le tre pipeline della sezione 6, con verifica dei risultati:
     - `python queries/run_queries.py`
+
+## Proseguire con Homework 2
+
+Per l'importazione in Neo4j, mantenere disponibile il database `clinical_trials_db` appena caricato nella modalità scelta. Con MongoDB locale avviato manualmente, lasciare aperto il terminale del server oppure riavviare `mongod` con la stessa directory `homework1/data/local_mongo/` e la stessa porta `27017`. Eseguendo il comando di avvio da `homework1/`, il percorso relativo resta `data/local_mongo`.
+
+Le istruzioni per Neo4j e per l'importazione del grafo sono in [homework2/README.md](../homework2/README.md).
 
 ## Fonti dei dati
 Le fonti sono due, entrambe pubbliche e gestite dalla U.S. National Library of Medicine (NLM). La descrizione completa di ogni acquisizione (indirizzi, filtri, date, numero di record e checksum SHA-256 dei file) è in [import/manifest.json](import/manifest.json).

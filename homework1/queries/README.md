@@ -2,14 +2,55 @@
 
 ## Esecuzione
 
-Dalla radice del repository entrare in `homework1/` con `cd homework1`. Eseguire i comandi seguenti da questa cartella, con MongoDB attivo e il database completo caricato:
+Dalla **radice del repository**, entrare nella cartella `homework1/`:
+
+```bash
+cd homework1
+```
+
+Eseguire i comandi successivi da questa cartella. L'ambiente virtuale e il database completo `clinical_trials_db` devono essere già stati preparati seguendo [il README principale di Homework 1](../README.md).
+
+### Avvio di MongoDB
+
+Usare la stessa modalità e la stessa istanza MongoDB in cui è stato caricato il database completo. Entrambe le modalità usano la connessione `mongodb://localhost:27017/` già configurata negli script Python.
+
+**Con Docker**
+
+Avviare il servizio definito nel file Compose:
+
+```bash
+docker compose up -d mongodb
+```
+
+**Senza Docker**
+
+Se MongoDB è già attivo come servizio locale sulla porta `27017`, proseguire con l'attivazione dell'ambiente virtuale.
+
+Se è stato usato l'avvio manuale descritto nel README principale, mantenere aperto il terminale del server. Per riavviare quella stessa istanza, aprire un secondo terminale nella cartella `homework1/` ed eseguire:
+
+```bash
+mongod --dbpath data/local_mongo --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 2
+```
+
+Il percorso `data/local_mongo` deve essere quello contenente il database già caricato. Attendere che MongoDB accetti connessioni e lasciare aperto il terminale del server. Proseguire dal primo terminale.
+
+### Attivazione dell'ambiente ed esecuzione
+
+I comandi Python sono comuni a entrambe le modalità.
+
+**macOS / Linux (bash/zsh)**
 
 ```bash
 source ../.venv/bin/activate
 python queries/run_queries.py
 ```
 
-Su Windows attivare `..\.venv\Scripts\activate` al posto del comando source.
+**Windows PowerShell**
+
+```powershell
+..\.venv\Scripts\Activate.ps1
+python queries/run_queries.py
+```
 
 Sono usate le librerie già presenti in requirements.txt; non occorre reinstallare MongoDB o ricaricare dati. Lo script esegue soltanto letture sul database: non inserisce/cancella documenti e non crea/cancella indici. Sovrascrive i propri output locali in `queries/results/`; per conservare una nuova esecuzione separata usare `--out-dir`.
 
