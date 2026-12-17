@@ -53,6 +53,8 @@ pip install -r homework2/requirements.txt
 docker compose -f homework1/docker-compose.yml up -d
 ```
 
+*(Per l'installazione di Docker — Desktop su Windows/macOS o Engine su Linux — vedere `homework1/README.md`. In alternativa è possibile usare installazioni locali di MongoDB su `mongodb://localhost:27017` e Neo4j 5 Community su `bolt://localhost:7687`, eseguendo nei passi 4–6 `cypher-shell` direttamente senza `docker exec`.)*
+
 *(Su macchine con 8 GB di RAM, prima dell'import si può ridurre temporaneamente in memoria la
 cache WiredTiger di MongoDB a 512 MB senza modificare `docker-compose.yml`:
 `docker exec clinicaltrials_mongo mongosh admin --quiet --eval "db.adminCommand({ setParameter: 1, wiredTigerEngineRuntimeConfig: 'cache_size=512M' })"`.)*
