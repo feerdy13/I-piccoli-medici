@@ -2,7 +2,7 @@
 
 **Gruppo 5:** Ferdinando Paparo (IE22700107), Pasquale Piccolo (IE22700104), Gabriele Pannuto (IE22700110)
 
-Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integrate con il vocabolario medico MeSH. Il database viene usato prima in MongoDB e poi in Neo4j. Le scelte di modellazione, validazione, operazioni CRUD, indicizzazione e query sono spiegate in [RELAZIONE.md](RELAZIONE.md).
+Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, affiancate dal vocabolario medico MeSH. Il database viene usato prima in MongoDB e poi in Neo4j. Le scelte di modellazione, validazione, operazioni CRUD, indicizzazione e query sono spiegate in [RELAZIONE.md](RELAZIONE.md).
 
 ## Struttura del progetto
 | Cartella o file | Contenuto |
@@ -22,7 +22,6 @@ Database sulle sperimentazioni cliniche registrate su ClinicalTrials.gov, integr
 I dati veri e propri stanno nella cartella `data/`, che non è su Git perché pesa diversi GB. Gli script la creano da soli:
 - `data/raw/`: dati grezzi, come arrivano dalle fonti. Non vanno mai modificati.
 - `data/processed/mongo/`: dati puliti, pronti per MongoDB.
-- `data/processed/neo4j/`: dati per Neo4j.
 - `data/prova/`: download di prova (vedi sotto).
 
 ## Scelta della modalità di esecuzione
@@ -197,7 +196,7 @@ A novembre 2026 questi filtri selezionano 259.037 studi nel registro. Il downloa
 I [termini d'uso](https://clinicaltrials.gov/about-site/terms-conditions) chiedono di citare ClinicalTrials.gov come fonte, di indicare la data in cui ha elaborato i dati (`data_timestamp_utc` nel manifest) e di descrivere le modifiche apportate ai dati (vedi la sezione sulla pulizia).
 
 ### MeSH (Medical Subject Headings)
-Il vocabolario medico della NLM, che ordina malattie e farmaci in un albero: per esempio "asma" sta sotto "malattie respiratorie". Viene scaricato il file dei descrittori della versione 2026 (`desc2026.xml`, circa 300 MB, 31.110 descrittori) dalla [pagina di download ufficiale](https://www.nlm.nih.gov/databases/download/mesh.html) in vista della costruzione della gerarchia su Neo4j; nella fase MongoDB la ricerca sulle patologie utilizza invece i termini MeSH e gli antenati già presenti nei record di ClinicalTrials.gov.
+Il vocabolario medico della NLM, che ordina malattie e farmaci in un albero: per esempio "asma" sta sotto "malattie respiratorie". Lo script di acquisizione scarica il file dei descrittori della versione 2026 (`desc2026.xml`, circa 300 MB, 31.110 descrittori) dalla [pagina di download ufficiale](https://www.nlm.nih.gov/databases/download/mesh.html) come riferimento del vocabolario. Sia nella fase MongoDB sia nella successiva fase Neo4j (`homework2/`), per mantenere dati identici nei due sistemi e un confronto alla pari sul workload scelto, la ricerca sulle patologie utilizza invece i termini MeSH e gli antenati già presenti nei record di ClinicalTrials.gov (`conditionSearchTerms` / nodi `TermineMalattia`), senza costruire un albero MeSH separato.
 
 Fonte: U.S. National Library of Medicine, Medical Subject Headings (MeSH), versione 2026. Il progetto non è approvato né sostenuto dalla NLM. Queste indicazioni sono richieste dai [termini d'uso di MeSH](https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html).
 

@@ -13,6 +13,7 @@ Le scelte progettuali e i risultati sono documentati in [RELAZIONE_HW2.md](RELAZ
 |---|---|
 | `RELAZIONE_HW2.md` | La relazione di Homework 2, sul modello fornito per la consegna |
 | `README.md` | Questo file: come eseguire tutto da zero, in ordine |
+| `slides.pptx` | Presentazione del confronto sperimentale tra MongoDB e Neo4j |
 | `requirements.txt` | Dipendenze Python (`pymongo`, `neo4j`, `tqdm`) |
 | `Immagini/` | Diagramma del modello a grafo (`Grafo.png`) e vista di esempio (`bloom-visualisation.png`) |
 | `mongodb/` | Implementazione MongoDB delle operazioni a grafo `OP7` e `OP8` (`op7.py`, `op8.py`, [README](mongodb/README.md)) |
